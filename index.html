@@ -4,40 +4,62 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Corrélation &amp; Volatilité Crypto — Top 10</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root {
-    --color-fg: #1a1a1a;
-    --color-fg-muted: #6b6b6b;
-    --color-bg: #ffffff;
-    --color-panel: #f7f7f8;
-    --color-border: #e3e3e6;
-    --font-serif: Georgia, 'Times New Roman', serif;
-    --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+    --color-fg: #141b2e;
+    --color-fg-muted: #5b6478;
+    --color-bg: #f7f8fb;
+    --color-panel: #ffffff;
+    --color-border: #e2e5ec;
+    --color-signal: #00b894;
+    --color-signal-soft: rgba(0,184,148,.10);
+    --color-noise: #f47230;
+    --color-noise-soft: rgba(244,114,48,.10);
+    --heatmap-neutral: #eceef2;
+    --font-serif: 'Fraunces', Georgia, 'Times New Roman', serif;
+    --font-sans: 'Public Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
     --fs-caption: 12.5px;
     --fs-body: 15px;
     --fs-heading: 17px;
-    --fs-title: 26px;
-    --gap-xs: 4px; --gap-sm: 8px; --gap-md: 14px; --gap-lg: 20px; --gap-xl: 28px;
-    --pad-lg: 18px;
-    --radius: 10px;
-    --chart-axis: #c9c9cd;
-    --text-secondary: #555;
+    --fs-title: 28px;
+    --fs-insight: 19px;
+    --gap-xs: 4px; --gap-sm: 8px; --gap-md: 14px; --gap-lg: 22px; --gap-xl: 36px;
+    --pad-lg: 22px;
+    --pad-xl: 30px;
+    --radius: 14px;
+    --radius-sm: 8px;
+    --chart-axis: #c7ccd8;
+    --text-secondary: #4b5568;
     --surface-popover: #ffffff;
-    --shadow-popover: 0 2px 10px rgba(0,0,0,.12);
+    --shadow-popover: 0 2px 10px rgba(20,27,46,.12);
     --dur-slow: 400ms;
     --ease-out: cubic-bezier(0,0,0.2,1);
+    --series-1: #257de0; --series-2: #f47230; --series-3: #00b894; --series-4: #f2a600;
+    --series-5: #ee7fac; --series-6: #008a17; --series-7: #6a4ce2; --series-8: #ec4647;
+    --series-9: #a0409c; --series-10: #8a7a1f;
   }
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
-      --color-fg: #ececec;
-      --color-fg-muted: #9a9a9a;
-      --color-bg: #121212;
-      --color-panel: #1c1c1e;
-      --color-border: #313133;
-      --chart-axis: #444;
-      --text-secondary: #bbb;
-      --surface-popover: #1c1c1e;
+      --color-fg: #e8ecf5;
+      --color-fg-muted: #8d96ae;
+      --color-bg: #0b1222;
+      --color-panel: #121b30;
+      --color-border: #232e47;
+      --color-signal: #00c4a0;
+      --color-signal-soft: rgba(0,196,160,.16);
+      --color-noise: #f27d3d;
+      --color-noise-soft: rgba(242,125,61,.16);
+      --heatmap-neutral: #333849;
+      --chart-axis: #3a4663;
+      --text-secondary: #a9b2c7;
+      --surface-popover: #121b30;
       --shadow-popover: 0 2px 14px rgba(0,0,0,.5);
+      --series-1: #338ced; --series-2: #e76624; --series-3: #00a888; --series-4: #d28e05;
+      --series-5: #e24d8b; --series-6: #0aac23; --series-7: #9887ef; --series-8: #eb6263;
+      --series-9: #c968c4; --series-10: #a8972f;
     }
   }
   * { box-sizing: border-box; }
@@ -46,20 +68,33 @@
 
   .dw-wrap { display:flex; flex-direction:column; gap: var(--gap-xl); }
 
-  .dw-header p.dw-sub { margin: var(--gap-xs) 0 0; color: var(--color-fg-muted); max-width: 68ch; }
-  .dw-header p.dw-ctx { margin: var(--gap-sm) 0 0; font-size: var(--fs-caption); color: var(--color-fg-muted); }
+  .dw-header h1.dw-title { font-family: var(--font-serif); font-weight:500; font-size: var(--fs-title); margin:0; letter-spacing:-.01em; }
+  .dw-header p.dw-insight { font-family: var(--font-serif); font-weight:400; font-size: var(--fs-insight); line-height:1.5; margin: var(--gap-sm) 0 0; color: var(--color-fg); max-width: 62ch; }
+  .dw-stat-compact .dw-kpi-value { font-size: var(--fs-heading); font-weight:600; }
+  .dw-header p.dw-ctx { margin: var(--gap-md) 0 0; font-size: var(--fs-caption); color: var(--color-fg-muted); max-width: 68ch; }
+  .dw-chip { display:inline-flex; align-items:center; padding: 0 8px; border-radius: 999px; font-family: var(--font-sans); font-weight:600; font-size: 0.74em; letter-spacing:.01em; line-height:1.9; white-space:nowrap; }
+  .dw-chip.signal { background: var(--color-signal-soft); color: var(--color-fg); border:1px solid var(--color-signal); }
+  .dw-chip.noise { background: var(--color-noise-soft); color: var(--color-fg); border:1px solid var(--color-noise); }
 
-  .dw-kpi-grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(190px,1fr)); gap: var(--gap-md); }
-  .dw-kpi-card { background: var(--color-panel); border:1px solid var(--color-border); border-radius: var(--radius); padding: var(--pad-lg); }
-  .dw-kpi-value { font-family: var(--font-serif); font-weight:400; font-size: var(--fs-title); font-variant-numeric: tabular-nums; }
-  .dw-kpi-label { margin-top:4px; font-size: var(--fs-caption); color: var(--color-fg-muted); }
+  .dw-stat-rail { display:grid; grid-template-columns: 1.3fr 1fr; gap: var(--gap-lg); align-items:stretch; }
+  .dw-stat-hero { background: var(--color-panel); border:1px solid var(--color-border); border-left: 4px solid var(--color-signal); border-radius: var(--radius); padding: var(--pad-xl); display:flex; flex-direction:column; justify-content:center; gap:4px; }
+  .dw-stat-hero .dw-kpi-value { font-size: calc(var(--fs-title) + 12px); }
+  .dw-stat-compact { background: var(--color-panel); border:1px solid var(--color-border); border-radius: var(--radius); padding: var(--pad-lg); display:flex; flex-direction:column; justify-content:center; }
+  .dw-stat-compact-item { padding: var(--gap-sm) 0; border-bottom:1px solid var(--color-border); }
+  .dw-stat-compact-item:first-child { padding-top:0; }
+  .dw-stat-compact-item:last-child { border-bottom:none; padding-bottom:0; }
+  .dw-kpi-value { font-family: var(--font-serif); font-weight:500; font-size: var(--fs-title); }
+  .dw-kpi-label { margin-top:3px; font-size: var(--fs-caption); color: var(--color-fg-muted); }
+  @media (max-width: 640px) { .dw-stat-rail { grid-template-columns: 1fr; } }
 
   .dw-panel { background: var(--color-panel); border:1px solid var(--color-border); border-radius: var(--radius); padding: var(--pad-lg); }
-  .dw-panel .dw-h2 { font-family: var(--font-serif); font-weight:400; font-size: var(--fs-heading); margin:0; }
-  .dw-panel .dw-note { margin: 4px 0 var(--gap-md); font-size: var(--fs-caption); color: var(--color-fg-muted); max-width: 68ch; }
+  .dw-panel.accent-signal { border-left: 3px solid var(--color-signal); }
+  .dw-panel.accent-noise { border-left: 3px solid var(--color-noise); }
+  .dw-panel .dw-h2 { font-family: var(--font-serif); font-weight:500; font-size: var(--fs-heading); margin:0; }
+  .dw-panel .dw-note { margin: 5px 0 var(--gap-md); font-size: var(--fs-caption); color: var(--color-fg-muted); max-width: 68ch; }
 
   .dw-chart-box { position: relative; width:100%; }
-  .dw-tooltip { position:absolute; pointer-events:none; opacity:0; background: var(--surface-popover); border:1px solid var(--color-border); box-shadow: var(--shadow-popover); color: var(--text-secondary); padding: 6px 10px; border-radius: var(--radius); font-size: var(--fs-caption); white-space: nowrap; }
+  .dw-tooltip { position:absolute; pointer-events:none; opacity:0; background: var(--surface-popover); border:1px solid var(--color-border); box-shadow: var(--shadow-popover); color: var(--text-secondary); padding: 6px 10px; border-radius: var(--radius-sm); font-size: var(--fs-caption); white-space: nowrap; }
 
   .dw-chart-box .x-axis text, .dw-chart-box .y-axis text { fill: var(--text-secondary); font-size: var(--fs-caption); }
   .dw-chart-box .x-axis .domain, .dw-chart-box .y-axis .domain, .dw-chart-box .x-axis line, .dw-chart-box .y-axis line { stroke: var(--chart-axis); }
@@ -67,30 +102,30 @@
   .dw-explore-row { display:flex; gap: var(--gap-md); flex-wrap:wrap; align-items:flex-end; }
   .dw-field { display:flex; flex-direction:column; gap:4px; min-width:120px; }
   .dw-field label { font-size: var(--fs-caption); color: var(--color-fg-muted); }
-  .dw-field select, .dw-field input[type="range"] { font: inherit; color: var(--color-fg); background: var(--color-bg); border:1px solid var(--color-border); border-radius:6px; padding:5px 8px; }
+  .dw-field select, .dw-field input[type="range"] { font: inherit; color: var(--color-fg); background: var(--color-bg); border:1px solid var(--color-border); border-radius: var(--radius-sm); padding:5px 8px; }
   .dw-result-line { margin: var(--gap-md) 0 0; font-size: var(--fs-heading); }
-  .dw-result-line b { font-family: var(--font-serif); font-weight:400; font-variant-numeric: tabular-nums; }
+  .dw-result-line b { font-family: var(--font-serif); font-weight:500; font-variant-numeric: tabular-nums; }
 
   .dw-basket-list { display:flex; flex-wrap:wrap; gap: var(--gap-sm); margin-top: var(--gap-sm); min-height: 32px; }
-  .dw-basket-chip { background: var(--color-bg); border:1px solid var(--color-border); border-radius: 999px; padding: 4px 14px; font-variant-numeric: tabular-nums; }
+  .dw-basket-chip { background: var(--color-signal-soft); border:1px solid var(--color-signal); border-radius: 999px; padding: 4px 14px; font-variant-numeric: tabular-nums; }
 
   .dw-legend-row { display:flex; flex-wrap:wrap; gap: var(--gap-sm); margin-top: var(--gap-sm); }
   .dw-legend-item { display:flex; align-items:center; gap:6px; font-size: var(--fs-caption); cursor:pointer; user-select:none; }
-  .dw-legend-swatch { width:10px; height:10px; border-radius:2px; flex:none; }
+  .dw-legend-swatch { width:10px; height:10px; border-radius: var(--radius-sm); flex:none; }
 
   .dw-footer { font-size: var(--fs-caption); color: var(--color-fg-muted); }
   .dw-footer summary { cursor:pointer; }
 
-  @media (prefers-reduced-motion:no-preference){ .dw-kpi-card { transition: opacity var(--dur-slow) var(--ease-out); } }
+  @media (prefers-reduced-motion:no-preference){ .dw-stat-hero, .dw-stat-compact { transition: opacity var(--dur-slow) var(--ease-out); } }
 
   .dw-chat-log { display:flex; flex-direction:column; gap:10px; max-height:420px; overflow-y:auto; margin-bottom: var(--gap-md); padding-right:4px; }
-  .dw-chat-msg { max-width:85%; padding:8px 12px; border-radius:10px; font-size: var(--fs-body); white-space:pre-wrap; line-height:1.45; }
+  .dw-chat-msg { max-width:85%; padding:8px 12px; border-radius: var(--radius-sm); font-size: var(--fs-body); white-space:pre-wrap; line-height:1.45; }
   .dw-chat-msg.user { align-self:flex-end; background: var(--color-fg); color: var(--color-bg); }
   .dw-chat-msg.bot { align-self:flex-start; background: var(--color-bg); border:1px solid var(--color-border); }
   .dw-chat-row { display:flex; gap:8px; }
-  .dw-chat-row input[type="text"] { flex:1; font:inherit; color: var(--color-fg); background: var(--color-bg); border:1px solid var(--color-border); border-radius:6px; padding:8px 10px; }
-  .dw-chat-row button { font:inherit; border:1px solid var(--color-border); background: var(--color-panel); color: var(--color-fg); border-radius:6px; padding:8px 16px; cursor:pointer; }
-  .dw-chat-row button:hover { background: var(--color-border); }
+  .dw-chat-row input[type="text"] { flex:1; font:inherit; color: var(--color-fg); background: var(--color-bg); border:1px solid var(--color-border); border-radius: var(--radius-sm); padding:8px 10px; }
+  .dw-chat-row button { font:inherit; border:1px solid var(--color-signal); background: var(--color-signal-soft); color: var(--color-fg); font-weight:600; border-radius: var(--radius-sm); padding:8px 16px; cursor:pointer; }
+  .dw-chat-row button:hover { background: var(--color-signal); color: #0b1222; }
   .dw-chat-suggestions { display:flex; flex-wrap:wrap; gap:6px; margin: 0 0 var(--gap-md); }
   .dw-chat-chip { font-size: var(--fs-caption); border:1px solid var(--color-border); border-radius:999px; padding:4px 12px; cursor:pointer; background: var(--color-bg); color: var(--color-fg-muted); }
   .dw-chat-chip:hover { background: var(--color-border); color: var(--color-fg); }
@@ -100,41 +135,43 @@
 <div class="page">
 <div class="dw-wrap">
   <header class="dw-header">
-    <h1 style="font-family:var(--font-serif); font-weight:400; font-size:var(--fs-title); margin:0;">Corrélation &amp; Volatilité Crypto — Top 10</h1>
-    <p class="dw-sub">
-      <b data-draw="summarySym1">—</b> est l'exception du groupe — il bouge à peine avec les neuf autres actifs sur les 90 derniers jours, tandis que
-      <b data-draw="summarySym2">—</b> varie le plus et
-      <b data-draw="summarySym3">—</b> le moins.
+    <h1 class="dw-title">Corrélation &amp; Volatilité Crypto — Top 10</h1>
+    <p class="dw-insight">
+      <span class="dw-chip signal" data-draw="summarySym1">—</span> est l'exception du groupe — il bouge à peine avec les neuf autres actifs sur les 90 derniers jours, tandis que
+      <span class="dw-chip noise" data-draw="summarySym2">—</span> varie le plus et
+      <span class="dw-chip signal" data-draw="summarySym3">—</span> le moins.
     </p>
     <p class="dw-ctx">Construit pour le <b>Build with CMC API Hackathon (Round 2)</b> à partir de vraies données CoinMarketCap — 90 jours de clôtures quotidiennes pour les 10 plus grandes cryptomonnaies par capitalisation. Tout ce qui suit est recalculé directement dans ton navigateur à partir de ces données ; aucune clé API n'est intégrée dans cette page.</p>
   </header>
 
-  <section class="dw-kpi-grid">
-    <div class="dw-kpi-card">
+  <section class="dw-stat-rail">
+    <div class="dw-stat-hero">
       <div class="dw-kpi-value" data-draw="leastCorrSymbol">—</div>
       <div class="dw-kpi-label">La moins corrélée au marché (corr. moy. abs. <span data-draw="leastCorrValue">—</span>)</div>
     </div>
-    <div class="dw-kpi-card">
-      <div class="dw-kpi-value"><span data-draw="mostPairA">—</span>/<span data-draw="mostPairB">—</span></div>
-      <div class="dw-kpi-label">Paire la plus corrélée (<span data-draw="mostPairValue">—</span>)</div>
-    </div>
-    <div class="dw-kpi-card">
-      <div class="dw-kpi-value" data-draw="mostVolSymbol">—</div>
-      <div class="dw-kpi-label">La plus volatile (<span data-draw="mostVolValue">—</span>/an)</div>
-    </div>
-    <div class="dw-kpi-card">
-      <div class="dw-kpi-value" data-draw="leastVolSymbol">—</div>
-      <div class="dw-kpi-label">La moins volatile (<span data-draw="leastVolValue">—</span>/an)</div>
+    <div class="dw-stat-compact">
+      <div class="dw-stat-compact-item">
+        <div class="dw-kpi-value"><span data-draw="mostPairA">—</span>/<span data-draw="mostPairB">—</span></div>
+        <div class="dw-kpi-label">Paire la plus corrélée (<span data-draw="mostPairValue">—</span>)</div>
+      </div>
+      <div class="dw-stat-compact-item">
+        <div class="dw-kpi-value" data-draw="mostVolSymbol">—</div>
+        <div class="dw-kpi-label">La plus volatile (<span data-draw="mostVolValue">—</span>/an)</div>
+      </div>
+      <div class="dw-stat-compact-item">
+        <div class="dw-kpi-value" data-draw="leastVolSymbol">—</div>
+        <div class="dw-kpi-label">La moins volatile (<span data-draw="leastVolValue">—</span>/an)</div>
+      </div>
     </div>
   </section>
 
-  <section class="dw-panel">
+  <section class="dw-panel accent-signal">
     <h2 class="dw-h2">Corrélation des rendements (90 jours)</h2>
-    <p class="dw-note">Corrélation de Pearson des rendements logarithmiques quotidiens. Bleu foncé = évoluent ensemble, rouge foncé = évoluent à l'opposé. Survole une case pour voir la valeur exacte.</p>
+    <p class="dw-note">Corrélation de Pearson des rendements logarithmiques quotidiens. Turquoise foncé = évoluent ensemble, orange foncé = évoluent à l'opposé. Survole une case pour voir la valeur exacte.</p>
     <div class="dw-chart-box" id="heatmap-box" data-draw="heatmap" style="min-height:420px;">—</div>
   </section>
 
-  <section class="dw-panel">
+  <section class="dw-panel accent-noise">
     <h2 class="dw-h2">Volatilité annualisée (90 jours)</h2>
     <p class="dw-note">Écart-type des rendements logarithmiques quotidiens, annualisé sur 365 jours puisque les cryptos tradent tous les jours de la semaine — exprimé en pourcentage.</p>
     <div class="dw-chart-box" id="vol-box" data-draw="volChart" style="min-height:340px;">—</div>
@@ -227,7 +264,10 @@ var PRICE_SERIES = {"BTC": [77667.57335298105, 78548.63425232602, 77403.62419920
         return o;
       });
     })() };
-    var COLORS = ['#4C72B0', '#DD8452', '#55A868', '#C44E52', '#8172B2', '#937860', '#DA8BC3', '#8C8C8C', '#CCB974', '#64B5CD'];
+    // CSS var references (not resolved hex) so each line keeps the color that
+    // belongs to its theme automatically -- light/dark swap needs no JS.
+    var COLORS = ['var(--series-1)', 'var(--series-2)', 'var(--series-3)', 'var(--series-4)', 'var(--series-5)',
+      'var(--series-6)', 'var(--series-7)', 'var(--series-8)', 'var(--series-9)', 'var(--series-10)'];
 
     function calc(id, opts) { calcs[id] = opts; }
     function data(id) {
@@ -452,7 +492,26 @@ var PRICE_SERIES = {"BTC": [77667.57335298105, 78548.63425232602, 77403.62419920
     }
     svg.attr('viewBox', '0 0 ' + totalW + ' ' + totalH).attr('width', '100%').attr('height', totalH);
 
-    var color = d3.scaleSequential(d3.interpolateRdBu).domain([-1, 1]);
+    // Theme-aware diverging scale: turquoise (+1, move together) <-> a neutral
+    // gray-navy midpoint (0) <-> orange (-1, move oppositely). The midpoint is
+    // read from a CSS custom property so it switches with light/dark mode
+    // instead of landing on a fixed white that clashes with a dark page.
+    var rootStyle = getComputedStyle(document.documentElement);
+    var sigHex = rootStyle.getPropertyValue('--color-signal').trim() || '#00b894';
+    var noiseHex = rootStyle.getPropertyValue('--color-noise').trim() || '#f47230';
+    var neutralHex = rootStyle.getPropertyValue('--heatmap-neutral').trim() || '#eceef2';
+    var rampPos = d3.interpolateRgb(neutralHex, sigHex);
+    var rampNeg = d3.interpolateRgb(neutralHex, noiseHex);
+    function color(v) {
+      if (v == null || !Number.isFinite(v)) return neutralHex;
+      v = Math.max(-1, Math.min(1, v));
+      return v >= 0 ? rampPos(v) : rampNeg(-v);
+    }
+    function labelFillFor(v) {
+      var c = d3.rgb(color(v));
+      var luminance = (0.299 * c.r + 0.587 * c.g + 0.114 * c.b) / 255;
+      return luminance > 0.62 ? '#1a1a1a' : '#fff';
+    }
 
     var cellsData = [];
     SYMBOLS.forEach(function (rowSym, i) {
@@ -491,14 +550,14 @@ var PRICE_SERIES = {"BTC": [77667.57335298105, 78548.63425232602, 77403.62419920
           .attr('x', function (d) { return d.j * cell + cell / 2; }).attr('y', function (d) { return d.i * cell + cell / 2; })
           .attr('text-anchor', 'middle').attr('dominant-baseline', 'central')
           .style('font-size', Math.min(11, cell * 0.28) + 'px').style('pointer-events', 'none')
-          .style('fill', function (d) { return Math.abs(d.value) > 0.55 ? '#fff' : '#1a1a1a'; })
+          .style('fill', function (d) { return labelFillFor(d.value); })
           .text(function (d) { return d.value.toFixed(2); });
       },
       function (update) {
         return update
           .attr('x', function (d) { return d.j * cell + cell / 2; }).attr('y', function (d) { return d.i * cell + cell / 2; })
           .style('font-size', Math.min(11, cell * 0.28) + 'px')
-          .style('fill', function (d) { return Math.abs(d.value) > 0.55 ? '#fff' : '#1a1a1a'; })
+          .style('fill', function (d) { return labelFillFor(d.value); })
           .text(function (d) { return d.value.toFixed(2); });
       },
       function (exit) { return exit.remove(); }
@@ -556,7 +615,7 @@ var PRICE_SERIES = {"BTC": [77667.57335298105, 78548.63425232602, 77403.62419920
 
     rowMerge.select('rect.vol-bar')
       .attr('x', 0).attr('y', 0).attr('height', barH)
-      .style('fill', dash.colors[0])
+      .style('fill', 'var(--color-noise)')
       .attr('width', function (d) { return xScale(d.vol); });
 
     rowMerge.select('text.vol-value')
@@ -706,6 +765,17 @@ var PRICE_SERIES = {"BTC": [77667.57335298105, 78548.63425232602, 77403.62419920
       el.appendChild(item);
     });
   });
+
+  // The heatmap's diverging scale reads its neutral midpoint and accent hues
+  // from CSS custom properties, which only change value (not just rule) when
+  // the OS color scheme flips. Redraw it on that change so the cells update
+  // without needing a full page reload.
+  if (window.matchMedia) {
+    var darkModeQuery = window.matchMedia('(prefers-color-scheme: dark)');
+    var redrawHeatmap = function () { dash.draw('heatmap'); };
+    if (darkModeQuery.addEventListener) darkModeQuery.addEventListener('change', redrawHeatmap);
+    else if (darkModeQuery.addListener) darkModeQuery.addListener(redrawHeatmap);
+  }
 })();
 </script>
 <script>
