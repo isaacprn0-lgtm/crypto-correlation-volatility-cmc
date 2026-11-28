@@ -1,0 +1,6 @@
+# Ne JAMAIS committer la vraie clé API CMC
+cmc_api_key.txt
+
+__pycache__/
+*.pyc
+.DS_Store

@@ -1,0 +1,1138 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corrélation &amp; Volatilité Crypto — Top 10</title>
+<style>
+  :root {
+    --color-fg: #1a1a1a;
+    --color-fg-muted: #6b6b6b;
+    --color-bg: #ffffff;
+    --color-panel: #f7f7f8;
+    --color-border: #e3e3e6;
+    --font-serif: Georgia, 'Times New Roman', serif;
+    --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+    --fs-caption: 12.5px;
+    --fs-body: 15px;
+    --fs-heading: 17px;
+    --fs-title: 26px;
+    --gap-xs: 4px; --gap-sm: 8px; --gap-md: 14px; --gap-lg: 20px; --gap-xl: 28px;
+    --pad-lg: 18px;
+    --radius: 10px;
+    --chart-axis: #c9c9cd;
+    --text-secondary: #555;
+    --surface-popover: #ffffff;
+    --shadow-popover: 0 2px 10px rgba(0,0,0,.12);
+    --dur-slow: 400ms;
+    --ease-out: cubic-bezier(0,0,0.2,1);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --color-fg: #ececec;
+      --color-fg-muted: #9a9a9a;
+      --color-bg: #121212;
+      --color-panel: #1c1c1e;
+      --color-border: #313133;
+      --chart-axis: #444;
+      --text-secondary: #bbb;
+      --surface-popover: #1c1c1e;
+      --shadow-popover: 0 2px 14px rgba(0,0,0,.5);
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background: var(--color-bg); color: var(--color-fg); font-family: var(--font-sans); font-size: var(--fs-body); line-height:1.5; }
+  .page { max-width: 980px; margin: 0 auto; padding: var(--gap-xl) 20px 60px; }
+
+  .dw-wrap { display:flex; flex-direction:column; gap: var(--gap-xl); }
+
+  .dw-header p.dw-sub { margin: var(--gap-xs) 0 0; color: var(--color-fg-muted); max-width: 68ch; }
+  .dw-header p.dw-ctx { margin: var(--gap-sm) 0 0; font-size: var(--fs-caption); color: var(--color-fg-muted); }
+
+  .dw-kpi-grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(190px,1fr)); gap: var(--gap-md); }
+  .dw-kpi-card { background: var(--color-panel); border:1px solid var(--color-border); border-radius: var(--radius); padding: var(--pad-lg); }
+  .dw-kpi-value { font-family: var(--font-serif); font-weight:400; font-size: var(--fs-title); font-variant-numeric: tabular-nums; }
+  .dw-kpi-label { margin-top:4px; font-size: var(--fs-caption); color: var(--color-fg-muted); }
+
+  .dw-panel { background: var(--color-panel); border:1px solid var(--color-border); border-radius: var(--radius); padding: var(--pad-lg); }
+  .dw-panel .dw-h2 { font-family: var(--font-serif); font-weight:400; font-size: var(--fs-heading); margin:0; }
+  .dw-panel .dw-note { margin: 4px 0 var(--gap-md); font-size: var(--fs-caption); color: var(--color-fg-muted); max-width: 68ch; }
+
+  .dw-chart-box { position: relative; width:100%; }
+  .dw-tooltip { position:absolute; pointer-events:none; opacity:0; background: var(--surface-popover); border:1px solid var(--color-border); box-shadow: var(--shadow-popover); color: var(--text-secondary); padding: 6px 10px; border-radius: var(--radius); font-size: var(--fs-caption); white-space: nowrap; }
+
+  .dw-chart-box .x-axis text, .dw-chart-box .y-axis text { fill: var(--text-secondary); font-size: var(--fs-caption); }
+  .dw-chart-box .x-axis .domain, .dw-chart-box .y-axis .domain, .dw-chart-box .x-axis line, .dw-chart-box .y-axis line { stroke: var(--chart-axis); }
+
+  .dw-explore-row { display:flex; gap: var(--gap-md); flex-wrap:wrap; align-items:flex-end; }
+  .dw-field { display:flex; flex-direction:column; gap:4px; min-width:120px; }
+  .dw-field label { font-size: var(--fs-caption); color: var(--color-fg-muted); }
+  .dw-field select, .dw-field input[type="range"] { font: inherit; color: var(--color-fg); background: var(--color-bg); border:1px solid var(--color-border); border-radius:6px; padding:5px 8px; }
+  .dw-result-line { margin: var(--gap-md) 0 0; font-size: var(--fs-heading); }
+  .dw-result-line b { font-family: var(--font-serif); font-weight:400; font-variant-numeric: tabular-nums; }
+
+  .dw-basket-list { display:flex; flex-wrap:wrap; gap: var(--gap-sm); margin-top: var(--gap-sm); min-height: 32px; }
+  .dw-basket-chip { background: var(--color-bg); border:1px solid var(--color-border); border-radius: 999px; padding: 4px 14px; font-variant-numeric: tabular-nums; }
+
+  .dw-legend-row { display:flex; flex-wrap:wrap; gap: var(--gap-sm); margin-top: var(--gap-sm); }
+  .dw-legend-item { display:flex; align-items:center; gap:6px; font-size: var(--fs-caption); cursor:pointer; user-select:none; }
+  .dw-legend-swatch { width:10px; height:10px; border-radius:2px; flex:none; }
+
+  .dw-footer { font-size: var(--fs-caption); color: var(--color-fg-muted); }
+  .dw-footer summary { cursor:pointer; }
+
+  @media (prefers-reduced-motion:no-preference){ .dw-kpi-card { transition: opacity var(--dur-slow) var(--ease-out); } }
+
+  .dw-chat-log { display:flex; flex-direction:column; gap:10px; max-height:420px; overflow-y:auto; margin-bottom: var(--gap-md); padding-right:4px; }
+  .dw-chat-msg { max-width:85%; padding:8px 12px; border-radius:10px; font-size: var(--fs-body); white-space:pre-wrap; line-height:1.45; }
+  .dw-chat-msg.user { align-self:flex-end; background: var(--color-fg); color: var(--color-bg); }
+  .dw-chat-msg.bot { align-self:flex-start; background: var(--color-bg); border:1px solid var(--color-border); }
+  .dw-chat-row { display:flex; gap:8px; }
+  .dw-chat-row input[type="text"] { flex:1; font:inherit; color: var(--color-fg); background: var(--color-bg); border:1px solid var(--color-border); border-radius:6px; padding:8px 10px; }
+  .dw-chat-row button { font:inherit; border:1px solid var(--color-border); background: var(--color-panel); color: var(--color-fg); border-radius:6px; padding:8px 16px; cursor:pointer; }
+  .dw-chat-row button:hover { background: var(--color-border); }
+  .dw-chat-suggestions { display:flex; flex-wrap:wrap; gap:6px; margin: 0 0 var(--gap-md); }
+  .dw-chat-chip { font-size: var(--fs-caption); border:1px solid var(--color-border); border-radius:999px; padding:4px 12px; cursor:pointer; background: var(--color-bg); color: var(--color-fg-muted); }
+  .dw-chat-chip:hover { background: var(--color-border); color: var(--color-fg); }
+</style>
+</head>
+<body>
+<div class="page">
+<div class="dw-wrap">
+  <header class="dw-header">
+    <h1 style="font-family:var(--font-serif); font-weight:400; font-size:var(--fs-title); margin:0;">Corrélation &amp; Volatilité Crypto — Top 10</h1>
+    <p class="dw-sub">
+      <b data-draw="summarySym1">—</b> est l'exception du groupe — il bouge à peine avec les neuf autres actifs sur les 90 derniers jours, tandis que
+      <b data-draw="summarySym2">—</b> varie le plus et
+      <b data-draw="summarySym3">—</b> le moins.
+    </p>
+    <p class="dw-ctx">Construit pour le <b>Build with CMC API Hackathon (Round 2)</b> à partir de vraies données CoinMarketCap — 90 jours de clôtures quotidiennes pour les 10 plus grandes cryptomonnaies par capitalisation. Tout ce qui suit est recalculé directement dans ton navigateur à partir de ces données ; aucune clé API n'est intégrée dans cette page.</p>
+  </header>
+
+  <section class="dw-kpi-grid">
+    <div class="dw-kpi-card">
+      <div class="dw-kpi-value" data-draw="leastCorrSymbol">—</div>
+      <div class="dw-kpi-label">La moins corrélée au marché (corr. moy. abs. <span data-draw="leastCorrValue">—</span>)</div>
+    </div>
+    <div class="dw-kpi-card">
+      <div class="dw-kpi-value"><span data-draw="mostPairA">—</span>/<span data-draw="mostPairB">—</span></div>
+      <div class="dw-kpi-label">Paire la plus corrélée (<span data-draw="mostPairValue">—</span>)</div>
+    </div>
+    <div class="dw-kpi-card">
+      <div class="dw-kpi-value" data-draw="mostVolSymbol">—</div>
+      <div class="dw-kpi-label">La plus volatile (<span data-draw="mostVolValue">—</span>/an)</div>
+    </div>
+    <div class="dw-kpi-card">
+      <div class="dw-kpi-value" data-draw="leastVolSymbol">—</div>
+      <div class="dw-kpi-label">La moins volatile (<span data-draw="leastVolValue">—</span>/an)</div>
+    </div>
+  </section>
+
+  <section class="dw-panel">
+    <h2 class="dw-h2">Corrélation des rendements (90 jours)</h2>
+    <p class="dw-note">Corrélation de Pearson des rendements logarithmiques quotidiens. Bleu foncé = évoluent ensemble, rouge foncé = évoluent à l'opposé. Survole une case pour voir la valeur exacte.</p>
+    <div class="dw-chart-box" id="heatmap-box" data-draw="heatmap" style="min-height:420px;">—</div>
+  </section>
+
+  <section class="dw-panel">
+    <h2 class="dw-h2">Volatilité annualisée (90 jours)</h2>
+    <p class="dw-note">Écart-type des rendements logarithmiques quotidiens, annualisé sur 365 jours puisque les cryptos tradent tous les jours de la semaine — exprimé en pourcentage.</p>
+    <div class="dw-chart-box" id="vol-box" data-draw="volChart" style="min-height:340px;">—</div>
+  </section>
+
+  <section class="dw-panel">
+    <h2 class="dw-h2">Explore les données</h2>
+    <p class="dw-note">Choisis deux actifs pour voir leur corrélation, ou demande un panier diversifié construit en minimisant la corrélation moyenne entre les actifs.</p>
+    <div class="dw-explore-row">
+      <div class="dw-field">
+        <label for="dw-sel-a">Actif A</label>
+        <select id="dw-sel-a" data-draw="selA" aria-label="Actif A"></select>
+      </div>
+      <div class="dw-field">
+        <label for="dw-sel-b">Actif B</label>
+        <select id="dw-sel-b" data-draw="selB" aria-label="Actif B"></select>
+      </div>
+    </div>
+    <p class="dw-result-line">Corrélation <span data-draw="pairLabel">—</span> : <b data-draw="pairValue">—</b></p>
+
+    <div class="dw-explore-row" style="margin-top:var(--gap-lg);">
+      <div class="dw-field" style="min-width:220px;">
+        <label for="dw-basket-n">Taille du panier : <span data-draw="basketNLabel" style="font-variant-numeric:tabular-nums;">—</span></label>
+        <input type="range" id="dw-basket-n" min="2" max="10" value="3" data-draw="basketSlider" aria-label="Taille du panier">
+      </div>
+    </div>
+    <p class="dw-note" style="margin-top:var(--gap-md);">Panier diversifié suggéré (sélection gloutonne, minimise la corrélation moyenne absolue) :</p>
+    <div class="dw-basket-list" data-draw="basketList">—</div>
+  </section>
+
+  <section class="dw-panel">
+    <h2 class="dw-h2">Performance des prix normalisée (90 jours, base 100)</h2>
+    <p class="dw-note">Chaque courbe part de 100 au premier jour pour comparer les performances relatives indépendamment de l'échelle de prix. Clique sur une entrée de légende pour l'afficher ou la masquer.</p>
+    <div class="dw-chart-box" id="price-box" data-draw="priceChart" style="min-height:340px;">—</div>
+    <div class="dw-legend-row" data-draw="priceLegend">—</div>
+  </section>
+
+  <section class="dw-panel">
+    <h2 class="dw-h2">Assistant crypto</h2>
+    <p class="dw-note">Pose une question en français ou en anglais sur ces 10 cryptos — corrélation, volatilité, performance, comparaison, panier diversifié — ou demande un prix/volume en direct. L'assistant détecte la langue de ta question et répond dans la même langue. Réponses factuelles uniquement, jamais un conseil d'achat ou de vente.</p>
+    <div class="dw-chat-log" id="chat-log"></div>
+    <div class="dw-chat-suggestions" id="chat-suggestions">
+      <span class="dw-chat-chip" data-q="Quelle crypto est la moins corrélée ?">Moins corrélée</span>
+      <span class="dw-chat-chip" data-q="Quelle crypto a le plus progressé ?">Meilleure performance</span>
+      <span class="dw-chat-chip" data-q="Compare BTC et ETH">Compare BTC / ETH</span>
+      <span class="dw-chat-chip" data-q="Propose un panier diversifié de 4 cryptos">Panier diversifié</span>
+      <span class="dw-chat-chip" data-q="Prix actuel de bitcoin">Prix en direct</span>
+      <span class="dw-chat-chip" data-q="aide">Aide</span>
+    </div>
+    <form class="dw-chat-row" id="chat-form">
+      <input type="text" id="chat-input" placeholder="Ex : volatilité de bitcoin" autocomplete="off" aria-label="Pose ta question à l'assistant crypto">
+      <button type="submit">Envoyer</button>
+    </form>
+  </section>
+
+  <footer class="dw-footer">
+    <details>
+      <summary>Méthodologie &amp; sources</summary>
+      <p>Prix historiques (heatmap, volatilité, performance, assistant) : API CoinMarketCap Pro, <code>/v5/cryptocurrency/ohlcv/historical</code>, bougies quotidiennes, fenêtre de 90 jours, pour BTC, ETH, XRP, BNB, SOL, DOGE, ADA, TRX, LINK et AVAX. Rendements : rendements logarithmiques quotidiens. Corrélation : corrélation de Pearson des rendements. Volatilité : écart-type des rendements quotidiens × √365 × 100, exprimé en pourcentage annualisé. La clé API CoinMarketCap utilisée pour récupérer ces données reste uniquement sur la machine de l'auteur — cette page intègre directement les résultats déjà calculés, jamais l'API ni une clé, donc rien n'est exposé ici. Le prix et le volume « en direct » de l'assistant viennent en revanche de l'API publique de CoinGecko (gratuite, sans clé), interrogée directement par ton navigateur au moment où tu poses la question. L'assistant donne des informations factuelles, jamais un conseil d'achat ou de vente. Code source complet : voir le dépôt GitHub de ce projet.</p>
+    </details>
+  </footer>
+</div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<script>
+var CORR_ROWS = [{"BTC": 1.0, "ETH": 0.9337476669640842, "XRP": 0.857871374315337, "BNB": 0.810399142165222, "SOL": 0.8666215838388485, "DOGE": 0.8526770391382795, "ADA": 0.8229939572255084, "TRX": 0.10254154408229561, "LINK": 0.6957996288712035, "AVAX": 0.5908993062455985}, {"BTC": 0.9337476669640842, "ETH": 1.0, "XRP": 0.8602427433861668, "BNB": 0.8179512298489975, "SOL": 0.8808915323527421, "DOGE": 0.8420453526059808, "ADA": 0.829800813724793, "TRX": 0.11936144530036383, "LINK": 0.7502531180873603, "AVAX": 0.6292483999750871}, {"BTC": 0.857871374315337, "ETH": 0.8602427433861668, "XRP": 1.0, "BNB": 0.7340973357893743, "SOL": 0.8882403196024448, "DOGE": 0.8916635780150994, "ADA": 0.8809763750541566, "TRX": 0.07899673050704484, "LINK": 0.7443902596538465, "AVAX": 0.5945897024143163}, {"BTC": 0.810399142165222, "ETH": 0.8179512298489975, "XRP": 0.7340973357893743, "BNB": 1.0, "SOL": 0.7980570742801247, "DOGE": 0.8205690728838593, "ADA": 0.7837496505410751, "TRX": 0.03315773890851161, "LINK": 0.6898859098731118, "AVAX": 0.6055500460692758}, {"BTC": 0.8666215838388485, "ETH": 0.8808915323527421, "XRP": 0.8882403196024448, "BNB": 0.7980570742801247, "SOL": 1.0, "DOGE": 0.8855800964100787, "ADA": 0.8831386590138115, "TRX": 0.08089759586537901, "LINK": 0.7812710461154702, "AVAX": 0.6360221172255907}, {"BTC": 0.8526770391382795, "ETH": 0.8420453526059808, "XRP": 0.8916635780150994, "BNB": 0.8205690728838593, "SOL": 0.8855800964100787, "DOGE": 1.0, "ADA": 0.9127146998310728, "TRX": 0.0897870081583405, "LINK": 0.754732909245793, "AVAX": 0.620649416390242}, {"BTC": 0.8229939572255084, "ETH": 0.829800813724793, "XRP": 0.8809763750541566, "BNB": 0.7837496505410751, "SOL": 0.8831386590138115, "DOGE": 0.9127146998310728, "ADA": 1.0, "TRX": 0.05953577564796705, "LINK": 0.7658366332581754, "AVAX": 0.6743076512463931}, {"BTC": 0.10254154408229561, "ETH": 0.11936144530036383, "XRP": 0.07899673050704484, "BNB": 0.03315773890851161, "SOL": 0.08089759586537901, "DOGE": 0.0897870081583405, "ADA": 0.05953577564796705, "TRX": 1.0, "LINK": -0.14465311925204016, "AVAX": 0.009486967917871339}, {"BTC": 0.6957996288712035, "ETH": 0.7502531180873603, "XRP": 0.7443902596538465, "BNB": 0.6898859098731118, "SOL": 0.7812710461154702, "DOGE": 0.754732909245793, "ADA": 0.7658366332581754, "TRX": -0.14465311925204016, "LINK": 1.0, "AVAX": 0.5988299197179273}, {"BTC": 0.5908993062455985, "ETH": 0.6292483999750871, "XRP": 0.5945897024143163, "BNB": 0.6055500460692758, "SOL": 0.6360221172255907, "DOGE": 0.620649416390242, "ADA": 0.6743076512463931, "TRX": 0.009486967917871339, "LINK": 0.5988299197179273, "AVAX": 1.0}];
+var VOL_ROWS = [{"": "AVAX", "annualized_volatility_pct": 87.27169400966461}, {"": "ADA", "annualized_volatility_pct": 73.0506177254041}, {"": "LINK", "annualized_volatility_pct": 71.8907155345988}, {"": "DOGE", "annualized_volatility_pct": 65.23126917016498}, {"": "XRP", "annualized_volatility_pct": 61.12923785416123}, {"": "SOL", "annualized_volatility_pct": 57.716377671662414}, {"": "ETH", "annualized_volatility_pct": 50.93227090643132}, {"": "BNB", "annualized_volatility_pct": 45.27156475787103}, {"": "BTC", "annualized_volatility_pct": 40.28692005889427}, {"": "TRX", "annualized_volatility_pct": 30.0505544791142}];
+var DATES = ["2026-08-30", "2026-08-31", "2026-09-01", "2026-09-02", "2026-09-03", "2026-09-04", "2026-09-05", "2026-09-06", "2026-09-07", "2026-09-08", "2026-09-09", "2026-09-10", "2026-09-11", "2026-09-12", "2026-09-13", "2026-09-14", "2026-09-15", "2026-09-16", "2026-09-17", "2026-09-18", "2026-09-19", "2026-09-20", "2026-09-21", "2026-09-22", "2026-09-23", "2026-09-24", "2026-09-25", "2026-09-26", "2026-09-27", "2026-09-28", "2026-09-29", "2026-09-30", "2026-10-01", "2026-10-02", "2026-10-03", "2026-10-04", "2026-10-05", "2026-10-06", "2026-10-07", "2026-10-08", "2026-10-09", "2026-10-10", "2026-10-11", "2026-10-12", "2026-10-13", "2026-10-14", "2026-10-15", "2026-10-16", "2026-10-17", "2026-10-18", "2026-10-19", "2026-10-20", "2026-10-21", "2026-10-22", "2026-10-23", "2026-10-24", "2026-10-25", "2026-10-26", "2026-10-27", "2026-10-28", "2026-10-29", "2026-10-30", "2026-10-31", "2026-11-01", "2026-11-02", "2026-11-03", "2026-11-04", "2026-11-05", "2026-11-06", "2026-11-07", "2026-11-08", "2026-11-09", "2026-11-10", "2026-11-11", "2026-11-12", "2026-11-13", "2026-11-14", "2026-11-15", "2026-11-16", "2026-11-17", "2026-11-18", "2026-11-19", "2026-11-20", "2026-11-21", "2026-11-22", "2026-11-23", "2026-11-24", "2026-11-25", "2026-11-26", "2026-11-27"];
+var PRICE_SERIES = {"BTC": [77667.57335298105, 78548.63425232602, 77403.62419920585, 77300.47890614565, 81271.74521290051, 79671.96685975797, 79823.86734808386, 80350.04312037546, 79115.84836277652, 78438.58091615305, 78259.51966638006, 76568.1241336471, 77173.79310139746, 77270.46527491958, 76838.15524254327, 78163.38016720852, 75612.51103336495, 76150.31858504775, 76403.7772208861, 80901.46008549353, 81233.67981712986, 81142.61209247915, 86602.91335708079, 86172.27764058074, 84383.00677859983, 84379.05976516742, 84034.92162957524, 84406.45318968751, 84458.0845693691, 83502.60830989778, 83622.43021508025, 83553.84844291648, 84853.10430819356, 84497.21352508402, 84763.5768977121, 86480.30544971857, 85786.59451741494, 85557.55917181681, 83275.9299285656, 81676.33791823736, 82546.32189731476, 82912.2255584479, 83679.46498095154, 81762.56175186585, 83095.1278318997, 81562.49210474773, 82141.45927553323, 81500.80722585204, 81382.14602460599, 82017.60130019377, 81853.53791171625, 82941.0021276786, 84011.96842646891, 81311.89136447197, 81074.18979173589, 80790.83922873675, 80024.01059011211, 80006.6549502845, 80805.0776451389, 81267.58911796588, 77775.11204077909, 77198.20988181833, 77434.74911904596, 78248.45234227352, 76677.29681835888, 77345.04507909859, 80405.28808649651, 75942.1223047358, 75746.92602037026, 75747.57827446428, 74584.65133153627, 75223.14580544694, 73720.12097145668, 73964.46694539268, 71342.96857543766, 68249.27202846098, 64128.051104094855, 65305.06425403416, 64855.842618646, 64893.946663624374, 62987.26641791069, 61901.82034143353, 58798.98092815199, 60094.09164696687, 61161.90983475094, 61210.98307020741, 59747.7657964424, 60378.19833738993, 60494.70989939743, 59866.37047640165], "ETH": [2417.938832638049, 2466.8203085092837, 2417.841974160806, 2391.5008638638406, 2508.0207088108014, 2456.0782471244343, 2480.7355032276378, 2514.5488715520883, 2490.9580755498287, 2484.94152771667, 2466.913815820139, 2437.098580938175, 2514.7338695805142, 2525.944674956935, 2477.0208529028214, 2514.407027225231, 2399.086987469867, 2416.119809449355, 2447.106735988903, 2611.3471911698234, 2631.9626626634094, 2642.997510990641, 2776.4682836927987, 2752.6325177568583, 2684.6919965731845, 2687.3014303245027, 2690.475697545185, 2695.213244304607, 2686.9268336139967, 2688.66880423223, 2676.722107571774, 2683.679359615704, 2705.537129357559, 2668.1512187046515, 2687.255282506614, 2726.5091175586977, 2711.0313827729487, 2697.5162989273244, 2573.527398495899, 2471.9126574319007, 2485.5386299019056, 2504.02771203744, 2534.6992402616775, 2444.3574425559505, 2496.625545948844, 2418.20711036467, 2440.480048602516, 2419.7673752950745, 2399.799009965133, 2408.7414070133354, 2404.815122302466, 2446.730791032617, 2470.7662145946374, 2386.189259344049, 2384.0772882125434, 2355.953683976564, 2326.920268023263, 2320.281277322271, 2347.7300549000115, 2357.6239771447504, 2249.498276416169, 2241.054338168182, 2252.747873121006, 2273.0521382712295, 2248.8861192995464, 2272.72590489793, 2422.311701639685, 2234.4762291926395, 2235.0473494818066, 2236.315270486699, 2120.98033997563, 2131.498501168682, 2050.180796081954, 2055.8763158532784, 2016.8297022089519, 1927.5888596600794, 1769.1204510403638, 1835.4952484913094, 1819.2759139527268, 1822.9612932123184, 1774.7490848243401, 1755.1897703802551, 1619.4321024342928, 1682.2045858661456, 1721.0757299284176, 1708.8512803145975, 1677.694841715444, 1690.7689882931327, 1687.7418365690467, 1661.0832882968693], "XRP": [1.3594976233282712, 1.3790482496346743, 1.3516368929456464, 1.3498141210924293, 1.451318514340968, 1.3989587673075334, 1.4124726066188749, 1.4228252983368146, 1.3977500819252278, 1.4162480492805485, 1.394423473778713, 1.3353221612991164, 1.356175314385183, 1.366560211740684, 1.3406127441862399, 1.4210134076492966, 1.28469235667876, 1.2993412832287943, 1.2958715003105166, 1.3961528819113467, 1.4104456172334632, 1.4098521117221803, 1.533043066140756, 1.5717597907004863, 1.5005571556719632, 1.5331144594765653, 1.5684130188933456, 1.5280978224751658, 1.5183584046973668, 1.496279095316106, 1.4900324220921626, 1.4883936561476323, 1.4940377270891743, 1.4849878221785067, 1.4865018713134668, 1.5201843961273216, 1.5074415610557437, 1.497333554965919, 1.4212579945661141, 1.379000563946639, 1.395343987025674, 1.4017291498443731, 1.409205754715011, 1.33950781987083, 1.3646210978235152, 1.3298017902085204, 1.3331855180758299, 1.310031122707572, 1.2925669293974702, 1.3049550153246054, 1.3027133781135034, 1.33445242662075, 1.3636192907171762, 1.3076560621741644, 1.2939429620533553, 1.298474774170099, 1.2944081815202209, 1.306900581195193, 1.3295861252179593, 1.324264682274773, 1.2348632344282917, 1.2544089281361934, 1.2501139091634548, 1.2498644498018896, 1.2478032684249594, 1.2773256764906098, 1.304650779850359, 1.2059908212401989, 1.1780783000545296, 1.1620489694270053, 1.1104625792889928, 1.0969241474155942, 1.055653282514841, 1.0528365317485395, 1.039928195678718, 1.0094443970565297, 0.913030925656219, 0.9746132049676927, 0.954669560484018, 0.9829199761233904, 0.9686034818461844, 0.9598072092995358, 0.9097073361155573, 0.9313616834950126, 0.9273805382801803, 0.9395990362287714, 0.9243723521226872, 0.9369451633766693, 0.9429065582571222, 0.9479996443642774], "BNB": [684.8091470413837, 691.0252517471314, 682.7491210799411, 687.9632633666861, 724.996188257956, 721.2604577230717, 766.9117518417352, 752.500753794364, 740.0272773732514, 752.4291783681507, 722.735233300456, 709.1333577523393, 726.9684348334423, 727.4531146396534, 716.3304749086652, 720.235872011135, 712.1606477044961, 725.5759554614405, 738.0019582421112, 761.016431312603, 762.0443864492847, 772.3481395263259, 798.8901182854088, 788.1557271172499, 767.2542384660394, 776.4987108580012, 776.799041128558, 773.2356309690377, 778.8973860101268, 763.8009533920282, 758.0860068473036, 768.1815860250283, 771.1843825424709, 768.1484707261168, 787.2660963943869, 795.264120622602, 786.8104891597129, 779.6159962027057, 772.3012965080059, 735.1309248198628, 742.0943932492248, 749.7680008284732, 753.537649630334, 732.1297110433597, 741.062209184331, 729.2614173441461, 728.6681558394379, 720.8940653759178, 717.0421494610536, 722.2553582766407, 730.9553542964896, 740.8236173169888, 745.8683276851752, 730.4766218251024, 738.837433045201, 738.6997763296494, 737.7245840170939, 741.4193637530367, 744.1480744709003, 758.6684408835308, 697.6913598990378, 703.3541108938991, 702.6133520005786, 711.8843170336802, 698.042739600008, 698.5309411256229, 719.5461037787055, 688.0279736910488, 693.1176174604074, 695.2441894490462, 683.2907011803152, 690.0752040902412, 679.5908555029116, 679.5052510986636, 656.0533716723077, 629.4333402694105, 581.3782324555575, 595.9890383499844, 590.691268514585, 596.0258050717158, 582.4876528459467, 579.591845534216, 539.0029860911205, 547.5115755975677, 558.5415046362351, 555.8504889072676, 547.7404331582011, 553.567319117775, 553.1615080364949, 554.1807772649705], "SOL": [101.87669239316561, 102.99690025580675, 99.98688044501937, 100.38562254731875, 103.97835691901516, 101.94948265859158, 103.18763198827368, 106.44762917940608, 103.86623561868294, 103.32512837220771, 101.60806253515842, 98.68991230339078, 102.39624642287406, 101.78559365603105, 99.24577650332428, 102.49505822273701, 96.8883629496077, 98.64186290680317, 101.6033962487557, 112.59921755381613, 111.01493813926307, 111.13291197774575, 118.75013066909415, 118.50741970344113, 114.9753520081906, 117.0091144529288, 122.00974430020908, 121.42564286815416, 122.0586991898453, 118.83672912758716, 119.05546427782207, 117.99481156139282, 118.39782865410295, 118.61514274854784, 119.64505702205483, 121.52859310480693, 120.75068446730977, 120.78763738721412, 116.22258948249218, 109.44225164826373, 109.13944660649247, 110.03403434511254, 111.24126311933392, 105.55936487299725, 106.7280112861002, 104.07444384684909, 105.33058302075148, 104.29664538594758, 103.31186611605635, 104.02469188460938, 104.92623290661737, 106.4223381022429, 106.79365736747755, 103.5423234236068, 102.7798636414282, 102.27166193112399, 101.22320617082302, 100.75485365574494, 101.25499714795619, 102.30749775514285, 95.49413118118277, 96.21875700176484, 95.34821101236166, 94.45462610418093, 91.8354589102592, 92.91903127915668, 95.48839072873737, 89.14337538857582, 90.05942916501239, 89.66865338403326, 86.24284107127683, 86.54930519622633, 83.26027053351827, 83.32108922410595, 81.66072892789131, 78.09608640967599, 70.17685626894398, 72.67892124677098, 71.50531745477143, 75.10516623003302, 73.62282964303378, 73.06595610526335, 68.7475126541903, 70.21524656751757, 70.57005415999261, 71.98179319318231, 69.63576917371229, 70.39323949686796, 70.93275945219673, 71.580272807461], "DOGE": [0.08209657859987976, 0.08281382266978246, 0.08164498920408092, 0.08163623865305243, 0.0877814356209696, 0.08481545896102269, 0.0896840503526578, 0.09081910910039405, 0.0906274283789896, 0.08999405750931008, 0.08616300554722293, 0.08291431721260258, 0.08428426154870253, 0.08485339929461581, 0.08242129886310333, 0.08363188753131218, 0.08007616534726171, 0.08086644357183824, 0.08171798648885192, 0.08741119682517332, 0.08772223771378126, 0.08728251553646706, 0.09962157751515338, 0.10036741339734832, 0.09269013216961246, 0.09574959248299299, 0.09894796848458902, 0.09676627219723029, 0.0970336786648549, 0.09387530798021529, 0.09385619749263677, 0.0944721408437955, 0.0943276750584232, 0.0929659691110282, 0.09282617677720408, 0.09587517509661525, 0.09543008220760804, 0.09374559989056507, 0.0889751353496315, 0.08403094414406402, 0.08534932247450613, 0.08571472331467363, 0.0867206613569456, 0.082172675528395, 0.08426919222333337, 0.08169425603849746, 0.08106488098936276, 0.0808383925886683, 0.07923143235171573, 0.07932545449364714, 0.07967471163673218, 0.08180879816141927, 0.08186668747059149, 0.07867608992312773, 0.07853720133711097, 0.07759484897507678, 0.07684218357784674, 0.07760142568381743, 0.07898238334335941, 0.0796984127495577, 0.07519896332622916, 0.07588238649186475, 0.07554648647031319, 0.07545979960040183, 0.07411441357172019, 0.07528172454816957, 0.07699666637869519, 0.07100248477035039, 0.07234041715659732, 0.07151276000948441, 0.06878054622197216, 0.06990257083404919, 0.06795908266932586, 0.06751492963889458, 0.06641752618444172, 0.06441188217728347, 0.05725201462907852, 0.05985636215957905, 0.058867730849497715, 0.060030314309998174, 0.0588017821590806, 0.05811865948882457, 0.05428417519597638, 0.05518621016590657, 0.055266303831271936, 0.056302357661200585, 0.05524761872055246, 0.05596815987031449, 0.05638465334443436, 0.05766737928206013], "ADA": [0.19270740496525635, 0.19776304721869556, 0.1965177982752651, 0.20066386195924252, 0.22122688342065483, 0.21127507106817234, 0.2185317881657281, 0.2231203895759767, 0.2206218032398188, 0.2193091299192769, 0.21194526129619948, 0.2047169368408795, 0.20616426903885388, 0.20741826080123268, 0.20360173651232708, 0.2085784647589198, 0.19542319681199571, 0.19608049893311938, 0.20260421674339288, 0.2245400259335537, 0.2277636914726881, 0.2279669962410818, 0.24481158930120067, 0.25412618762635686, 0.23834813369293217, 0.2480149468650567, 0.2584720724786629, 0.25430828597347155, 0.2555152841409373, 0.24712426986615385, 0.24429858648179462, 0.24659257070518048, 0.24626734918041795, 0.24437475592257776, 0.24420801392987565, 0.25924991258969504, 0.2705368786296075, 0.2674870056828397, 0.2554153450333516, 0.23194521609776855, 0.2429169846633094, 0.24930633534828908, 0.25197068715666576, 0.23312992315092287, 0.23558587505861597, 0.22980593734148305, 0.22971802468243185, 0.2255340034555167, 0.21942126413147128, 0.2209391434916063, 0.21799510613897602, 0.22378206233260425, 0.2249787229838587, 0.21202521152226253, 0.21045060535080184, 0.20789923243055386, 0.20391465005218562, 0.20623086994199896, 0.2057670880011273, 0.20578444358065484, 0.19017138992985327, 0.19510491618647754, 0.19275442182713648, 0.1928513886200643, 0.18821341726029545, 0.1903399505912233, 0.19745951227701622, 0.18054783238262287, 0.18388945379952396, 0.1815807854919583, 0.17478282817843366, 0.17700225637291656, 0.1737909954908605, 0.17440099988146998, 0.17413495786667765, 0.16816170198729793, 0.14752539134189668, 0.15524475849211505, 0.1529028015165478, 0.15519952309491156, 0.15144043985576394, 0.15165042631126152, 0.14291089698598433, 0.14425940068267984, 0.14458983141617374, 0.14828402231642, 0.14435267709727737, 0.14576149420458553, 0.14839176397352008, 0.14826410172085835], "TRX": [0.3360445772311841, 0.3325515203352329, 0.32225606568436715, 0.3251111594297036, 0.33080588832336155, 0.33153704784643706, 0.3339267500007661, 0.33523327753104404, 0.33448497326262394, 0.33882274805468177, 0.3388752838845507, 0.3398713398662747, 0.33848306611991347, 0.3398455861953453, 0.3383067153064686, 0.33806291586219156, 0.33282155248860146, 0.33540780674208515, 0.3346605246016162, 0.3382754092705291, 0.33973253484031124, 0.3425415030604196, 0.34456217513638576, 0.3419793526198908, 0.34191649542713026, 0.34013129955480337, 0.3381509435919408, 0.33428286921117184, 0.3333823700817179, 0.3354099279664807, 0.3343868519406084, 0.3373781316572081, 0.33482595768245094, 0.33464916321823507, 0.33546145801752797, 0.33563646408390474, 0.3360904423298278, 0.3353995371896282, 0.335182692493876, 0.33256356342486665, 0.33172589179545703, 0.3305801197781804, 0.3299102540247737, 0.32872803123381267, 0.3271032404771548, 0.3322046915730991, 0.3320792707885208, 0.33492079443434475, 0.3334531385155359, 0.33239508563066367, 0.3317246180204787, 0.33102783469431135, 0.3305816464608579, 0.3281696309447716, 0.3295671720088137, 0.3288884860124691, 0.3300060576138977, 0.3289205983164016, 0.33109673467497425, 0.3294461960866328, 0.3504334533059843, 0.3276825705234991, 0.302367851445902, 0.31281173408031043, 0.3189478020943023, 0.32139057205110594, 0.31979004472060135, 0.3177730548285458, 0.317900861491896, 0.3196234573171548, 0.31905336057066325, 0.31737456310253637, 0.317484021572651, 0.31658939369688543, 0.31540654673845525, 0.31182244759563676, 0.30665160234529165, 0.3052512939968969, 0.304982969111658, 0.30807562122043586, 0.30947844122976387, 0.3101089204009778, 0.30158363435369434, 0.3048333202471292, 0.30526106444127676, 0.30953482459300413, 0.30783507848718805, 0.30361779372598474, 0.3036681654500573, 0.30060826439882143], "LINK": [11.157139498014013, 11.315423707879637, 11.223751109784951, 11.104595935120606, 11.835028959355526, 11.638562788680433, 12.049006827909187, 13.223809965063223, 12.757634544089111, 12.516329389970927, 11.803998656257095, 11.459658492452897, 11.539269577664086, 11.504168381488858, 11.20186845546458, 11.510757245602571, 10.89103580438513, 11.047363393025313, 11.390056094128514, 12.228726002957519, 12.428622127973778, 12.512976023359785, 13.134330164550722, 13.032178098367174, 12.353864417557121, 13.206987223608445, 13.918908686298264, 14.154917898341319, 14.037886921281709, 15.442646993490918, 14.597478323560916, 14.358115179761274, 14.382876616196327, 13.798003389036271, 14.11556369796875, 14.274962041445747, 13.86117405484284, 13.959114334015304, 13.32896927497398, 12.695834847765997, 12.806872322957414, 13.010016747892118, 13.338030148303924, 12.619960300031366, 12.874810143045234, 12.418884808102979, 12.451733953232605, 12.33410977611738, 11.971059017032674, 12.024982620356003, 12.043903491256978, 12.32092701519145, 12.48471864787183, 11.94316616914343, 11.814298067571556, 11.615338652147807, 11.434389145258214, 11.37897373053499, 11.56736808413236, 11.79444804255162, 10.593948400273243, 11.437139119481357, 11.652036262824044, 11.383881487403285, 11.111664445540006, 11.035171449976653, 11.44248044646294, 10.65096217228067, 10.844605675194506, 10.819489619911188, 10.385355032336165, 10.635283990737644, 10.277070058320353, 10.1931651618638, 10.131870934483858, 9.831422817417618, 8.872721835403459, 9.283299405977564, 9.12319285562825, 9.308446971964502, 9.090820264877218, 8.989904163523326, 8.530904829247577, 8.596371568545049, 8.808973258266555, 8.999414766290451, 8.83790809870412, 9.047487157341164, 9.270195996945503, 9.356253679233404], "AVAX": [7.112916415946186, 7.230126805882596, 7.219492832813766, 7.18541083411279, 7.518126303886236, 7.3848251444669195, 7.594252217326359, 7.907874535723003, 8.086604925537772, 8.005027143331027, 7.794910090210166, 7.4287864557290195, 7.455604025793738, 7.400791004948373, 7.291378170771956, 7.561275604780811, 7.273459309737977, 7.472395777104212, 7.611245668987091, 8.198013098447365, 10.086183739578015, 11.337066487492166, 11.227928890639893, 11.283516023942218, 10.26876313195159, 10.188395321180867, 10.652303932964156, 10.859573387214706, 10.911215647986577, 10.593069034597265, 11.435551069631254, 10.933302714374717, 10.999374163301777, 10.804361417089046, 11.123674126300639, 11.108187326380314, 11.141275914942737, 11.624901692141552, 11.131030888436372, 10.076571923753448, 10.341125415998306, 10.356106975416685, 10.958769479684019, 10.141085768580973, 10.222501820274113, 9.993754062094451, 10.032499333076144, 9.946821276408784, 9.754705806113032, 9.76697950442062, 9.598262336264419, 9.743240070668476, 9.6483979361004, 9.116143645722762, 9.047340189489686, 8.986773843066072, 8.914212398123205, 8.956566261942745, 8.953106907563368, 8.990286207596132, 8.265631183727102, 8.53960030460393, 8.558518394221752, 8.689561562482663, 8.387328138254729, 8.523580311622052, 8.739670326335087, 8.151292341434054, 8.329466431298147, 8.221354641036815, 7.915887171002704, 8.633205918611717, 8.370451471732968, 8.516096139396806, 8.344381973125243, 8.221081593376443, 7.091214010262172, 7.297036618874909, 7.107427956834217, 7.284039842303352, 7.03417386866595, 6.981660798384519, 6.510599906292021, 6.572321933544248, 6.675818530480861, 6.777077927383954, 6.564468289045901, 6.623553935187521, 6.584007862549198, 6.604458992939711]};
+
+</script>
+<script>
+(function () {
+  'use strict';
+
+  var SYMBOLS = ["BTC", "ETH", "XRP", "BNB", "SOL", "DOGE", "ADA", "TRX", "LINK", "AVAX"];
+  var hiddenSymbols = new Set();
+
+  // ---------------- Minimal local "dash" runtime (embedded data, no external platform) ----------------
+  var dash = (function () {
+    var params = { symbolA: 'BTC', symbolB: 'ETH', basketN: 3 };
+    var calcs = {};
+    var drawFns = {};
+    var cache = {};
+    var DATASETS = { correlation: CORR_ROWS, volatility: VOL_ROWS, prices: (function () {
+      return DATES.map(function (d, i) {
+        var o = { '': d };
+        SYMBOLS.forEach(function (s) { o[s] = PRICE_SERIES[s][i]; });
+        return o;
+      });
+    })() };
+    var COLORS = ['#4C72B0', '#DD8452', '#55A868', '#C44E52', '#8172B2', '#937860', '#DA8BC3', '#8C8C8C', '#CCB974', '#64B5CD'];
+
+    function calc(id, opts) { calcs[id] = opts; }
+    function data(id) {
+      if (cache[id]) return cache[id];
+      var out;
+      if (calcs[id]) {
+        var opts = calcs[id];
+        var rows = DATASETS[opts.inputs[0]];
+        var result;
+        try { result = opts.fn(rows); } catch (e) { result = []; }
+        out = { status: 'ok', data: result };
+      } else if (DATASETS[id]) {
+        out = { status: 'ok', data: DATASETS[id] };
+      } else {
+        out = { status: 'error' };
+      }
+      cache[id] = out;
+      return out;
+    }
+    function draw(name, fn) {
+      if (fn) drawFns[name] = fn;
+      var f = drawFns[name];
+      if (!f) return;
+      var el = document.querySelector('[data-draw="' + name + '"]');
+      if (!el) return;
+      try { f(el); } catch (e) { if (window.console) console.error('draw ' + name + ' failed:', e); }
+    }
+    function setParams(p) {
+      Object.keys(p).forEach(function (k) { params[k] = p[k]; });
+      cache = {};
+      Object.keys(drawFns).forEach(function (name) { draw(name); });
+    }
+    function getParams() { return params; }
+
+    return { calc: calc, data: data, draw: draw, params: getParams, setParams: setParams, colors: COLORS };
+  })();
+
+  function num(v) {
+    var n = typeof v === 'number' ? v : parseFloat(v);
+    return Number.isFinite(n) ? n : null;
+  }
+
+  function ok(state) {
+    return !!(state && state.status === 'ok' && state.data && state.data.length);
+  }
+
+  function buildMatrix(rows) {
+    var matrix = {};
+    SYMBOLS.forEach(function (rowSym, i) {
+      var row = rows[i] || {};
+      matrix[rowSym] = {};
+      SYMBOLS.forEach(function (colSym) { matrix[rowSym][colSym] = num(row[colSym]); });
+    });
+    return matrix;
+  }
+
+  function ensureTooltip(container) {
+    var t = container.querySelector(':scope > .dw-tooltip');
+    if (!t) {
+      t = document.createElement('div');
+      t.className = 'dw-tooltip';
+      container.appendChild(t);
+    }
+    return t;
+  }
+  function showTip(container, event, text) {
+    var t = ensureTooltip(container);
+    t.textContent = text;
+    t.style.opacity = '1';
+    moveTip(container, event);
+  }
+  function moveTip(container, event) {
+    var t = ensureTooltip(container);
+    var rect = container.getBoundingClientRect();
+    t.style.left = (event.clientX - rect.left + 12) + 'px';
+    t.style.top = (event.clientY - rect.top + 12) + 'px';
+  }
+  function hideTip(container) {
+    ensureTooltip(container).style.opacity = '0';
+  }
+
+  // ---------------- Calcs (all derived client-side from the embedded data) ----------------
+
+  dash.calc('leastCorrelated', {
+    inputs: ['correlation'],
+    fn: function (rows) {
+      if (!rows || !rows.length) return [];
+      var matrix = buildMatrix(rows);
+      var best = null;
+      SYMBOLS.forEach(function (s) {
+        var others = SYMBOLS.filter(function (x) { return x !== s; });
+        var avg = others.reduce(function (a, o) { return a + Math.abs(matrix[s][o]); }, 0) / others.length;
+        if (!best || avg < best.avgAbsCorr) best = { symbol: s, avgAbsCorr: avg };
+      });
+      return best ? [best] : [];
+    }
+  });
+
+  dash.calc('mostCorrelatedPair', {
+    inputs: ['correlation'],
+    fn: function (rows) {
+      if (!rows || !rows.length) return [];
+      var matrix = buildMatrix(rows);
+      var best = null;
+      for (var i = 0; i < SYMBOLS.length; i++) {
+        for (var j = i + 1; j < SYMBOLS.length; j++) {
+          var v = matrix[SYMBOLS[i]][SYMBOLS[j]];
+          if (!best || v > best.value) best = { a: SYMBOLS[i], b: SYMBOLS[j], value: v };
+        }
+      }
+      return best ? [best] : [];
+    }
+  });
+
+  dash.calc('volExtremes', {
+    inputs: ['volatility'],
+    fn: function (rows) {
+      if (!rows || !rows.length) return [];
+      var parsed = rows.map(function (r) { return { symbol: r[''], vol: num(r.annualized_volatility_pct) }; })
+        .filter(function (r) { return r.symbol && r.vol != null; });
+      if (!parsed.length) return [];
+      var most = parsed.reduce(function (a, b) { return b.vol > a.vol ? b : a; });
+      var least = parsed.reduce(function (a, b) { return b.vol < a.vol ? b : a; });
+      return [{
+        mostVolatileSymbol: most.symbol, mostVolatileValue: most.vol,
+        leastVolatileSymbol: least.symbol, leastVolatileValue: least.vol
+      }];
+    }
+  });
+
+  dash.calc('volRanked', {
+    inputs: ['volatility'],
+    fn: function (rows) {
+      if (!rows || !rows.length) return [];
+      return rows.map(function (r) { return { symbol: r[''], vol: num(r.annualized_volatility_pct) }; })
+        .filter(function (r) { return r.symbol && r.vol != null; })
+        .sort(function (a, b) { return b.vol - a.vol; });
+    }
+  });
+
+  dash.calc('diversifiedBasket', {
+    inputs: ['correlation'],
+    fn: function (rows) {
+      if (!rows || !rows.length) return [];
+      var n = Math.max(2, Math.min(10, Number(dash.params().basketN) || 3));
+      var matrix = buildMatrix(rows);
+      var avgAbs = {};
+      SYMBOLS.forEach(function (s) {
+        var others = SYMBOLS.filter(function (x) { return x !== s; });
+        avgAbs[s] = others.reduce(function (a, o) { return a + Math.abs(matrix[s][o]); }, 0) / others.length;
+      });
+      var ordered = SYMBOLS.slice().sort(function (a, b) { return avgAbs[a] - avgAbs[b]; });
+      var selected = [ordered[0]];
+      while (selected.length < n) {
+        var remaining = SYMBOLS.filter(function (s) { return selected.indexOf(s) === -1; });
+        var bestS = null, bestScore = Infinity;
+        remaining.forEach(function (s) {
+          var score = selected.reduce(function (a, sel) { return a + Math.abs(matrix[s][sel]); }, 0) / selected.length;
+          if (score < bestScore) { bestScore = score; bestS = s; }
+        });
+        selected.push(bestS);
+      }
+      return selected.map(function (s, i) { return { rank: i + 1, symbol: s }; });
+    }
+  });
+
+  dash.calc('normalizedPrices', {
+    inputs: ['prices'],
+    fn: function (rows) {
+      if (!rows || !rows.length) return [];
+      var base = {};
+      SYMBOLS.forEach(function (s) { base[s] = num(rows[0][s]); });
+      return rows.map(function (r) {
+        var out = { date: r[''] };
+        SYMBOLS.forEach(function (s) {
+          var v = num(r[s]);
+          out[s] = (v != null && base[s]) ? (v / base[s] * 100) : null;
+        });
+        return out;
+      });
+    }
+  });
+
+  // ---------------- Simple text draws ----------------
+
+  dash.draw('summarySym1', function (el) { var s = dash.data('leastCorrelated'); el.textContent = ok(s) ? s.data[0].symbol : '—'; });
+  dash.draw('summarySym2', function (el) { var s = dash.data('volExtremes'); el.textContent = ok(s) ? s.data[0].mostVolatileSymbol : '—'; });
+  dash.draw('summarySym3', function (el) { var s = dash.data('volExtremes'); el.textContent = ok(s) ? s.data[0].leastVolatileSymbol : '—'; });
+
+  dash.draw('leastCorrSymbol', function (el) { var s = dash.data('leastCorrelated'); el.textContent = ok(s) ? s.data[0].symbol : '—'; });
+  dash.draw('leastCorrValue', function (el) { var s = dash.data('leastCorrelated'); el.textContent = ok(s) ? s.data[0].avgAbsCorr.toFixed(2) : '—'; });
+  dash.draw('mostPairA', function (el) { var s = dash.data('mostCorrelatedPair'); el.textContent = ok(s) ? s.data[0].a : '—'; });
+  dash.draw('mostPairB', function (el) { var s = dash.data('mostCorrelatedPair'); el.textContent = ok(s) ? s.data[0].b : '—'; });
+  dash.draw('mostPairValue', function (el) { var s = dash.data('mostCorrelatedPair'); el.textContent = ok(s) ? s.data[0].value.toFixed(2) : '—'; });
+  dash.draw('mostVolSymbol', function (el) { var s = dash.data('volExtremes'); el.textContent = ok(s) ? s.data[0].mostVolatileSymbol : '—'; });
+  dash.draw('mostVolValue', function (el) { var s = dash.data('volExtremes'); el.textContent = ok(s) ? s.data[0].mostVolatileValue.toFixed(1) + '%' : '—'; });
+  dash.draw('leastVolSymbol', function (el) { var s = dash.data('volExtremes'); el.textContent = ok(s) ? s.data[0].leastVolatileSymbol : '—'; });
+  dash.draw('leastVolValue', function (el) { var s = dash.data('volExtremes'); el.textContent = ok(s) ? s.data[0].leastVolatileValue.toFixed(1) + '%' : '—'; });
+
+  // ---------------- Heatmap ----------------
+
+  dash.draw('heatmap', function (el) {
+    var state = dash.data('correlation');
+    if (!ok(state)) { el.textContent = '—'; return; }
+    var rows = state.data;
+    var matrix = buildMatrix(rows);
+    var n = SYMBOLS.length;
+    var width = el.clientWidth || 600;
+    var margin = { top: 6, right: 10, bottom: 56, left: 52 };
+    var size = Math.max(240, Math.min(width - margin.left - margin.right, 520));
+    var totalW = size + margin.left + margin.right;
+    var totalH = size + margin.top + margin.bottom;
+    var cell = size / n;
+
+    var svg = d3.select(el).select('svg');
+    if (svg.empty()) {
+      Array.prototype.slice.call(el.childNodes).forEach(function (n) { if (n.nodeType === 3) el.removeChild(n); });
+      svg = d3.select(el).append('svg').attr('role', 'img').attr('aria-label', 'Carte de chaleur des corrélations entre les dix actifs');
+      svg.append('g').attr('class', 'cells');
+      svg.append('g').attr('class', 'x-axis');
+      svg.append('g').attr('class', 'y-axis');
+    }
+    svg.attr('viewBox', '0 0 ' + totalW + ' ' + totalH).attr('width', '100%').attr('height', totalH);
+
+    var color = d3.scaleSequential(d3.interpolateRdBu).domain([-1, 1]);
+
+    var cellsData = [];
+    SYMBOLS.forEach(function (rowSym, i) {
+      SYMBOLS.forEach(function (colSym, j) {
+        cellsData.push({ rowSym: rowSym, colSym: colSym, i: i, j: j, value: matrix[rowSym][colSym] });
+      });
+    });
+
+    var g = svg.select('g.cells').attr('transform', 'translate(' + margin.left + ',' + margin.top + ')');
+
+    var rectSel = g.selectAll('rect.cell').data(cellsData, function (d) { return d.rowSym + '|' + d.colSym; });
+    rectSel.join(
+      function (enter) {
+        return enter.append('rect').attr('class', 'cell')
+          .attr('x', function (d) { return d.j * cell; }).attr('y', function (d) { return d.i * cell; })
+          .attr('width', cell).attr('height', cell)
+          .style('fill', function (d) { return color(d.value); })
+          .on('mouseenter', function (event, d) { showTip(el, event, d.rowSym + ' × ' + d.colSym + ': ' + d.value.toFixed(2)); })
+          .on('mousemove', function (event) { moveTip(el, event); })
+          .on('mouseleave', function () { hideTip(el); });
+      },
+      function (update) {
+        return update
+          .attr('x', function (d) { return d.j * cell; }).attr('y', function (d) { return d.i * cell; })
+          .attr('width', cell).attr('height', cell)
+          .style('fill', function (d) { return color(d.value); });
+      },
+      function (exit) { return exit.remove(); }
+    );
+
+    var showLabels = cell > 30;
+    var labelSel = g.selectAll('text.cell-label').data(showLabels ? cellsData : [], function (d) { return d.rowSym + '|' + d.colSym; });
+    labelSel.join(
+      function (enter) {
+        return enter.append('text').attr('class', 'cell-label')
+          .attr('x', function (d) { return d.j * cell + cell / 2; }).attr('y', function (d) { return d.i * cell + cell / 2; })
+          .attr('text-anchor', 'middle').attr('dominant-baseline', 'central')
+          .style('font-size', Math.min(11, cell * 0.28) + 'px').style('pointer-events', 'none')
+          .style('fill', function (d) { return Math.abs(d.value) > 0.55 ? '#fff' : '#1a1a1a'; })
+          .text(function (d) { return d.value.toFixed(2); });
+      },
+      function (update) {
+        return update
+          .attr('x', function (d) { return d.j * cell + cell / 2; }).attr('y', function (d) { return d.i * cell + cell / 2; })
+          .style('font-size', Math.min(11, cell * 0.28) + 'px')
+          .style('fill', function (d) { return Math.abs(d.value) > 0.55 ? '#fff' : '#1a1a1a'; })
+          .text(function (d) { return d.value.toFixed(2); });
+      },
+      function (exit) { return exit.remove(); }
+    );
+
+    var xScale = d3.scalePoint().domain(SYMBOLS).range([0, size]).padding(0.5);
+    var yScale = d3.scalePoint().domain(SYMBOLS).range([0, size]).padding(0.5);
+    svg.select('g.x-axis').attr('transform', 'translate(' + margin.left + ',' + (margin.top + size) + ')')
+      .call(d3.axisBottom(xScale).tickSize(0))
+      .call(function (g) { g.select('.domain').remove(); })
+      .selectAll('text').attr('transform', 'rotate(-40)').attr('text-anchor', 'end');
+    svg.select('g.y-axis').attr('transform', 'translate(' + margin.left + ',' + margin.top + ')')
+      .call(d3.axisLeft(yScale).tickSize(0))
+      .call(function (g) { g.select('.domain').remove(); });
+  });
+
+  // ---------------- Volatility bar chart ----------------
+
+  dash.draw('volChart', function (el) {
+    var state = dash.data('volRanked');
+    if (!ok(state)) { el.textContent = '—'; return; }
+    var rows = state.data;
+    var width = el.clientWidth || 600;
+    var barH = 26, gap = 10;
+    var margin = { top: 4, right: 56, bottom: 4, left: 54 };
+    var innerW = Math.max(120, width - margin.left - margin.right);
+    var height = rows.length * (barH + gap);
+
+    var svg = d3.select(el).select('svg');
+    if (svg.empty()) {
+      Array.prototype.slice.call(el.childNodes).forEach(function (n) { if (n.nodeType === 3) el.removeChild(n); });
+      svg = d3.select(el).append('svg').attr('role', 'img').attr('aria-label', 'Volatilité annualisée par actif, classée de la plus élevée à la plus faible');
+      svg.append('g').attr('class', 'bars');
+    }
+    svg.attr('viewBox', '0 0 ' + width + ' ' + (height + margin.top + margin.bottom)).attr('width', '100%').attr('height', height + margin.top + margin.bottom);
+
+    var maxVal = d3.max(rows, function (d) { return d.vol; }) || 1;
+    var xScale = d3.scaleLinear().domain([0, maxVal * 1.1]).range([0, innerW]);
+
+    var g = svg.select('g.bars').attr('transform', 'translate(' + margin.left + ',' + margin.top + ')');
+
+    var rowSel = g.selectAll('g.vol-row').data(rows, function (d) { return d.symbol; });
+    var rowEnter = rowSel.enter().append('g').attr('class', 'vol-row');
+    rowEnter.append('text').attr('class', 'vol-label');
+    rowEnter.append('rect').attr('class', 'vol-bar');
+    rowEnter.append('text').attr('class', 'vol-value');
+
+    var rowMerge = rowEnter.merge(rowSel)
+      .attr('transform', function (d, i) { return 'translate(0,' + i * (barH + gap) + ')'; });
+
+    rowMerge.select('text.vol-label')
+      .attr('x', -8).attr('y', barH / 2).attr('text-anchor', 'end').attr('dominant-baseline', 'central')
+      .style('font-size', 'var(--fs-caption)').style('fill', 'var(--color-fg)')
+      .text(function (d) { return d.symbol; });
+
+    rowMerge.select('rect.vol-bar')
+      .attr('x', 0).attr('y', 0).attr('height', barH)
+      .style('fill', dash.colors[0])
+      .attr('width', function (d) { return xScale(d.vol); });
+
+    rowMerge.select('text.vol-value')
+      .attr('x', function (d) { return xScale(d.vol) + 8; }).attr('y', barH / 2).attr('dominant-baseline', 'central')
+      .style('font-size', 'var(--fs-caption)').style('fill', 'var(--color-fg-muted)').style('font-variant-numeric', 'tabular-nums')
+      .text(function (d) { return d.vol.toFixed(1) + '%'; });
+
+    rowSel.exit().remove();
+  });
+
+  // ---------------- Explore panel ----------------
+
+  dash.draw('selA', function (el) {
+    if (!el.options.length) SYMBOLS.forEach(function (s) { el.add(new Option(s, s)); });
+    el.value = dash.params().symbolA || 'BTC';
+    el.onchange = function () { dash.setParams({ symbolA: el.value }); };
+  });
+  dash.draw('selB', function (el) {
+    if (!el.options.length) SYMBOLS.forEach(function (s) { el.add(new Option(s, s)); });
+    el.value = dash.params().symbolB || 'ETH';
+    el.onchange = function () { dash.setParams({ symbolB: el.value }); };
+  });
+
+  dash.draw('pairLabel', function (el) {
+    var a = dash.params().symbolA || 'BTC';
+    var b = dash.params().symbolB || 'ETH';
+    el.textContent = a + ' / ' + b;
+  });
+
+  dash.draw('pairValue', function (el) {
+    var state = dash.data('correlation');
+    var a = dash.params().symbolA || 'BTC';
+    var b = dash.params().symbolB || 'ETH';
+    if (!ok(state)) { el.textContent = '—'; return; }
+    var matrix = buildMatrix(state.data);
+    var v = matrix[a] && matrix[a][b];
+    el.textContent = (v == null) ? '—' : v.toFixed(2);
+  });
+
+  dash.draw('basketSlider', function (el) {
+    if (!el.dataset.wired) {
+      el.dataset.wired = '1';
+      el.oninput = function () { dash.setParams({ basketN: Number(el.value) }); };
+    }
+    el.value = dash.params().basketN || 3;
+  });
+
+  dash.draw('basketNLabel', function (el) {
+    el.textContent = (dash.params().basketN || 3) + ' actifs';
+  });
+
+  dash.draw('basketList', function (el) {
+    var state = dash.data('diversifiedBasket');
+    if (!ok(state)) { el.textContent = '—'; return; }
+    el.innerHTML = '';
+    state.data.forEach(function (r) {
+      var chip = document.createElement('span');
+      chip.className = 'dw-basket-chip';
+      chip.textContent = r.symbol;
+      el.appendChild(chip);
+    });
+  });
+
+  // ---------------- Price performance chart ----------------
+
+  dash.draw('priceChart', function (el) {
+    var state = dash.data('normalizedPrices');
+    if (!ok(state)) { el.textContent = '—'; return; }
+    var rows = state.data;
+    var width = el.clientWidth || 600;
+    var height = 320;
+    var margin = { top: 10, right: 16, bottom: 26, left: 42 };
+    var innerW = Math.max(100, width - margin.left - margin.right);
+    var innerH = height - margin.top - margin.bottom;
+
+    var parseDate = d3.utcParse('%Y-%m-%d');
+    var dates = rows.map(function (r) { return parseDate(r.date); });
+    var xScale = d3.scaleUtc().domain(d3.extent(dates)).range([0, innerW]);
+    var allVals = [];
+    rows.forEach(function (r) { SYMBOLS.forEach(function (s) { if (r[s] != null) allVals.push(r[s]); }); });
+    var yScale = d3.scaleLinear().domain(d3.extent(allVals)).nice().range([innerH, 0]);
+
+    var svg = d3.select(el).select('svg');
+    if (svg.empty()) {
+      Array.prototype.slice.call(el.childNodes).forEach(function (n) { if (n.nodeType === 3) el.removeChild(n); });
+      svg = d3.select(el).append('svg').attr('role', 'img').attr('aria-label', 'Performance des prix normalisée des dix actifs sur 90 jours, base 100');
+      var plot = svg.append('g').attr('class', 'plot');
+      plot.append('g').attr('class', 'x-axis');
+      plot.append('g').attr('class', 'y-axis');
+      plot.append('g').attr('class', 'lines');
+    }
+    svg.attr('viewBox', '0 0 ' + width + ' ' + height).attr('width', '100%').attr('height', height);
+    svg.select('g.plot').attr('transform', 'translate(' + margin.left + ',' + margin.top + ')');
+    var moisAbbr = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
+    var formatDateFr = function (d) { return d.getUTCDate() + ' ' + moisAbbr[d.getUTCMonth()]; };
+    svg.select('g.x-axis').attr('transform', 'translate(0,' + innerH + ')').call(d3.axisBottom(xScale).ticks(5).tickFormat(formatDateFr));
+    svg.select('g.y-axis').call(d3.axisLeft(yScale).ticks(5));
+
+    var line = d3.line().defined(function (d) { return d.v != null; }).x(function (d) { return xScale(d.date); }).y(function (d) { return yScale(d.v); });
+
+    var series = SYMBOLS.map(function (s, idx) {
+      return {
+        symbol: s,
+        color: dash.colors[idx % dash.colors.length],
+        points: rows.map(function (r, i) { return { date: dates[i], v: r[s] }; })
+      };
+    });
+
+    var lineSel = svg.select('g.lines').selectAll('path.series').data(series, function (d) { return d.symbol; });
+    lineSel.join(
+      function (enter) {
+        return enter.append('path').attr('class', 'series')
+          .attr('fill', 'none').attr('stroke-width', 2)
+          .style('stroke', function (d) { return d.color; })
+          .attr('d', function (d) { return line(d.points); })
+          .style('display', function (d) { return hiddenSymbols.has(d.symbol) ? 'none' : null; });
+      },
+      function (update) {
+        return update
+          .attr('d', function (d) { return line(d.points); })
+          .style('stroke', function (d) { return d.color; })
+          .style('display', function (d) { return hiddenSymbols.has(d.symbol) ? 'none' : null; });
+      },
+      function (exit) { return exit.remove(); }
+    );
+  });
+
+  dash.draw('priceLegend', function (el) {
+    var state = dash.data('normalizedPrices');
+    if (!ok(state)) { return; }
+    if (el.childElementCount) return;
+    SYMBOLS.forEach(function (s, idx) {
+      var item = document.createElement('span');
+      item.className = 'dw-legend-item';
+      var sw = document.createElement('span');
+      sw.className = 'dw-legend-swatch';
+      sw.style.background = dash.colors[idx % dash.colors.length];
+      var label = document.createElement('span');
+      label.textContent = s;
+      item.appendChild(sw);
+      item.appendChild(label);
+      item.onclick = function () {
+        if (hiddenSymbols.has(s)) hiddenSymbols.delete(s); else hiddenSymbols.add(s);
+        item.style.opacity = hiddenSymbols.has(s) ? '0.35' : '1';
+        dash.draw('priceChart');
+      };
+      el.appendChild(item);
+    });
+  });
+})();
+</script>
+<script>
+(function () {
+  'use strict';
+
+  var SYMBOLS = ["BTC", "ETH", "XRP", "BNB", "SOL", "DOGE", "ADA", "TRX", "LINK", "AVAX"];
+
+  // Noms usuels -> ticker, pour accepter "bitcoin", "ethereum", etc.
+  var ALIASES = {
+    "bitcoin": "BTC",
+    "ethereum": "ETH", "ether": "ETH",
+    "ripple": "XRP",
+    "binance coin": "BNB", "binancecoin": "BNB", "bnb chain": "BNB",
+    "solana": "SOL",
+    "dogecoin": "DOGE", "doge coin": "DOGE",
+    "cardano": "ADA",
+    "tron": "TRX",
+    "chainlink": "LINK",
+    "avalanche": "AVAX"
+  };
+
+  // Identifiants CoinGecko (API publique, gratuite, sans clé) pour le prix
+  // en direct -- pas d'identifiant CMC ici : embarquer une vraie clé CMC
+  // dans une page publique l'exposerait à n'importe qui.
+  var COINGECKO_IDS = {
+    BTC: "bitcoin", ETH: "ethereum", XRP: "ripple", BNB: "binancecoin",
+    SOL: "solana", DOGE: "dogecoin", ADA: "cardano", TRX: "tron",
+    LINK: "chainlink", AVAX: "avalanche-2"
+  };
+
+  // ---- Dérivé des données déjà embarquées plus haut (CORR_ROWS, VOL_ROWS, DATES, PRICE_SERIES) ----
+  var corr = {};
+  SYMBOLS.forEach(function (rowSym, i) {
+    corr[rowSym] = {};
+    var row = CORR_ROWS[i];
+    SYMBOLS.forEach(function (colSym) { corr[rowSym][colSym] = row[colSym]; });
+  });
+
+  var vol = {};
+  VOL_ROWS.forEach(function (r) { vol[r[""]] = r["annualized_volatility_pct"]; });
+
+  var N_DAYS = DATES.length;
+
+  function periodLabel(n, lang) {
+    if (!n) return lang === "en" ? "over the available period" : "sur la période disponible";
+    return lang === "en" ? ("over the last " + n + " days") : ("sur les " + n + " derniers jours");
+  }
+
+  function performance(sym) {
+    var series = PRICE_SERIES[sym];
+    if (!series || series.length < 2) return null;
+    return (series[series.length - 1] / series[0] - 1) * 100;
+  }
+
+  function performanceAll() {
+    return SYMBOLS.map(function (s) { return [s, performance(s)]; })
+      .filter(function (p) { return p[1] !== null; })
+      .sort(function (a, b) { return b[1] - a[1]; });
+  }
+
+  function avgAbsCorr(sym) {
+    var others = SYMBOLS.filter(function (s) { return s !== sym; });
+    return others.reduce(function (acc, s) { return acc + Math.abs(corr[sym][s]); }, 0) / others.length;
+  }
+
+  function avgCorrSigned(sym) {
+    var others = SYMBOLS.filter(function (s) { return s !== sym; });
+    return others.reduce(function (acc, s) { return acc + corr[sym][s]; }, 0) / others.length;
+  }
+
+  function leastCorrelated() {
+    var best = null;
+    SYMBOLS.forEach(function (s) {
+      var a = avgAbsCorr(s);
+      if (!best || a < best.value) best = { sym: s, value: a };
+    });
+    return best;
+  }
+
+  function mostCorrelatedPair() {
+    var best = null;
+    for (var i = 0; i < SYMBOLS.length; i++) {
+      for (var j = i + 1; j < SYMBOLS.length; j++) {
+        var v = corr[SYMBOLS[i]][SYMBOLS[j]];
+        if (!best || v > best.value) best = { a: SYMBOLS[i], b: SYMBOLS[j], value: v };
+      }
+    }
+    return best;
+  }
+
+  function diversifiedBasket(n) {
+    n = Math.max(2, Math.min(n, SYMBOLS.length));
+    var ordered = SYMBOLS.slice().sort(function (a, b) { return avgAbsCorr(a) - avgAbsCorr(b); });
+    var selected = [ordered[0]];
+    while (selected.length < n) {
+      var remaining = SYMBOLS.filter(function (s) { return selected.indexOf(s) === -1; });
+      var best = null, bestScore = Infinity;
+      remaining.forEach(function (s) {
+        var score = selected.reduce(function (acc, sel) { return acc + Math.abs(corr[s][sel]); }, 0) / selected.length;
+        if (score < bestScore) { bestScore = score; best = s; }
+      });
+      selected.push(best);
+    }
+    return selected;
+  }
+
+  function escapeRe(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }
+
+  function normalizeSymbolsInText(text) {
+    var out = text;
+    Object.keys(ALIASES).sort(function (a, b) { return b.length - a.length; }).forEach(function (name) {
+      out = out.replace(new RegExp(escapeRe(name), "gi"), ALIASES[name]);
+    });
+    return out;
+  }
+
+  function findSymbolsInText(text) {
+    var norm = normalizeSymbolsInText(text).toUpperCase();
+    return SYMBOLS.filter(function (s) { return new RegExp("\\b" + s + "\\b").test(norm); });
+  }
+
+  function fmtPct(x) { return (x >= 0 ? "+" : "") + x.toFixed(1) + "%"; }
+  function fmtPct2(x) { return (x >= 0 ? "+" : "") + x.toFixed(2) + "%"; }
+
+  // ---- Détection de langue (heuristique légère par mots-outils) : pas une
+  // vraie détection de langue, juste de quoi savoir dans quelle langue
+  // répondre. Égalité ou aucun indice -> français par défaut. ----
+  var EN_HINTS = ["the", "is", "are", "what", "which", "how", "who", "please", "now",
+    "and", "for", "with", "you", "your", "can", "could", "would", "do", "does", "did",
+    "there", "here", "price", "live", "current", "trend", "basket", "portfolio",
+    "between", "most", "least", "best", "worst", "gained", "lost", "rose", "fell",
+    "fallen", "risen", "increase", "decrease", "growth", "drop", "dropped", "buy",
+    "sell", "buying", "selling", "buyers", "sellers", "today", "right", "much",
+    "coins", "coin", "asset", "assets", "about", "tell", "show", "of", "in", "at",
+    "this", "that", "its"];
+  var FR_HINTS = ["quelle", "quel", "est", "sont", "le", "la", "les", "de", "du", "des",
+    "un", "une", "et", "avec", "pour", "sur", "entre", "plus", "moins", "combien",
+    "quoi", "comment", "pourquoi", "fais", "propose", "parle", "moi", "ça", "cette",
+    "ce", "actif", "actifs", "monnaie", "achètent", "vendent"];
+
+  function detectLang(text) {
+    var words = (text.toLowerCase().match(/[a-zà-ÿ']+/g) || []);
+    var wordSet = {};
+    words.forEach(function (w) { wordSet[w] = true; });
+    var enScore = EN_HINTS.reduce(function (acc, w) { return acc + (wordSet[w] ? 1 : 0); }, 0);
+    var frScore = FR_HINTS.reduce(function (acc, w) { return acc + (wordSet[w] ? 1 : 0); }, 0);
+    return enScore > frScore ? "en" : "fr";
+  }
+
+  // ---- Cours en direct : API publique CoinGecko, aucune clé nécessaire ----
+  function fetchLiveQuote(symbols) {
+    var ids = symbols.map(function (s) { return COINGECKO_IDS[s]; }).filter(Boolean);
+    var url = "https://api.coingecko.com/api/v3/simple/price?ids=" + encodeURIComponent(ids.join(",")) +
+      "&vs_currencies=usd&include_24hr_change=true&include_24hr_vol=true";
+    return fetch(url).then(function (r) {
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      return r.json();
+    }).then(function (data) {
+      var out = {};
+      symbols.forEach(function (sym) {
+        var entry = data[COINGECKO_IDS[sym]];
+        if (entry) {
+          out[sym] = { price: entry.usd, change24h: entry.usd_24h_change, volume24h: entry.usd_24h_vol };
+        }
+      });
+      return out;
+    });
+  }
+
+  var LIVE_KEYWORDS = ["prix actuel", "cours actuel", "en direct", "prix en direct", "cours en direct",
+    "combien vaut", "vaut combien", "prix maintenant", "cours maintenant", "live price", "current price",
+    "price now", "right now", "how much is", "what is the price", "what's the price", "trading volume",
+    "buy volume", "sell volume", "buyers", "sellers", "buying", "selling",
+    "volume", "achètent", "achete", "vendent", "vende", "achats", "ventes", "activité", "activite",
+    "s'échange", "s'echange"];
+
+  // ---- Moteur de réponse (même logique que le bot en ligne de commande du dépôt) ----
+  function answer(question) {
+    var q = question.trim();
+    var qLower = q.toLowerCase();
+    var lang = detectLang(q);
+    if (qLower === "aide") lang = "fr";
+    else if (qLower === "help") lang = "en";
+
+    if (qLower === "aide" || qLower === "help" || qLower === "?") {
+      if (lang === "en") {
+        return Promise.resolve(
+          "Commands: list of cryptos; volatility / correlation / performance of an asset; " +
+          "compare X and Y; diversified basket of N; tell me about X (full summary); " +
+          "current price / volume of X (live, via CoinGecko). " +
+          "Factual info only -- never buy/sell advice. You can also ask in French."
+        );
+      }
+      return Promise.resolve(
+        "Commandes : liste des cryptos ; volatilité / corrélation / performance d'un actif ; " +
+        "compare X et Y ; panier diversifié de N ; parle-moi de X (résumé complet) ; " +
+        "prix actuel / volume de X (en direct, via CoinGecko). " +
+        "Infos factuelles uniquement -- jamais un conseil d'achat ou de vente. " +
+        "Tu peux aussi poser tes questions en anglais."
+      );
+    }
+
+    if (LIVE_KEYWORDS.some(function (w) { return qLower.indexOf(w) !== -1; })) {
+      var liveFound = findSymbolsInText(q);
+      if (!liveFound.length) {
+        return Promise.resolve(lang === "en"
+          ? "Specify which crypto (e.g. \"current price of bitcoin\")."
+          : "Précise quelle crypto (ex : \"prix actuel de bitcoin\").");
+      }
+      return fetchLiveQuote(liveFound).then(function (quotes) {
+        var lines = liveFound.map(function (sym) {
+          var d = quotes[sym];
+          if (!d) return lang === "en" ? (sym + ": no quote received.") : (sym + " : pas de cotation reçue.");
+          var chg = d.change24h != null ? fmtPct2(d.change24h) : (lang === "en" ? "n/a" : "n/d");
+          var line = lang === "en"
+            ? sym + ": $" + d.price.toLocaleString(undefined, { maximumFractionDigits: 2 }) + "  (24h: " + chg + ")"
+            : sym + " : $" + d.price.toLocaleString(undefined, { maximumFractionDigits: 2 }) + "  (24h : " + chg + ")";
+          if (d.volume24h != null) {
+            line += lang === "en"
+              ? "\n     24h trading volume: $" + Math.round(d.volume24h).toLocaleString()
+              : "\n     Volume échangé sur 24h : $" + Math.round(d.volume24h).toLocaleString();
+          }
+          return line;
+        });
+        return lines.join("\n") + (lang === "en"
+          ? "\n\n(Source: CoinGecko, free public API. Volume measures market activity, not a number of people -- that figure doesn't exist anywhere publicly.)"
+          : "\n\n(Source : CoinGecko, API publique sans clé. Le volume mesure l'activité du marché, pas un nombre de personnes -- cette donnée n'existe nulle part publiquement.)");
+      }).catch(function (e) {
+        return lang === "en"
+          ? "Couldn't fetch the live price (" + e.message + "). Try again in a moment."
+          : "Impossible de récupérer le cours en direct (" + e.message + "). Réessaie dans un instant.";
+      });
+    }
+
+    var found = findSymbolsInText(q);
+
+    if (/\bliste\b|\blist\b/.test(qLower)) {
+      return Promise.resolve((lang === "en" ? "Tracked cryptos: " : "Cryptos suivies : ") + SYMBOLS.join(", "));
+    }
+
+    if (qLower.indexOf("compar") !== -1 && found.length >= 2) {
+      var a = found[0], b = found[1];
+      var pa = performance(a), pb = performance(b);
+      var periodC = periodLabel(N_DAYS, lang);
+      if (lang === "en") {
+        return Promise.resolve(
+          "Comparison " + a + " vs " + b + ":\n" +
+          "  - Annualized volatility: " + a + " " + vol[a].toFixed(1) + "%  |  " + b + " " + vol[b].toFixed(1) + "%\n" +
+          "  - Correlation between the two: " + corr[a][b].toFixed(2) + "\n" +
+          "  - Performance " + periodC + ": " + a + " " + fmtPct(pa) + "  |  " + b + " " + fmtPct(pb)
+        );
+      }
+      return Promise.resolve(
+        "Comparaison " + a + " vs " + b + " :\n" +
+        "  - Volatilité annualisée : " + a + " " + vol[a].toFixed(1) + "%  |  " + b + " " + vol[b].toFixed(1) + "%\n" +
+        "  - Corrélation entre les deux : " + corr[a][b].toFixed(2) + "\n" +
+        "  - Performance " + periodC + " : " + a + " " + fmtPct(pa) + "  |  " + b + " " + fmtPct(pb)
+      );
+    }
+
+    if (/diversif|panier|portefeuille|basket|portfolio/.test(qLower)) {
+      var nMatch = qLower.match(/\b(\d+)\b/);
+      var n = nMatch ? parseInt(nMatch[1], 10) : 3;
+      var basket = diversifiedBasket(n);
+      return Promise.resolve(lang === "en"
+        ? "Suggested diversified basket (" + basket.length + " assets): " + basket.join(", ") +
+          "\n(greedy selection minimizing the average correlation between chosen assets)"
+        : "Panier diversifié suggéré (" + basket.length + " actifs) : " + basket.join(", ") +
+          "\n(sélection gloutonne minimisant la corrélation moyenne entre les actifs choisis)");
+    }
+
+    if (/performance|évolution|evolution|tendance|trend|progressé|progresse|monté|monte|baissé|baisse|chute|gagné|perdu|gained|lost|rose|fell|fallen|risen|increase|decrease|growth|dropped/.test(qLower)) {
+      var periodP = periodLabel(N_DAYS, lang);
+      if (/plus progressé|le plus monté|meilleure performance|a le plus|best performance|gained the most|risen the most|increased the most/.test(qLower)) {
+        var perfAll = performanceAll();
+        return Promise.resolve(lang === "en"
+          ? "Best performance " + periodP + ": " + perfAll[0][0] + " (" + fmtPct(perfAll[0][1]) + ")\n" +
+            "Full ranking:\n" + perfAll.map(function (p) { return p[0] + "  " + fmtPct(p[1]); }).join("\n")
+          : "Meilleure performance " + periodP + " : " + perfAll[0][0] + " (" + fmtPct(perfAll[0][1]) + ")\n" +
+            "Classement complet :\n" + perfAll.map(function (p) { return p[0] + "  " + fmtPct(p[1]); }).join("\n"));
+      }
+      if (/moins progressé|le moins monté|pire performance|a le moins|le plus baissé|worst performance|lost the most|fallen the most|dropped the most/.test(qLower)) {
+        var perfAll2 = performanceAll();
+        var worst = perfAll2[perfAll2.length - 1];
+        return Promise.resolve(lang === "en"
+          ? "Worst performance " + periodP + ": " + worst[0] + " (" + fmtPct(worst[1]) + ")\n" +
+            "Full ranking:\n" + perfAll2.map(function (p) { return p[0] + "  " + fmtPct(p[1]); }).join("\n")
+          : "Pire performance " + periodP + " : " + worst[0] + " (" + fmtPct(worst[1]) + ")\n" +
+            "Classement complet :\n" + perfAll2.map(function (p) { return p[0] + "  " + fmtPct(p[1]); }).join("\n"));
+      }
+      if (found.length) {
+        var p = performance(found[0]);
+        if (lang === "en") {
+          var dirEn = p > 0 ? "up" : (p < 0 ? "down" : "flat");
+          return Promise.resolve("Performance of " + found[0] + " " + periodP + ": " + fmtPct(p) + " (" + dirEn + ").");
+        }
+        var dir = p > 0 ? "en hausse" : (p < 0 ? "en baisse" : "stable");
+        return Promise.resolve("Performance de " + found[0] + " " + periodP + " : " + fmtPct(p) + " (" + dir + ").");
+      }
+      var perfAll3 = performanceAll();
+      return Promise.resolve(lang === "en"
+        ? "Performance " + periodP + ", full ranking:\n" + perfAll3.map(function (p) { return p[0] + "  " + fmtPct(p[1]); }).join("\n")
+        : "Performance " + periodP + ", classement complet :\n" + perfAll3.map(function (p) { return p[0] + "  " + fmtPct(p[1]); }).join("\n"));
+    }
+
+    if (qLower.indexOf("corr") !== -1) {
+      if (found.length >= 2) {
+        return Promise.resolve((lang === "en" ? "Correlation " : "Corrélation ") + found[0] + "/" + found[1] + (lang === "en" ? ": " : " : ") + corr[found[0]][found[1]].toFixed(2));
+      }
+      if (/moins|least|decorrel|décorrél/.test(qLower)) {
+        var lc = leastCorrelated();
+        return Promise.resolve(lang === "en"
+          ? "Least correlated with the rest of the market: " + lc.sym + " (average absolute correlation with the others: " + lc.value.toFixed(2) + ")"
+          : "La moins corrélée au reste du marché : " + lc.sym + " (corrélation moyenne absolue avec les autres : " + lc.value.toFixed(2) + ")");
+      }
+      if (/plus|most/.test(qLower)) {
+        var mc = mostCorrelatedPair();
+        return Promise.resolve(lang === "en"
+          ? "Most correlated pair: " + mc.a + "/" + mc.b + " (" + mc.value.toFixed(2) + ")"
+          : "La paire la plus corrélée : " + mc.a + "/" + mc.b + " (" + mc.value.toFixed(2) + ")");
+      }
+      if (found.length === 1) {
+        return Promise.resolve(lang === "en"
+          ? "Average correlation of " + found[0] + " with the others: " + avgCorrSigned(found[0]).toFixed(2)
+          : "Corrélation moyenne de " + found[0] + " avec les autres : " + avgCorrSigned(found[0]).toFixed(2));
+      }
+    }
+
+    if (/volatil|risqu|risk/.test(qLower)) {
+      if (found.length) {
+        return Promise.resolve(lang === "en"
+          ? "Annualized volatility of " + found[0] + ": " + vol[found[0]].toFixed(1) + "%"
+          : "Volatilité annualisée de " + found[0] + " : " + vol[found[0]].toFixed(1) + "%");
+      }
+      if (/moins|least|stable/.test(qLower)) {
+        var minSym = SYMBOLS.reduce(function (x, y) { return vol[x] < vol[y] ? x : y; });
+        return Promise.resolve(lang === "en"
+          ? "Least volatile: " + minSym + " (" + vol[minSym].toFixed(1) + "%/year)"
+          : "La moins volatile : " + minSym + " (" + vol[minSym].toFixed(1) + "%/an)");
+      }
+      if (/plus|most/.test(qLower)) {
+        var maxSym = SYMBOLS.reduce(function (x, y) { return vol[x] > vol[y] ? x : y; });
+        return Promise.resolve(lang === "en"
+          ? "Most volatile: " + maxSym + " (" + vol[maxSym].toFixed(1) + "%/year)"
+          : "La plus volatile : " + maxSym + " (" + vol[maxSym].toFixed(1) + "%/an)");
+      }
+      var ranked = SYMBOLS.slice().sort(function (x, y) { return vol[y] - vol[x]; });
+      return Promise.resolve(lang === "en"
+        ? "Volatility ranking:\n" + ranked.map(function (s) { return s + "  " + vol[s].toFixed(1); }).join("\n")
+        : "Classement volatilité :\n" + ranked.map(function (s) { return s + "  " + vol[s].toFixed(1); }).join("\n"));
+    }
+
+    // Résumé complet dès qu'un symbole est identifié, même si aucune autre
+    // intention n'a matché -- pour rester utile avec une question libre.
+    if (found.length) {
+      var sym = found[0];
+      var periodS = periodLabel(N_DAYS, lang);
+      var others = SYMBOLS.filter(function (s) { return s !== sym; });
+      var closest = others.reduce(function (x, y) { return corr[sym][x] > corr[sym][y] ? x : y; });
+      var furthest = others.reduce(function (x, y) { return corr[sym][x] < corr[sym][y] ? x : y; });
+      var pSym = performance(sym);
+      if (lang === "en") {
+        return Promise.resolve(
+          "Summary for " + sym + ":\n" +
+          "  - Annualized volatility: " + vol[sym].toFixed(1) + "%\n" +
+          (pSym !== null ? "  - Performance " + periodS + ": " + fmtPct(pSym) + "\n" : "") +
+          "  - Average correlation with other assets: " + avgCorrSigned(sym).toFixed(2) + "\n" +
+          "  - Most correlated with " + sym + ": " + closest + " (" + corr[sym][closest].toFixed(2) + ")\n" +
+          "  - Least correlated with " + sym + ": " + furthest + " (" + corr[sym][furthest].toFixed(2) + ")"
+        );
+      }
+      return Promise.resolve(
+        "Résumé pour " + sym + " :\n" +
+        "  - Volatilité annualisée : " + vol[sym].toFixed(1) + "%\n" +
+        (pSym !== null ? "  - Performance " + periodS + " : " + fmtPct(pSym) + "\n" : "") +
+        "  - Corrélation moyenne avec les autres actifs : " + avgCorrSigned(sym).toFixed(2) + "\n" +
+        "  - Le plus corrélé à " + sym + " : " + closest + " (" + corr[sym][closest].toFixed(2) + ")\n" +
+        "  - Le moins corrélé à " + sym + " : " + furthest + " (" + corr[sym][furthest].toFixed(2) + ")"
+      );
+    }
+
+    return Promise.resolve(lang === "en"
+      ? "I didn't understand that. Try \"help\" to see what I can do."
+      : "Je n'ai pas compris. Essaie \"aide\" pour voir ce que je sais faire.");
+  }
+
+  // ---- Branchement sur l'interface ----
+  var logEl = document.getElementById("chat-log");
+  var formEl = document.getElementById("chat-form");
+  var inputEl = document.getElementById("chat-input");
+  var suggestionsEl = document.getElementById("chat-suggestions");
+  if (!logEl || !formEl || !inputEl) return;
+
+  function addMessage(role, text) {
+    var div = document.createElement("div");
+    div.className = "dw-chat-msg " + role;
+    div.textContent = text;
+    logEl.appendChild(div);
+    logEl.scrollTop = logEl.scrollHeight;
+    return div;
+  }
+
+  function ask(q) {
+    q = (q || "").trim();
+    if (!q) return;
+    addMessage("user", q);
+    inputEl.value = "";
+    var thinking = addMessage("bot", "…");
+    answer(q).then(function (text) {
+      thinking.textContent = text;
+      logEl.scrollTop = logEl.scrollHeight;
+    });
+  }
+
+  formEl.addEventListener("submit", function (e) {
+    e.preventDefault();
+    ask(inputEl.value);
+  });
+  if (suggestionsEl) {
+    Array.prototype.forEach.call(suggestionsEl.querySelectorAll("[data-q]"), function (chip) {
+      chip.addEventListener("click", function () { ask(chip.getAttribute("data-q")); });
+    });
+  }
+
+  addMessage("bot", "Pose-moi une question sur la corrélation, la volatilité, la performance ou le panier diversifié de ces 10 cryptos -- ou demande un prix/volume en direct. Tape \"aide\" pour la liste complète. (You can also ask in English -- type \"help\".)");
+})();
+</script>
+</body>
+</html>
