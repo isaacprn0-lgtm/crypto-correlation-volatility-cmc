@@ -21,6 +21,14 @@ if errorlevel 1 (
 )
 echo.
 echo ============================================
+echo Mise a jour du dashboard (index.html)...
+echo ============================================
+python build_data.py
+if errorlevel 1 (
+    py build_data.py
+)
+echo.
+echo ============================================
 echo Termine. Tu peux fermer cette fenetre.
 echo ============================================
 pause
