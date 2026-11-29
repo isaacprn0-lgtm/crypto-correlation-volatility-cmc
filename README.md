@@ -21,6 +21,8 @@ Un bot en ligne de commande + un dashboard interactif pour explorer la **corrél
   - une **corrélation glissante sur 30 jours** entre deux actifs choisis (comment leur relation évolue dans le temps) ;
   - un explorateur de paires et une suggestion de panier diversifié (algorithme glouton qui minimise la corrélation moyenne entre les actifs choisis) ;
   - un assistant conversationnel bilingue (français/anglais) qui répond aussi aux questions de prix en direct.
+- un assistant d'analyse en 5 modules dans l'onglet **Assistant** (Analyste IA, Analyseur technique, Gestionnaire de risque, Bot de backtesting, Journal de trading), complété par un **optimiseur de portefeuille** (mix à variance minimale sur vos positions), une **analyse de corrélation en régime** (version dédiée et journalisée de la corrélation glissante ci-dessus, avec lecture en langage clair) et un **gestionnaire d'alertes** (seuils de prix/volatilité, avec historique des franchissements) ;
+- un onglet **News** avec l'actualité crypto en direct (flux RSS publics CoinDesk/Cointelegraph/Decrypt/CryptoSlate, rafraîchi automatiquement, aucune clé API requise).
 
 ## Endpoints CMC API utilisés
 
@@ -101,12 +103,13 @@ def get_quotes(ids_by_symbol):
 
 ## Rafraîchissement automatique (GitHub Actions)
 
-Deux workflows tournent sur ce dépôt (`.github/workflows/`), chacun déclenchable aussi à la main (`workflow_dispatch`) :
+Trois workflows tournent sur ce dépôt (`.github/workflows/`), chacun déclenchable aussi à la main (`workflow_dispatch`) :
 
 | Workflow | Fréquence | Fait |
 |---|---|---|
 | `refresh-live.yml` | toutes les 3h | `fetch_live_snapshot.py` (2 appels API) puis réécrit la partie "instantané en direct" de `index.html`. |
 | `refresh-history.yml` | une fois par jour | `crypto_top10.py` (10 appels API) + `fetch_live_snapshot.py`, puis réécrit toute la fenêtre de 90 jours dans `index.html`. |
+| `refresh-news.yml` | toutes les 4h | `fetch_news.py` (flux RSS publics CoinDesk/Cointelegraph/Decrypt/CryptoSlate, sans appel à l'API CMC) réécrit `news.json`, lu directement par l'onglet News du dashboard. |
 
 Les deux appellent ensuite `build_data.py`, qui repère un bloc marqué (`<!-- DATA:START -->` / `<!-- DATA:END -->`)
 dans `index.html` et ne remplace que ce bloc — le reste de la page (mise en page, logique du dashboard, assistant)
@@ -115,7 +118,7 @@ n'est jamais touché par le build automatique.
 La clé API ne quitte jamais GitHub : elle est stockée comme secret de dépôt (`CMC_API_KEY`, à ajouter soi-même dans
 *Settings → Secrets and variables → Actions*) et n'est utilisée que côté serveur par ces deux workflows — jamais
 embarquée dans la page, jamais appelée depuis le navigateur (la doc CMC déconseille explicitement les appels
-client-side à l'API Pro).
+client-side à l'API Pro). Le troisième workflow, `refresh-news.yml`, n'a besoin d'aucune clé : il ne lit que des flux RSS publics et ne touche jamais au bloc de données ci-dessus (il réécrit uniquement `news.json`).
 
 ## Lancer le projet
 
@@ -126,6 +129,7 @@ python crypto_top10.py          # génère/rafraîchit prices.csv, correlation_m
 python fetch_live_snapshot.py   # génère/rafraîchit live_snapshot.json (prix, cap. marché, logos...)
 python build_data.py            # réécrit le bloc de données de index.html à partir des fichiers ci-dessus
 python crypto_bot.py            # assistant en ligne de commande pour explorer les résultats
+python fetch_news.py           # génère/rafraîchit news.json (flux RSS publics, lu par l'onglet News du dashboard, aucune clé requise)
 ```
 
 Le dashboard interactif (`index.html`) est une page autonome (données embarquées, aucune dépendance externe
