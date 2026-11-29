@@ -1,0 +1,40 @@
+name: Refresh news
+
+# Récupère les derniers titres d'actualité crypto/marchés depuis plusieurs
+# flux RSS publics (CoinDesk, Cointelegraph, Decrypt, CryptoSlate) et met à
+# jour news.json en conséquence. Le dashboard affiche ce fichier dans son
+# onglet "News" -- aucune autre partie du site n'est touchée.
+#
+# N'utilise PAS l'API CoinMarketCap et ne nécessite donc aucun secret.
+
+on:
+  schedule:
+    - cron: "23 */4 * * *"   # toutes les 4h, décalé de :23 pour éviter l'heure pile
+  workflow_dispatch: {}       # bouton "Run workflow" pour rafraîchir à la demande
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install requests
+
+      - name: Fetch latest crypto news
+        run: python fetch_news.py
+
+      - name: Commit if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add news.json
+          git diff --cached --quiet || git commit -m "Refresh crypto news feed"
+          git push
