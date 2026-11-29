@@ -1,0 +1,50 @@
+name: Refresh historical data
+
+# Rafraîchit la fenêtre de 90 jours (prix, corrélation, volatilité - 10
+# requêtes API, une par actif) puis l'instantané en direct, et met à jour
+# index.html. Tourne une fois par jour : contrairement au live snapshot,
+# l'historique n'a pas besoin d'être rafraîchi plus souvent.
+#
+# Nécessite le même secret de dépôt CMC_API_KEY que refresh-live.yml.
+
+on:
+  schedule:
+    - cron: "5 4 * * *"      # une fois par jour, 04h05 UTC
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install requests pandas numpy matplotlib seaborn
+
+      - name: Fetch 90-day history (prices, correlation, volatility)
+        env:
+          CMC_API_KEY: ${{ secrets.CMC_API_KEY }}
+        run: python crypto_top10.py
+
+      - name: Fetch live snapshot
+        env:
+          CMC_API_KEY: ${{ secrets.CMC_API_KEY }}
+        run: python fetch_live_snapshot.py
+
+      - name: Rebuild embedded data block
+        run: python build_data.py --file index.html --dir .
+
+      - name: Commit if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add index.html prices.csv correlation_matrix.csv volatility.csv correlation_matrix.png volatility.png live_snapshot.json
+          git diff --cached --quiet || git commit -m "Refresh historical data"
+          git push
