@@ -91,15 +91,20 @@
   .dw-header p.dw-ctx::before { content: "// "; }
   .dw-header p.dw-why { margin: var(--gap-sm) 0 0; font-size: var(--fs-body); color: var(--color-fg-muted); max-width: 68ch; }
 
-  .dw-tabs { display:flex; flex-wrap:wrap; gap:6px; }
-  .dw-tab-btn { font: inherit; font-size: var(--fs-caption); font-weight:700; color: var(--color-fg-muted); background: var(--color-panel-raised); border:1px solid var(--color-border); border-radius: var(--radius-sm); padding:8px 14px; cursor:pointer; }
-  .dw-tab-btn::before { content: "$ "; color: var(--color-fg-muted); }
-  .dw-tab-btn:hover { color: var(--color-fg); border-color: var(--color-fg-muted); }
-  .dw-tab-btn.is-active { color: var(--color-signal); border-color: var(--color-signal); background: var(--color-signal-soft); }
-  .dw-tab-btn.is-active::before { color: var(--color-signal); }
+  .dw-tabs { display:flex; flex-wrap:wrap; gap:3px; background: var(--color-panel); border:1px solid var(--color-border); border-radius: var(--radius); padding:4px; }
+  .dw-tab-btn { display:flex; align-items:center; gap:7px; font: inherit; font-size: var(--fs-caption); font-weight:600; color: var(--color-fg-muted); background:transparent; border:1px solid transparent; border-radius: var(--radius-sm); padding:8px 14px; cursor:pointer; transition: color 150ms var(--ease-out), background-color 150ms var(--ease-out), border-color 150ms var(--ease-out); }
+  .dw-tab-icon { width:15px; height:15px; flex:none; display:block; }
+  .dw-tab-btn:hover { color: var(--color-fg); background: var(--color-panel-raised); }
+  .dw-tab-btn.is-active { color: var(--color-signal); background: var(--color-signal-soft); border-color: rgba(57,255,138,.35); }
   .dw-tabpanel { display:flex; flex-direction:column; gap: var(--gap-xl); }
   .dw-tabpanel[hidden] { display:none; }
   .dw-tabpanel > .dw-panel:first-child { border-top:none; padding-top:0; }
+
+  .dw-assistant-head { display:flex; align-items:center; gap:12px; margin-bottom: var(--gap-sm); }
+  .dw-assistant-logo { flex:none; width:36px; height:36px; border-radius:10px; background: var(--color-signal-soft); border:1px solid var(--color-signal); display:flex; align-items:center; justify-content:center; color: var(--color-signal); box-shadow: 0 0 20px rgba(57,255,138,.18); }
+  .dw-assistant-logo svg { width:20px; height:20px; display:block; }
+  .dw-assistant-title { margin:0; font-weight:700; font-size: var(--fs-heading); color: var(--color-fg); }
+  .dw-assistant-status { margin:3px 0 0; font-size: var(--fs-caption); color: var(--color-fg-muted); display:flex; align-items:center; gap:6px; }
 
   .dw-pulse-row { display:flex; gap:10px; overflow-x:auto; padding-bottom:4px; margin-top: var(--gap-md); scrollbar-width:thin; }
   .dw-pulse-chip { display:flex; align-items:center; gap:6px; flex:none; background: var(--color-panel-raised); border:1px solid var(--color-border); border-radius:999px; padding:6px 12px; font-size: var(--fs-caption); font-variant-numeric: tabular-nums; }
@@ -175,9 +180,14 @@
   @media (prefers-reduced-motion:no-preference){ .term-row { transition: opacity var(--dur-slow) var(--ease-out); } }
 
   .dw-chat-log { display:flex; flex-direction:column; gap:10px; max-height:420px; overflow-y:auto; margin-bottom: var(--gap-md); padding-right:4px; }
-  .dw-chat-msg { max-width:88%; padding:8px 12px; border-radius: var(--radius-sm); font-size: var(--fs-body); white-space:pre-wrap; line-height:1.5; }
-  .dw-chat-msg.user { align-self:flex-end; background: var(--color-signal-soft); border:1px solid var(--color-signal); color: var(--color-fg); }
-  .dw-chat-msg.bot { align-self:flex-start; background: var(--color-panel-raised); border:1px solid var(--color-border); }
+  .dw-chat-msg-row { display:flex; gap:8px; max-width:88%; }
+  .dw-chat-msg-row.bot { align-self:flex-start; }
+  .dw-chat-msg-row.user { align-self:flex-end; justify-content:flex-end; }
+  .dw-chat-avatar { flex:none; width:24px; height:24px; margin-top:2px; border-radius:50%; background: var(--color-signal-soft); border:1px solid var(--color-signal); display:flex; align-items:center; justify-content:center; color: var(--color-signal); }
+  .dw-chat-avatar svg { width:13px; height:13px; display:block; }
+  .dw-chat-msg { min-width:0; padding:8px 12px; border-radius: var(--radius-sm); font-size: var(--fs-body); white-space:pre-wrap; line-height:1.5; }
+  .dw-chat-msg.user { background: var(--color-signal-soft); border:1px solid var(--color-signal); color: var(--color-fg); }
+  .dw-chat-msg.bot { background: var(--color-panel-raised); border:1px solid var(--color-border); }
   .dw-chat-row { display:flex; gap:8px; align-items:center; }
   .dw-chat-row::before { content:">"; color: var(--color-signal); font-weight:700; }
   .dw-chat-row input[type="text"] { flex:1; font:inherit; color: var(--color-fg); background: var(--color-bg); border:1px solid var(--color-border); border-radius: var(--radius-sm); padding:8px 10px; }
@@ -219,11 +229,26 @@
   </header>
 
   <nav class="dw-tabs" role="tablist" aria-label="Dashboard sections">
-    <button type="button" class="dw-tab-btn is-active" data-tab="overview" role="tab" aria-selected="true">overview</button>
-    <button type="button" class="dw-tab-btn" data-tab="leaderboard" role="tab" aria-selected="false">leaderboard</button>
-    <button type="button" class="dw-tab-btn" data-tab="explore" role="tab" aria-selected="false">explore</button>
-    <button type="button" class="dw-tab-btn" data-tab="profile" role="tab" aria-selected="false">profile</button>
-    <button type="button" class="dw-tab-btn" data-tab="assistant" role="tab" aria-selected="false">assistant</button>
+    <button type="button" class="dw-tab-btn is-active" data-tab="overview" role="tab" aria-selected="true">
+      <svg class="dw-tab-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="4" cy="4" r="1.4" fill="currentColor"/><circle cx="12" cy="4" r="1.4" fill="currentColor"/><circle cx="4" cy="12" r="1.4" fill="currentColor"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/><path d="M4 4L12 4M4 4L4 12M4 4L12 12M12 4L4 12M12 4L12 12M4 12L12 12" stroke="currentColor" stroke-width="0.9" opacity="0.8"/></svg>
+      <span>overview</span>
+    </button>
+    <button type="button" class="dw-tab-btn" data-tab="leaderboard" role="tab" aria-selected="false">
+      <svg class="dw-tab-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="2" y="9" width="3" height="5" rx="0.5" fill="currentColor"/><rect x="6.5" y="6" width="3" height="8" rx="0.5" fill="currentColor"/><rect x="11" y="2" width="3" height="12" rx="0.5" fill="currentColor"/></svg>
+      <span>leaderboard</span>
+    </button>
+    <button type="button" class="dw-tab-btn" data-tab="explore" role="tab" aria-selected="false">
+      <svg class="dw-tab-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="4" cy="8" r="1.6" fill="currentColor"/><circle cx="12" cy="8" r="1.6" fill="currentColor"/><path d="M4 8H12" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+      <span>explore</span>
+    </button>
+    <button type="button" class="dw-tab-btn" data-tab="profile" role="tab" aria-selected="false">
+      <svg class="dw-tab-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="2" fill="currentColor"/><circle cx="8" cy="8" r="5.3" stroke="currentColor" stroke-width="1.1" opacity="0.55"/></svg>
+      <span>profile</span>
+    </button>
+    <button type="button" class="dw-tab-btn" data-tab="assistant" role="tab" aria-selected="false">
+      <svg class="dw-tab-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 3L3 12M8 3L13 12M3 12H13" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/><circle cx="8" cy="3" r="1.6" fill="currentColor"/><circle cx="3" cy="12" r="1.6" fill="currentColor"/><circle cx="13" cy="12" r="1.6" fill="currentColor"/></svg>
+      <span>assistant</span>
+    </button>
   </nav>
 
   <div class="dw-tabpanel" data-tabpanel="overview">
@@ -323,7 +348,13 @@
 
   <div class="dw-tabpanel" data-tabpanel="assistant" hidden>
   <section class="dw-panel">
-    <h2 class="dw-h2">Crypto assistant</h2>
+    <div class="dw-assistant-head">
+      <span class="dw-assistant-logo" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M8 3L3 12M8 3L13 12M3 12H13" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/><circle cx="8" cy="3" r="1.6" fill="currentColor"/><circle cx="3" cy="12" r="1.6" fill="currentColor"/><circle cx="13" cy="12" r="1.6" fill="currentColor"/></svg></span>
+      <div>
+        <h2 class="dw-assistant-title">Crypto assistant</h2>
+        <p class="dw-assistant-status"><span class="dw-live-dot"></span>Live on CoinMarketCap data</p>
+      </div>
+    </div>
     <p class="dw-note">Ask a question in English or French about these 10 cryptos — correlation, volatility, performance, comparison, diversified basket — or ask for a live price/volume. The assistant detects the language of your question and replies in the same language. Factual answers only, never buy/sell advice.</p>
     <div class="dw-chat-log" id="chat-log"></div>
     <div class="dw-chat-suggestions" id="chat-suggestions">
@@ -1671,11 +1702,23 @@ var LIVE_SNAPSHOT_UPDATED = "2026-11-29T00:00:00Z";
   var suggestionsEl = document.getElementById("chat-suggestions");
   if (!logEl || !formEl || !inputEl) return;
 
+  var BOT_MARK_SVG = '<svg viewBox="0 0 16 16" fill="none"><path d="M8 3L3 12M8 3L13 12M3 12H13" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/><circle cx="8" cy="3" r="1.6" fill="currentColor"/><circle cx="3" cy="12" r="1.6" fill="currentColor"/><circle cx="13" cy="12" r="1.6" fill="currentColor"/></svg>';
+
   function addMessage(role, text) {
+    var row = document.createElement("div");
+    row.className = "dw-chat-msg-row " + role;
+    if (role === "bot") {
+      var avatar = document.createElement("span");
+      avatar.className = "dw-chat-avatar";
+      avatar.setAttribute("aria-hidden", "true");
+      avatar.innerHTML = BOT_MARK_SVG;
+      row.appendChild(avatar);
+    }
     var div = document.createElement("div");
     div.className = "dw-chat-msg " + role;
     div.textContent = text;
-    logEl.appendChild(div);
+    row.appendChild(div);
+    logEl.appendChild(row);
     logEl.scrollTop = logEl.scrollHeight;
     return div;
   }
