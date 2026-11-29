@@ -1,13 +1,163 @@
 {
-  "BTC": {"price": 60412.18, "percent_change_24h": 0.91, "percent_change_7d": -3.42, "market_cap": 1195876543210, "volume_24h": 28765432100, "cmc_rank": 1, "logo": "https://s2.coinmarketcap.com/static/img/coins/64x64/1.png", "tags": ["mineable", "pow", "store-of-value", "layer-1"], "website": "https://bitcoin.org/"},
-  "ETH": {"price": 1679.44, "percent_change_24h": 1.34, "percent_change_7d": -2.15, "market_cap": 202345678901, "volume_24h": 12345678900, "cmc_rank": 2, "logo": "https://s2.coinmarketcap.com/static/img/coins/64x64/1027.png", "tags": ["smart-contracts", "layer-1", "pos"], "website": "https://ethereum.org/"},
-  "XRP": {"price": 0.9612, "percent_change_24h": -0.58, "percent_change_7d": 1.27, "market_cap": 56789012345, "volume_24h": 2345678901, "cmc_rank": 4, "logo": "https://s2.coinmarketcap.com/static/img/coins/64x64/52.png", "tags": ["payments", "enterprise-solutions"], "website": "https://xrpl.org/"},
-  "BNB": {"price": 561.02, "percent_change_24h": 0.42, "percent_change_7d": -1.08, "market_cap": 81234567890, "volume_24h": 1456789012, "cmc_rank": 3, "logo": "https://s2.coinmarketcap.com/static/img/coins/64x64/1839.png", "tags": ["exchange-based-tokens", "smart-contracts"], "website": "https://www.bnbchain.org/"},
-  "SOL": {"price": 72.35, "percent_change_24h": 2.17, "percent_change_7d": -4.63, "market_cap": 34567890123, "volume_24h": 1987654321, "cmc_rank": 5, "logo": "https://s2.coinmarketcap.com/static/img/coins/64x64/5426.png", "tags": ["smart-contracts", "layer-1", "pos"], "website": "https://solana.com/"},
-  "DOGE": {"price": 0.0581, "percent_change_24h": -1.12, "percent_change_7d": 3.84, "market_cap": 8567890123, "volume_24h": 456789012, "cmc_rank": 8, "logo": "https://s2.coinmarketcap.com/static/img/coins/64x64/74.png", "tags": ["mineable", "pow", "memes"], "website": "https://dogecoin.com/"},
-  "ADA": {"price": 0.1497, "percent_change_24h": 0.76, "percent_change_7d": -2.91, "market_cap": 5234567890, "volume_24h": 234567890, "cmc_rank": 9, "logo": "https://s2.coinmarketcap.com/static/img/coins/64x64/2010.png", "tags": ["smart-contracts", "layer-1", "pos"], "website": "https://cardano.org/"},
-  "TRX": {"price": 0.3021, "percent_change_24h": 0.18, "percent_change_7d": 0.63, "market_cap": 26789012345, "volume_24h": 678901234, "cmc_rank": 6, "logo": "https://s2.coinmarketcap.com/static/img/coins/64x64/1958.png", "tags": ["payments", "smart-contracts"], "website": "https://trondao.org/"},
-  "LINK": {"price": 9.48, "percent_change_24h": 1.89, "percent_change_7d": -3.27, "market_cap": 6123456789, "volume_24h": 345678901, "cmc_rank": 10, "logo": "https://s2.coinmarketcap.com/static/img/coins/64x64/1975.png", "tags": ["oracles", "defi"], "website": "https://chain.link/"},
-  "AVAX": {"price": 6.71, "percent_change_24h": 2.54, "percent_change_7d": -5.18, "market_cap": 2789012345, "volume_24h": 198765432, "cmc_rank": 7, "logo": "https://s2.coinmarketcap.com/static/img/coins/64x64/5805.png", "tags": ["smart-contracts", "layer-1", "pos"], "website": "https://www.avax.network/"},
-  "_updated": "2026-11-29T00:00:00Z"
+  "BTC": {
+    "price": 59578.55928605546,
+    "percent_change_24h": 0.811026334883,
+    "percent_change_7d": -1.789868413286,
+    "market_cap": 1198596987324.9172,
+    "volume_24h": 16912308206.288425,
+    "cmc_rank": 1,
+    "logo": "https://s2.coinmarketcap.com/static/img/coins/64x64/1.png",
+    "tags": [
+      "mineable",
+      "pow",
+      "sha-256",
+      "store-of-value"
+    ],
+    "website": "https://bitcoin.org/"
+  },
+  "ETH": {
+    "price": 1652.0205732467575,
+    "percent_change_24h": 0.626587581725,
+    "percent_change_7d": -3.098042835487,
+    "market_cap": 201980284310.57114,
+    "volume_24h": 7127852824.079138,
+    "cmc_rank": 2,
+    "logo": "https://s2.coinmarketcap.com/static/img/coins/64x64/1027.png",
+    "tags": [
+      "pos",
+      "smart-contracts",
+      "ethereum-ecosystem",
+      "coinbase-ventures-portfolio"
+    ],
+    "website": "https://www.ethereum.org/"
+  },
+  "XRP": {
+    "price": 0.9398593081797265,
+    "percent_change_24h": 0.3953656776,
+    "percent_change_7d": 1.968641354791,
+    "market_cap": 59696674268.77019,
+    "volume_24h": 1151683826.620104,
+    "cmc_rank": 6,
+    "logo": "https://s2.coinmarketcap.com/static/img/coins/64x64/52.png",
+    "tags": [
+      "medium-of-exchange",
+      "enterprise-solutions",
+      "xrp-ecosystem",
+      "solana-ecosystem"
+    ],
+    "website": "https://xrpl.org/"
+  },
+  "BNB": {
+    "price": 552.1149380408535,
+    "percent_change_24h": 0.472452891632,
+    "percent_change_7d": -0.651802458225,
+    "market_cap": 72608498952.68617,
+    "volume_24h": 764253528.6746424,
+    "cmc_rank": 4,
+    "logo": "https://s2.coinmarketcap.com/static/img/coins/64x64/1839.png",
+    "tags": [
+      "marketplace",
+      "centralized-exchange",
+      "payments",
+      "smart-contracts"
+    ],
+    "website": "https://bnbchain.org/en"
+  },
+  "SOL": {
+    "price": 71.57150381771282,
+    "percent_change_24h": 1.819446644097,
+    "percent_change_7d": 1.874522284908,
+    "market_cap": 42405077686.48291,
+    "volume_24h": 1765882291.871862,
+    "cmc_rank": 7,
+    "logo": "https://s2.coinmarketcap.com/static/img/coins/64x64/5426.png",
+    "tags": [
+      "pos",
+      "platform",
+      "solana-ecosystem",
+      "cms-holdings-portfolio"
+    ],
+    "website": "https://solana.com"
+  },
+  "DOGE": {
+    "price": 0.057304798866545596,
+    "percent_change_24h": 1.738407452475,
+    "percent_change_7d": 4.155390100552,
+    "market_cap": 8994006110.437176,
+    "volume_24h": 322549646.40982443,
+    "cmc_rank": 11,
+    "logo": "https://s2.coinmarketcap.com/static/img/coins/64x64/74.png",
+    "tags": [
+      "mineable",
+      "pow",
+      "scrypt",
+      "medium-of-exchange"
+    ],
+    "website": "http://dogecoin.com/"
+  },
+  "ADA": {
+    "price": 0.14403247551037063,
+    "percent_change_24h": -0.708642675651,
+    "percent_change_7d": -0.463032473,
+    "market_cap": 5304777212.67868,
+    "volume_24h": 145314286.9711398,
+    "cmc_rank": 15,
+    "logo": "https://s2.coinmarketcap.com/static/img/coins/64x64/2010.png",
+    "tags": [
+      "dpos",
+      "pos",
+      "platform",
+      "research"
+    ],
+    "website": "https://www.cardano.org"
+  },
+  "TRX": {
+    "price": 0.2981985699223928,
+    "percent_change_24h": -0.775796690568,
+    "percent_change_7d": -2.234271856574,
+    "market_cap": 28348178515.082443,
+    "volume_24h": 247878955.33715364,
+    "cmc_rank": 8,
+    "logo": "https://s2.coinmarketcap.com/static/img/coins/64x64/1958.png",
+    "tags": [
+      "media",
+      "payments",
+      "tron-ecosystem",
+      "layer-1"
+    ],
+    "website": "https://trondao.org/"
+  },
+  "LINK": {
+    "price": 9.27641534966728,
+    "percent_change_24h": 1.784300358788,
+    "percent_change_7d": 5.488720413943,
+    "market_cap": 7113618836.541293,
+    "volume_24h": 236996528.58958855,
+    "cmc_rank": 14,
+    "logo": "https://s2.coinmarketcap.com/static/img/coins/64x64/1975.png",
+    "tags": [
+      "platform",
+      "cosmos-ecosystem",
+      "defi",
+      "privacy"
+    ],
+    "website": "https://chain.link/"
+  },
+  "AVAX": {
+    "price": 6.444221102716326,
+    "percent_change_24h": -0.184468784025,
+    "percent_change_7d": -3.51984719634,
+    "market_cap": 2879025784.5469184,
+    "volume_24h": 180272211.23161936,
+    "cmc_rank": 24,
+    "logo": "https://s2.coinmarketcap.com/static/img/coins/64x64/5805.png",
+    "tags": [
+      "smart-contracts",
+      "three-arrows-capital-portfolio",
+      "polychain-capital-portfolio",
+      "avalanche-ecosystem"
+    ],
+    "website": "https://avax.network/"
+  },
+  "_updated": "2026-11-29T14:15:47Z"
 }
