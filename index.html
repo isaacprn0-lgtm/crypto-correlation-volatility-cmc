@@ -6,103 +6,72 @@
 <title>Crypto Correlation &amp; Volatility — Top 10</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <style>
-  /* Dark-only on purpose: a terminal doesn't have a "light mode". */
+  /* CoinMarketCap-aligned palette: navy surface, blue brand accent, green/red reserved for data. */
   :root {
-    --color-bg: #060907;
-    --color-panel: #0b100d;
-    --color-panel-raised: #0f1512;
-    --color-border: #1d2a22;
-    --color-fg: #d9e8dd;
-    --color-fg-muted: #6f8a79;
-    --text-secondary: #8aa698;
-    --color-signal: #39ff8a;
-    --color-signal-soft: rgba(57,255,138,.10);
-    --color-noise: #ff5c6a;
-    --color-noise-soft: rgba(255,92,106,.10);
-    --heatmap-neutral: #121a16;
+    --color-bg: #0d1421;
+    --color-panel: #171924;
+    --color-panel-raised: #1e2230;
+    --color-border: #272b3a;
+    --color-fg: #eff2f5;
+    --color-fg-muted: #858ca2;
+    --text-secondary: #b0b7c9;
+    --color-brand: #3861fb;
+    --color-brand-soft: rgba(56,97,251,.14);
+    --color-brand-hover: #6188ff;
+    --color-signal: #16c784;
+    --color-signal-soft: rgba(22,199,132,.12);
+    --color-noise: #ea3943;
+    --color-noise-soft: rgba(234,57,67,.12);
+    --heatmap-neutral: #1c2030;
     --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    --font-serif: var(--font-mono);
-    --font-sans: var(--font-mono);
+    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --font-serif: var(--font-sans);
     --fs-caption: 12px;
     --fs-body: 14.5px;
     --fs-heading: 15.5px;
-    --fs-title: 22px;
+    --fs-title: 24px;
     --fs-insight: 15.5px;
     --gap-xs: 4px; --gap-sm: 8px; --gap-md: 14px; --gap-lg: 22px; --gap-xl: 30px;
     --pad-lg: 20px;
     --pad-xl: 26px;
-    --radius: 8px;
-    --radius-sm: 3px;
-    --chart-axis: #2a3a30;
-    --surface-popover: #0f1512;
-    --shadow-popover: 0 0 0 1px rgba(57,255,138,.18), 0 10px 28px rgba(0,0,0,.65);
+    --radius: 14px;
+    --radius-sm: 8px;
+    --chart-axis: #2c3348;
+    --surface-popover: #222531;
+    --shadow-popover: 0 0 0 1px rgba(56,97,251,.25), 0 10px 28px rgba(0,0,0,.45);
     --dur-slow: 400ms;
     --ease-out: cubic-bezier(0,0,0.2,1);
-    --series-muted: #3d4f44;
+    --series-muted: #3a3f54;
   }
   * { box-sizing: border-box; }
-  body { margin:0; background: var(--color-bg); color: var(--color-fg); font-family: var(--font-sans); font-size: var(--fs-body); line-height:1.6; background-image: radial-gradient(circle at 15% -10%, rgba(57,255,138,.05), transparent 45%); }
+  body { margin:0; background: var(--color-bg); color: var(--color-fg); font-family: var(--font-sans); font-size: var(--fs-body); line-height:1.6; background-image: radial-gradient(circle at 15% -10%, rgba(56,97,251,.08), transparent 45%); }
   .page { max-width: 900px; margin: 0 auto; padding: var(--gap-xl) 16px 60px; }
 
   .dw-wrap { display:flex; flex-direction:column; gap: var(--gap-xl); }
 
-  .term-shell { border:1px solid var(--color-border); border-radius: var(--radius); background: var(--color-panel); overflow:hidden; box-shadow: 0 40px 90px rgba(0,0,0,.55); }
-  .term-titlebar { display:flex; align-items:center; gap:8px; padding:11px 16px; background: var(--color-panel-raised); border-bottom:1px solid var(--color-border); }
-  .term-dot { width:10px; height:10px; border-radius:50%; flex:none; }
-  .term-dot.red { background:#ff5f57; }
-  .term-dot.yellow { background:#febc2e; }
-  .term-dot.green { background:#28c840; }
-  .term-path { margin-left:10px; font-size: var(--fs-caption); color: var(--color-fg-muted); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
-  .term-body { padding: var(--pad-xl); }
-
-  .term-cursor { display:inline-block; width:7px; height:1em; background: var(--color-signal); margin-left:4px; vertical-align:text-bottom; animation: dw-blink 1s steps(1) infinite; }
-  @keyframes dw-blink { 50% { opacity:0; } }
-
-  .term-boot { font-size: var(--fs-body); color: var(--color-fg-muted); }
-  .term-boot-line { opacity:0; margin-bottom:8px; animation: dw-boot-in 300ms var(--ease-out) forwards; }
-  .term-boot-line:last-child { color: var(--color-signal); font-weight:700; }
-  .term-boot-line:nth-child(1) { animation-delay: 150ms; }
-  .term-boot-line:nth-child(2) { animation-delay: 550ms; }
-  .term-boot-line:nth-child(3) { animation-delay: 950ms; }
-  .term-boot-line:nth-child(4) { animation-delay: 1350ms; }
-  .term-boot-line:nth-child(5) { animation-delay: 1750ms; }
-  @keyframes dw-boot-in { from { opacity:0; transform: translateY(2px); } to { opacity:1; transform:none; } }
-  .term-boot { animation: dw-boot-collapse 1ms linear 2400ms forwards; }
-  @keyframes dw-boot-collapse { to { visibility:hidden; height:0; margin:0; overflow:hidden; } }
-
-  .dw-wrap { opacity:0; animation: dw-wrap-in 500ms var(--ease-out) 2200ms forwards; }
-  @keyframes dw-wrap-in { from { opacity:0; } to { opacity:1; } }
-
-  @media (prefers-reduced-motion: reduce) {
-    .term-cursor { animation:none; }
-    .term-boot { display:none; }
-    .term-boot-line { animation:none; opacity:1; }
-    .dw-wrap { opacity:1; animation:none; }
-    .dw-live-dot { animation:none; }
-  }
+  .dw-cmc-badge { display:inline-flex; align-items:center; gap:7px; font-size: var(--fs-caption); font-weight:600; color: var(--color-fg-muted); text-decoration:none; background: var(--color-panel); border:1px solid var(--color-border); border-radius:999px; padding:5px 12px 5px 6px; margin-bottom: var(--gap-md); transition: border-color 150ms var(--ease-out), color 150ms var(--ease-out); }
+  .dw-cmc-badge:hover { color: var(--color-fg); border-color: var(--color-brand); }
+  .dw-cmc-badge img { width:18px; height:18px; border-radius:5px; display:block; }
 
   .dw-header h1.dw-title { font-weight:700; font-size: var(--fs-title); margin:0; letter-spacing:-.01em; }
-  .dw-header h1.dw-title::before { content: "$ "; color: var(--color-signal); }
   .dw-header p.dw-insight { font-weight:400; font-size: var(--fs-insight); line-height:1.65; margin: var(--gap-md) 0 0; color: var(--color-fg); max-width: 64ch; }
-  .dw-header p.dw-insight::before { content: "> "; color: var(--color-fg-muted); }
   .dw-header p.dw-ctx { margin: var(--gap-md) 0 0; font-size: var(--fs-caption); color: var(--color-fg-muted); max-width: 68ch; }
-  .dw-header p.dw-ctx::before { content: "// "; }
   .dw-header p.dw-why { margin: var(--gap-sm) 0 0; font-size: var(--fs-body); color: var(--color-fg-muted); max-width: 68ch; }
 
   .dw-tabs { display:flex; flex-wrap:wrap; gap:3px; background: var(--color-panel); border:1px solid var(--color-border); border-radius: var(--radius); padding:4px; }
   .dw-tab-btn { display:flex; align-items:center; gap:7px; font: inherit; font-size: var(--fs-caption); font-weight:600; color: var(--color-fg-muted); background:transparent; border:1px solid transparent; border-radius: var(--radius-sm); padding:8px 14px; cursor:pointer; transition: color 150ms var(--ease-out), background-color 150ms var(--ease-out), border-color 150ms var(--ease-out); }
   .dw-tab-icon { width:15px; height:15px; flex:none; display:block; }
   .dw-tab-btn:hover { color: var(--color-fg); background: var(--color-panel-raised); }
-  .dw-tab-btn.is-active { color: var(--color-signal); background: var(--color-signal-soft); border-color: rgba(57,255,138,.35); }
+  .dw-tab-btn.is-active { color: var(--color-brand); background: var(--color-brand-soft); border-color: rgba(56,97,251,.35); }
   .dw-tabpanel { display:flex; flex-direction:column; gap: var(--gap-xl); }
   .dw-tabpanel[hidden] { display:none; }
   .dw-tabpanel > .dw-panel:first-child { border-top:none; padding-top:0; }
 
   .dw-assistant-head { display:flex; align-items:center; gap:12px; margin-bottom: var(--gap-sm); }
-  .dw-assistant-logo { flex:none; width:36px; height:36px; border-radius:10px; background: var(--color-signal-soft); border:1px solid var(--color-signal); display:flex; align-items:center; justify-content:center; color: var(--color-signal); box-shadow: 0 0 20px rgba(57,255,138,.18); }
-  .dw-assistant-logo svg { width:20px; height:20px; display:block; }
+  .dw-assistant-logo { flex:none; width:38px; height:38px; border-radius:11px; overflow:hidden; display:flex; align-items:center; justify-content:center; box-shadow: 0 0 0 1px var(--color-border), 0 8px 20px rgba(56,97,251,.25); }
+  .dw-assistant-logo img { width:100%; height:100%; display:block; }
   .dw-assistant-title { margin:0; font-weight:700; font-size: var(--fs-heading); color: var(--color-fg); }
   .dw-assistant-status { margin:3px 0 0; font-size: var(--fs-caption); color: var(--color-fg-muted); display:flex; align-items:center; gap:6px; }
 
@@ -114,108 +83,87 @@
   .dw-pulse-meta { margin: var(--gap-xs) 0 0; font-size: var(--fs-caption); color: var(--color-fg-muted); display:flex; align-items:center; gap:6px; }
   .dw-live-dot { width:7px; height:7px; border-radius:50%; background: var(--color-signal); flex:none; animation: dw-pulse-dot 2s ease-in-out infinite; }
   @keyframes dw-pulse-dot { 0%, 100% { opacity:1; } 50% { opacity:.35; } }
+  @media (prefers-reduced-motion: reduce) { .dw-live-dot { animation:none; } }
   .dw-chip { font-weight:700; }
-  .dw-chip::before { content:"["; opacity:.5; }
-  .dw-chip::after { content:"]"; opacity:.5; }
   .dw-chip.signal { color: var(--color-signal); }
   .dw-chip.noise { color: var(--color-noise); }
 
-  .term-table { border:1px solid var(--color-border); border-radius: var(--radius-sm); overflow:hidden; }
-  .term-table-title { padding:8px 14px; font-size: var(--fs-caption); color: var(--color-fg-muted); border-bottom:1px solid var(--color-border); background: var(--color-panel-raised); }
-  .term-row { display:flex; align-items:baseline; gap:10px; padding:10px 14px; border-bottom:1px dashed var(--color-border); flex-wrap:wrap; }
+  .term-table { border:1px solid var(--color-border); border-radius: var(--radius-sm); overflow:hidden; background: var(--color-panel); }
+  .term-table-title { padding:10px 14px; font-size: var(--fs-caption); font-weight:600; color: var(--color-fg-muted); border-bottom:1px solid var(--color-border); background: var(--color-panel-raised); }
+  .term-row { display:flex; align-items:baseline; gap:10px; padding:11px 14px; border-bottom:1px solid var(--color-border); flex-wrap:wrap; }
   .term-row:last-child { border-bottom:none; }
   .term-key { color: var(--color-fg-muted); min-width:180px; }
-  .term-key::before { content:"."; opacity:.5; }
   .term-val { font-weight:700; font-size: var(--fs-heading); font-variant-numeric: tabular-nums; }
-  .term-val.accent { color: var(--color-signal); }
+  .term-val.accent { color: var(--color-brand); }
   .term-note { color: var(--text-secondary); font-size: var(--fs-caption); font-variant-numeric: tabular-nums; }
   @media (max-width: 560px) { .term-key { min-width:100%; } }
 
-  .dw-panel { border-top:1px dashed var(--color-border); padding-top: var(--gap-xl); }
+  .dw-panel { border-top:1px solid var(--color-border); padding-top: var(--gap-xl); }
   .dw-panel:first-of-type { border-top:none; padding-top:0; }
   .dw-panel .dw-h2 { font-weight:700; font-size: var(--fs-heading); margin:0; color: var(--color-fg); }
-  .dw-panel .dw-h2::before { content: "$ "; color: var(--color-signal); }
   .dw-panel .dw-note { margin: 6px 0 var(--gap-md); font-size: var(--fs-caption); color: var(--color-fg-muted); max-width: 68ch; }
-  .dw-panel .dw-note::before { content: "// "; }
 
   .dw-chart-box { position: relative; width:100%; }
-  .dw-tooltip { position:absolute; pointer-events:none; opacity:0; background: var(--surface-popover); border:1px solid var(--color-signal); box-shadow: var(--shadow-popover); color: var(--color-fg); padding: 6px 10px; border-radius: var(--radius-sm); font-size: var(--fs-caption); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .dw-tooltip { position:absolute; pointer-events:none; opacity:0; background: var(--surface-popover); border:1px solid var(--color-border); box-shadow: var(--shadow-popover); color: var(--color-fg); padding: 6px 10px; border-radius: var(--radius-sm); font-size: var(--fs-caption); font-variant-numeric: tabular-nums; white-space: nowrap; }
 
-  .dw-chart-box .x-axis text, .dw-chart-box .y-axis text { fill: var(--text-secondary); font-size: var(--fs-caption); font-family: var(--font-mono); }
+  .dw-chart-box .x-axis text, .dw-chart-box .y-axis text { fill: var(--text-secondary); font-size: var(--fs-caption); font-family: var(--font-sans); }
   .dw-chart-box .x-axis .domain, .dw-chart-box .y-axis .domain, .dw-chart-box .x-axis line, .dw-chart-box .y-axis line { stroke: var(--chart-axis); }
 
   .dw-explore-row { display:flex; gap: var(--gap-md); flex-wrap:wrap; align-items:flex-end; }
   .dw-field { display:flex; flex-direction:column; gap:4px; min-width:120px; }
   .dw-field label { font-size: var(--fs-caption); color: var(--color-fg-muted); }
-  .dw-field label::before { content:"> "; }
   .dw-field select, .dw-field input[type="range"] { font: inherit; color: var(--color-fg); background: var(--color-bg); border:1px solid var(--color-border); border-radius: var(--radius-sm); padding:6px 8px; }
-  .dw-field select:focus, .dw-field input:focus { outline:none; border-color: var(--color-signal); }
-  .dw-result-line { margin: var(--gap-md) 0 0; font-size: var(--fs-heading); }
-  .dw-result-line::before { content: "> "; color: var(--color-fg-muted); }
-  .dw-result-line b { font-weight:700; color: var(--color-signal); font-variant-numeric: tabular-nums; }
+  .dw-field select:focus, .dw-field input:focus { outline:none; border-color: var(--color-brand); }
+  .dw-result-line { margin: var(--gap-md) 0 0; font-size: var(--fs-heading); color: var(--color-fg-muted); }
+  .dw-result-line b { font-weight:700; color: var(--color-brand); font-variant-numeric: tabular-nums; }
 
   .dw-basket-list { display:flex; flex-wrap:wrap; gap: var(--gap-sm); margin-top: var(--gap-sm); min-height: 32px; }
-  .dw-basket-chip { color: var(--color-signal); border:1px solid var(--color-border); border-radius: var(--radius-sm); padding: 3px 10px; font-variant-numeric: tabular-nums; font-size: var(--fs-caption); }
-  .dw-basket-chip::before { content:"["; opacity:.5; }
-  .dw-basket-chip::after { content:"]"; opacity:.5; }
+  .dw-basket-chip { color: var(--color-brand); background: var(--color-brand-soft); border:1px solid transparent; border-radius:999px; padding: 4px 12px; font-variant-numeric: tabular-nums; font-size: var(--fs-caption); font-weight:600; }
 
   .term-leaderboard { width:100%; border-collapse:collapse; font-size: var(--fs-caption); }
-  .term-leaderboard th, .term-leaderboard td { padding:8px 12px; text-align:left; border-bottom:1px dashed var(--color-border); white-space:nowrap; font-variant-numeric:tabular-nums; }
+  .term-leaderboard th, .term-leaderboard td { padding:10px 12px; text-align:left; border-bottom:1px solid var(--color-border); white-space:nowrap; font-variant-numeric:tabular-nums; }
   .term-leaderboard th { color: var(--color-fg-muted); font-weight:700; user-select:none; cursor:pointer; font-variant-numeric:normal; }
   .term-leaderboard th:hover { color: var(--color-fg); }
-  .term-leaderboard th.is-sorted::after { content:" \25B2"; color: var(--color-signal); }
+  .term-leaderboard th.is-sorted::after { content:" \25B2"; color: var(--color-brand); }
   .term-leaderboard th.is-sorted.is-desc::after { content:" \25BC"; }
   .term-leaderboard td:first-child, .term-leaderboard th:first-child { font-weight:700; }
-  .term-leaderboard tbody tr:hover { background: var(--color-signal-soft); }
+  .term-leaderboard tbody tr:hover { background: var(--color-panel-raised); }
 
   .dw-legend-row { display:flex; flex-wrap:wrap; gap: var(--gap-sm) var(--gap-md); margin-top: var(--gap-md); }
   .dw-legend-item { display:flex; align-items:center; gap:6px; font-size: var(--fs-caption); cursor:pointer; user-select:none; color: var(--color-fg-muted); }
   .dw-legend-item:hover, .dw-legend-item.is-active { color: var(--color-fg); }
-  .dw-legend-swatch { width:9px; height:9px; border-radius:1px; flex:none; background: var(--series-muted); }
+  .dw-legend-swatch { width:9px; height:9px; border-radius:2px; flex:none; background: var(--series-muted); }
 
-  .dw-footer { font-size: var(--fs-caption); color: var(--color-fg-muted); border-top:1px dashed var(--color-border); padding-top: var(--gap-lg); }
-  .dw-footer summary { cursor:pointer; }
-  .dw-footer summary::before { content: "$ "; color: var(--color-signal); }
-
-  @media (prefers-reduced-motion:no-preference){ .term-row { transition: opacity var(--dur-slow) var(--ease-out); } }
+  .dw-footer { font-size: var(--fs-caption); color: var(--color-fg-muted); border-top:1px solid var(--color-border); padding-top: var(--gap-lg); }
+  .dw-footer summary { cursor:pointer; font-weight:600; }
 
   .dw-chat-log { display:flex; flex-direction:column; gap:10px; max-height:420px; overflow-y:auto; margin-bottom: var(--gap-md); padding-right:4px; }
   .dw-chat-msg-row { display:flex; gap:8px; max-width:88%; }
   .dw-chat-msg-row.bot { align-self:flex-start; }
   .dw-chat-msg-row.user { align-self:flex-end; justify-content:flex-end; }
-  .dw-chat-avatar { flex:none; width:24px; height:24px; margin-top:2px; border-radius:50%; background: var(--color-signal-soft); border:1px solid var(--color-signal); display:flex; align-items:center; justify-content:center; color: var(--color-signal); }
-  .dw-chat-avatar svg { width:13px; height:13px; display:block; }
-  .dw-chat-msg { min-width:0; padding:8px 12px; border-radius: var(--radius-sm); font-size: var(--fs-body); white-space:pre-wrap; line-height:1.5; }
-  .dw-chat-msg.user { background: var(--color-signal-soft); border:1px solid var(--color-signal); color: var(--color-fg); }
+  .dw-chat-avatar { flex:none; width:24px; height:24px; margin-top:2px; border-radius:7px; overflow:hidden; box-shadow: 0 0 0 1px var(--color-border); }
+  .dw-chat-avatar img { width:100%; height:100%; display:block; }
+  .dw-chat-msg { min-width:0; padding:9px 13px; border-radius: var(--radius-sm); font-size: var(--fs-body); white-space:pre-wrap; line-height:1.5; }
+  .dw-chat-msg.user { background: var(--color-brand); border:1px solid var(--color-brand); color: #fff; }
   .dw-chat-msg.bot { background: var(--color-panel-raised); border:1px solid var(--color-border); }
   .dw-chat-row { display:flex; gap:8px; align-items:center; }
-  .dw-chat-row::before { content:">"; color: var(--color-signal); font-weight:700; }
-  .dw-chat-row input[type="text"] { flex:1; font:inherit; color: var(--color-fg); background: var(--color-bg); border:1px solid var(--color-border); border-radius: var(--radius-sm); padding:8px 10px; }
-  .dw-chat-row input[type="text"]:focus { outline:none; border-color: var(--color-signal); }
-  .dw-chat-row button { font:inherit; font-weight:700; border:1px solid var(--color-signal); background: transparent; color: var(--color-signal); border-radius: var(--radius-sm); padding:8px 16px; cursor:pointer; }
-  .dw-chat-row button:hover { background: var(--color-signal); color: #06120c; }
+  .dw-chat-row input[type="text"] { flex:1; font:inherit; color: var(--color-fg); background: var(--color-bg); border:1px solid var(--color-border); border-radius: var(--radius-sm); padding:9px 12px; }
+  .dw-chat-row input[type="text"]:focus { outline:none; border-color: var(--color-brand); }
+  .dw-chat-row button { font:inherit; font-weight:700; border:1px solid var(--color-brand); background: var(--color-brand); color: #fff; border-radius: var(--radius-sm); padding:9px 18px; cursor:pointer; transition: background-color 150ms var(--ease-out); }
+  .dw-chat-row button:hover { background: var(--color-brand-hover); border-color: var(--color-brand-hover); }
   .dw-chat-suggestions { display:flex; flex-wrap:wrap; gap:6px; margin: 0 0 var(--gap-md); }
-  .dw-chat-chip { font-size: var(--fs-caption); border:1px solid var(--color-border); border-radius: var(--radius-sm); padding:4px 10px; cursor:pointer; background: transparent; color: var(--color-fg-muted); }
-  .dw-chat-chip:hover { border-color: var(--color-signal); color: var(--color-signal); }
+  .dw-chat-chip { font-size: var(--fs-caption); border:1px solid var(--color-border); border-radius:999px; padding:5px 12px; cursor:pointer; background: transparent; color: var(--color-fg-muted); transition: border-color 150ms var(--ease-out), color 150ms var(--ease-out); }
+  .dw-chat-chip:hover { border-color: var(--color-brand); color: var(--color-brand); }
 </style>
 </head>
 <body>
 <div class="page">
-<div class="term-shell">
-  <div class="term-titlebar">
-    <span class="term-dot red"></span><span class="term-dot yellow"></span><span class="term-dot green"></span>
-    <span class="term-path">isaacprn0-lgtm@cmc-hackathon:~/crypto-correlation-volatility-cmc<span class="term-cursor"></span></span>
-  </div>
-  <div class="term-body">
-  <div class="term-boot" id="term-boot" aria-hidden="true">
-    <div class="term-boot-line">$ connecting to coinmarketcap-api...</div>
-    <div class="term-boot-line">$ fetching 90d ohlcv for 10 assets... done</div>
-    <div class="term-boot-line">$ computing correlation matrix... done</div>
-    <div class="term-boot-line">$ computing annualized volatility... done</div>
-    <div class="term-boot-line">&gt; ready<span class="term-cursor"></span></div>
-  </div>
   <div class="dw-wrap">
   <header class="dw-header">
+    <a class="dw-cmc-badge" href="https://coinmarketcap.com/" target="_blank" rel="noopener">
+      <img src="https://coinmarketcap.com/apple-touch-icon.png" alt="" width="18" height="18">
+      Data via CoinMarketCap
+    </a>
     <h1 class="dw-title">Crypto Correlation &amp; Volatility — Top 10</h1>
     <p class="dw-insight">
       <span class="dw-chip signal" data-draw="summarySym1">—</span> is the outlier of the group — it barely moves with the other nine assets over the last 90 days, while
@@ -253,24 +201,24 @@
 
   <div class="dw-tabpanel" data-tabpanel="overview">
   <section class="term-table">
-    <div class="term-table-title">market_stats.json</div>
+    <div class="term-table-title">Market stats</div>
     <div class="term-row">
-      <span class="term-key">least_correlated</span>
+      <span class="term-key">Least correlated</span>
       <span class="term-val accent" data-draw="leastCorrSymbol">—</span>
       <span class="term-note">avg abs corr. <span data-draw="leastCorrValue">—</span></span>
     </div>
     <div class="term-row">
-      <span class="term-key">most_correlated_pair</span>
+      <span class="term-key">Most correlated pair</span>
       <span class="term-val"><span data-draw="mostPairA">—</span>/<span data-draw="mostPairB">—</span></span>
       <span class="term-note">r = <span data-draw="mostPairValue">—</span></span>
     </div>
     <div class="term-row">
-      <span class="term-key">most_volatile</span>
+      <span class="term-key">Most volatile</span>
       <span class="term-val" style="color:var(--color-noise);" data-draw="mostVolSymbol">—</span>
       <span class="term-note"><span data-draw="mostVolValue">—</span>/yr</span>
     </div>
     <div class="term-row">
-      <span class="term-key">least_volatile</span>
+      <span class="term-key">Least volatile</span>
       <span class="term-val accent" data-draw="leastVolSymbol">—</span>
       <span class="term-note"><span data-draw="leastVolValue">—</span>/yr</span>
     </div>
@@ -349,7 +297,7 @@
   <div class="dw-tabpanel" data-tabpanel="assistant" hidden>
   <section class="dw-panel">
     <div class="dw-assistant-head">
-      <span class="dw-assistant-logo" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M8 3L3 12M8 3L13 12M3 12H13" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/><circle cx="8" cy="3" r="1.6" fill="currentColor"/><circle cx="3" cy="12" r="1.6" fill="currentColor"/><circle cx="13" cy="12" r="1.6" fill="currentColor"/></svg></span>
+      <span class="dw-assistant-logo" aria-hidden="true"><img src="https://coinmarketcap.com/apple-touch-icon.png" alt=""></span>
       <div>
         <h2 class="dw-assistant-title">Crypto assistant</h2>
         <p class="dw-assistant-status"><span class="dw-live-dot"></span>Live on CoinMarketCap data</p>
@@ -378,8 +326,6 @@
       <p>Historical prices (heatmap, volatility, performance, assistant): CoinMarketCap Pro API, <code>/v5/cryptocurrency/ohlcv/historical</code>, daily candles, 90-day window, for BTC, ETH, XRP, BNB, SOL, DOGE, ADA, TRX, LINK and AVAX. Returns: daily log returns. Correlation: Pearson correlation of returns. Volatility: standard deviation of daily returns × √365 × 100, expressed as an annualized percentage. The CoinMarketCap API key used to fetch this data is kept as a GitHub Actions secret and never embedded in this page. The header's live snapshot and the assistant's "current price" answers come from the same API — <code>/v1/cryptocurrency/quotes/latest</code> and <code>/v1/cryptocurrency/info</code> — fetched server-side by a scheduled GitHub Action (daily for the 90-day history, every few hours for the live snapshot) and embedded the same way; your browser never calls the CMC API directly, so no key is ever exposed. The assistant gives factual information only, never buy/sell advice. Full source code: see this project's GitHub repository.</p>
     </details>
   </footer>
-</div>
-</div>
 </div>
 </div>
 
@@ -765,9 +711,9 @@ var LIVE_SNAPSHOT_UPDATED = "2026-11-29T00:00:00Z";
     // read from a CSS custom property so it switches with light/dark mode
     // instead of landing on a fixed white that clashes with a dark page.
     var rootStyle = getComputedStyle(document.documentElement);
-    var sigHex = rootStyle.getPropertyValue('--color-signal').trim() || '#00b894';
-    var noiseHex = rootStyle.getPropertyValue('--color-noise').trim() || '#f47230';
-    var neutralHex = rootStyle.getPropertyValue('--heatmap-neutral').trim() || '#eceef2';
+    var sigHex = rootStyle.getPropertyValue('--color-signal').trim() || '#16c784';
+    var noiseHex = rootStyle.getPropertyValue('--color-noise').trim() || '#ea3943';
+    var neutralHex = rootStyle.getPropertyValue('--heatmap-neutral').trim() || '#1c2030';
     var rampPos = d3.interpolateRgb(neutralHex, sigHex);
     var rampNeg = d3.interpolateRgb(neutralHex, noiseHex);
     function color(v) {
@@ -988,7 +934,7 @@ var LIVE_SNAPSHOT_UPDATED = "2026-11-29T00:00:00Z";
       .x(function (d) { return xScale(d.date); }).y(function (d) { return yScale(d.value); });
     var lineData = rows.map(function (r, i) { return { date: dates[i], value: r.value }; });
     svg.select('path.rolling-line')
-      .attr('fill', 'none').style('stroke', 'var(--color-signal)').attr('stroke-width', 2)
+      .attr('fill', 'none').style('stroke', 'var(--color-brand)').attr('stroke-width', 2)
       .attr('d', line(lineData));
   });
 
@@ -1009,13 +955,13 @@ var LIVE_SNAPSHOT_UPDATED = "2026-11-29T00:00:00Z";
       return (av - bv) * dir;
     });
     var cols = [
-      { key: 'symbol', label: 'asset' },
-      { key: 'price', label: 'price', fmt: function (d) { return d == null ? '—' : fmtUsdSmart(d); } },
+      { key: 'symbol', label: 'Asset' },
+      { key: 'price', label: 'Price', fmt: function (d) { return d == null ? '—' : fmtUsdSmart(d); } },
       { key: 'change24h', label: '24h', fmt: function (d) { return d == null ? '—' : (d >= 0 ? '+' : '') + d.toFixed(1) + '%'; } },
-      { key: 'marketCap', label: 'market_cap', fmt: function (d) { return d == null ? '—' : fmtUsdCompact(d); } },
-      { key: 'vol', label: 'volatility', fmt: function (d) { return d.toFixed(1) + '%'; } },
-      { key: 'perf', label: 'performance_90d', fmt: function (d) { return (d >= 0 ? '+' : '') + d.toFixed(1) + '%'; } },
-      { key: 'avgCorr', label: 'avg_correlation', fmt: function (d) { return d.toFixed(2); } }
+      { key: 'marketCap', label: 'Market cap', fmt: function (d) { return d == null ? '—' : fmtUsdCompact(d); } },
+      { key: 'vol', label: 'Volatility', fmt: function (d) { return d.toFixed(1) + '%'; } },
+      { key: 'perf', label: 'Perf. (90d)', fmt: function (d) { return (d >= 0 ? '+' : '') + d.toFixed(1) + '%'; } },
+      { key: 'avgCorr', label: 'Avg. correlation', fmt: function (d) { return d.toFixed(2); } }
     ];
     if (!el.dataset.built) {
       el.dataset.built = '1';
@@ -1087,31 +1033,31 @@ var LIVE_SNAPSHOT_UPDATED = "2026-11-29T00:00:00Z";
       liveHtml =
         '<div class="term-table-title">' +
           (p.logo ? '<img src="' + p.logo + '" width="16" height="16" style="border-radius:50%;vertical-align:middle;margin-right:6px;" alt="">' : '') +
-          p.symbol.toLowerCase() + '_live.json' + (p.rank ? ' <span class="term-note">(rank #' + p.rank + ')</span>' : '') +
+          p.symbol + ' snapshot' + (p.rank ? ' <span class="term-note">(rank #' + p.rank + ')</span>' : '') +
         '</div>' +
-        '<div class="term-row"><span class="term-key">price</span>' +
+        '<div class="term-row"><span class="term-key">Price</span>' +
           '<span class="term-val accent">' + fmtUsdSmart(p.price) + '</span>' +
           '<span class="term-note" style="color:' + chgColor + ';">24h ' + (chg != null ? ((chg >= 0 ? '+' : '') + chg.toFixed(1) + '%') : '—') + '</span></div>' +
-        '<div class="term-row"><span class="term-key">market_cap</span>' +
+        '<div class="term-row"><span class="term-key">Market cap</span>' +
           '<span class="term-val">' + (p.marketCap != null ? fmtUsdCompact(p.marketCap) : '—') + '</span>' +
           (p.change7d != null ? '<span class="term-note">7d ' + (p.change7d >= 0 ? '+' : '') + p.change7d.toFixed(1) + '%</span>' : '') +
         '</div>' +
-        (p.tags && p.tags.length ? '<div class="term-row"><span class="term-key">tags</span><span class="term-val" style="font-size:var(--fs-caption);">' + p.tags.join(', ') + '</span></div>' : '') +
-        (p.website ? '<div class="term-row"><span class="term-key">site</span><span class="term-val"><a href="' + p.website + '" target="_blank" rel="noopener" style="color:var(--color-signal);">' + p.website.replace(/^https?:\/\//, '').replace(/\/$/, '') + '</a></span></div>' : '');
+        (p.tags && p.tags.length ? '<div class="term-row"><span class="term-key">Tags</span><span class="term-val" style="font-size:var(--fs-caption);">' + p.tags.join(', ') + '</span></div>' : '') +
+        (p.website ? '<div class="term-row"><span class="term-key">Website</span><span class="term-val"><a href="' + p.website + '" target="_blank" rel="noopener" style="color:var(--color-brand);">' + p.website.replace(/^https?:\/\//, '').replace(/\/$/, '') + '</a></span></div>' : '');
     }
     el.innerHTML = liveHtml +
-      '<div class="term-table-title" style="margin-top:' + (liveHtml ? 'var(--gap-md)' : '0') + ';">' + p.symbol.toLowerCase() + '_profile.json <span class="term-note">(last 90 days)</span></div>' +
-      '<div class="term-row"><span class="term-key">performance_90d</span>' +
+      '<div class="term-table-title" style="margin-top:' + (liveHtml ? 'var(--gap-md)' : '0') + ';">' + p.symbol + ' — 90-day profile</div>' +
+      '<div class="term-row"><span class="term-key">Performance (90d)</span>' +
         '<span class="term-val accent">' + (p.perf >= 0 ? '+' : '') + p.perf.toFixed(1) + '%</span></div>' +
-      '<div class="term-row"><span class="term-key">annualized_volatility</span>' +
+      '<div class="term-row"><span class="term-key">Annualized volatility</span>' +
         '<span class="term-val" style="color:var(--color-noise);">' + p.vol.toFixed(1) + '%/yr</span></div>' +
-      '<div class="term-row"><span class="term-key">avg_correlation</span>' +
+      '<div class="term-row"><span class="term-key">Avg. correlation</span>' +
         '<span class="term-val">' + p.avgCorr.toFixed(2) + '</span>' +
         '<span class="term-note">vs. the other 9 assets</span></div>' +
-      '<div class="term-row"><span class="term-key">most_correlated_with</span>' +
+      '<div class="term-row"><span class="term-key">Most correlated with</span>' +
         '<span class="term-val accent">' + p.closest + '</span>' +
         '<span class="term-note">r = ' + p.closestVal.toFixed(2) + '</span></div>' +
-      '<div class="term-row"><span class="term-key">least_correlated_with</span>' +
+      '<div class="term-row"><span class="term-key">Least correlated with</span>' +
         '<span class="term-val accent">' + p.furthest + '</span>' +
         '<span class="term-note">r = ' + p.furthestVal.toFixed(2) + '</span></div>';
     el.className = 'term-table';
@@ -1177,7 +1123,7 @@ var LIVE_SNAPSHOT_UPDATED = "2026-11-29T00:00:00Z";
 
     var line = d3.line().x(function (d, i) { return xScale(dates[i]); }).y(function (d) { return yScale(d); });
     svg.select('path.spark-line')
-      .attr('fill', 'none').style('stroke', 'var(--color-signal)').attr('stroke-width', 2)
+      .attr('fill', 'none').style('stroke', 'var(--color-brand)').attr('stroke-width', 2)
       .attr('d', line(normalized));
   });
 
@@ -1218,7 +1164,7 @@ var LIVE_SNAPSHOT_UPDATED = "2026-11-29T00:00:00Z";
 
     var line = d3.line().defined(function (d) { return d.v != null; }).x(function (d) { return xScale(d.date); }).y(function (d) { return yScale(d.v); });
 
-    function strokeFor(s) { return (highlightedSymbol && highlightedSymbol === s) ? 'var(--color-signal)' : 'var(--series-muted)'; }
+    function strokeFor(s) { return (highlightedSymbol && highlightedSymbol === s) ? 'var(--color-brand)' : 'var(--series-muted)'; }
     function opacityFor(s) { return (!highlightedSymbol || highlightedSymbol === s) ? 1 : 0.3; }
     function widthFor(s) { return highlightedSymbol === s ? 2.5 : 1.5; }
 
@@ -1287,7 +1233,7 @@ var LIVE_SNAPSHOT_UPDATED = "2026-11-29T00:00:00Z";
       var active = highlightedSymbol === s;
       item.style.opacity = hidden ? '0.35' : (!highlightedSymbol || active ? '1' : '0.55');
       var sw = item.querySelector('.dw-legend-swatch');
-      if (sw) sw.style.background = active ? 'var(--color-signal)' : 'var(--series-muted)';
+      if (sw) sw.style.background = active ? 'var(--color-brand)' : 'var(--series-muted)';
     });
   });
 
@@ -1702,7 +1648,7 @@ var LIVE_SNAPSHOT_UPDATED = "2026-11-29T00:00:00Z";
   var suggestionsEl = document.getElementById("chat-suggestions");
   if (!logEl || !formEl || !inputEl) return;
 
-  var BOT_MARK_SVG = '<svg viewBox="0 0 16 16" fill="none"><path d="M8 3L3 12M8 3L13 12M3 12H13" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/><circle cx="8" cy="3" r="1.6" fill="currentColor"/><circle cx="3" cy="12" r="1.6" fill="currentColor"/><circle cx="13" cy="12" r="1.6" fill="currentColor"/></svg>';
+  var BOT_MARK_SVG = '<img src="https://coinmarketcap.com/apple-touch-icon.png" alt="" width="24" height="24">';
 
   function addMessage(role, text) {
     var row = document.createElement("div");
