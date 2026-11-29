@@ -60,20 +60,19 @@
   .dw-header p.dw-ctx { margin: var(--gap-md) 0 0; font-size: var(--fs-caption); color: var(--color-fg-muted); max-width: 68ch; }
   .dw-header p.dw-why { margin: var(--gap-sm) 0 0; font-size: var(--fs-body); color: var(--color-fg-muted); max-width: 68ch; }
 
-  .dw-tabs { display:flex; flex-wrap:wrap; gap:3px; background: var(--color-panel); border:1px solid var(--color-border); border-radius: var(--radius); padding:4px; }
-  .dw-tab-btn { display:flex; align-items:center; gap:7px; font: inherit; font-size: var(--fs-caption); font-weight:600; color: var(--color-fg-muted); background:transparent; border:1px solid transparent; border-radius: var(--radius-sm); padding:8px 14px; cursor:pointer; transition: color 150ms var(--ease-out), background-color 150ms var(--ease-out), border-color 150ms var(--ease-out); }
-  .dw-tab-icon { width:15px; height:15px; flex:none; display:block; }
-  .dw-tab-btn:hover { color: var(--color-fg); background: var(--color-panel-raised); }
-  .dw-tab-btn.is-active { color: var(--color-brand); background: var(--color-brand-soft); border-color: rgba(56,97,251,.35); }
+  .dw-tabs { display:flex; flex-wrap:wrap; gap:28px; border-bottom:1px solid var(--color-border); }
+  .dw-tab-btn { display:flex; align-items:center; font: inherit; font-size:14px; font-weight:600; color: var(--color-fg-muted); background:transparent; border:none; border-bottom:2px solid transparent; margin-bottom:-1px; padding:12px 1px 11px; cursor:pointer; transition: color 150ms var(--ease-out), border-color 150ms var(--ease-out); }
+  .dw-tab-btn:hover { color: var(--color-fg); }
+  .dw-tab-btn.is-active { color: var(--color-fg); border-bottom-color: var(--color-brand); }
   .dw-tabpanel { display:flex; flex-direction:column; gap: var(--gap-xl); }
   .dw-tabpanel[hidden] { display:none; }
   .dw-tabpanel > .dw-panel:first-child { border-top:none; padding-top:0; }
 
-  .dw-assistant-head { display:flex; align-items:center; gap:12px; margin-bottom: var(--gap-sm); }
-  .dw-assistant-logo { flex:none; width:38px; height:38px; border-radius:11px; overflow:hidden; display:flex; align-items:center; justify-content:center; box-shadow: 0 0 0 1px var(--color-border), 0 8px 20px rgba(56,97,251,.25); }
+  .dw-assistant-head { display:flex; align-items:center; gap:14px; padding: 18px 20px; margin-bottom: var(--gap-md); border-radius: var(--radius); background: linear-gradient(135deg, var(--color-brand-soft), transparent 70%); border:1px solid var(--color-border); }
+  .dw-assistant-logo { flex:none; width:46px; height:46px; border-radius:13px; overflow:hidden; display:flex; align-items:center; justify-content:center; box-shadow: 0 0 0 1px var(--color-border), 0 8px 20px rgba(56,97,251,.3); }
   .dw-assistant-logo img { width:100%; height:100%; display:block; }
-  .dw-assistant-title { margin:0; font-weight:700; font-size: var(--fs-heading); color: var(--color-fg); }
-  .dw-assistant-status { margin:3px 0 0; font-size: var(--fs-caption); color: var(--color-fg-muted); display:flex; align-items:center; gap:6px; }
+  .dw-assistant-title { margin:0; font-weight:700; font-size:17px; color: var(--color-fg); }
+  .dw-assistant-status { margin:6px 0 0; font-size: var(--fs-caption); font-weight:600; color: var(--color-signal); display:inline-flex; align-items:center; gap:6px; background: var(--color-signal-soft); padding:3px 10px; border-radius:999px; }
 
   .dw-pulse-row { display:flex; gap:10px; overflow-x:auto; padding-bottom:4px; margin-top: var(--gap-md); scrollbar-width:thin; }
   .dw-pulse-chip { display:flex; align-items:center; gap:6px; flex:none; background: var(--color-panel-raised); border:1px solid var(--color-border); border-radius:999px; padding:6px 12px; font-size: var(--fs-caption); font-variant-numeric: tabular-nums; }
@@ -146,14 +145,40 @@
   .dw-chat-msg { min-width:0; padding:9px 13px; border-radius: var(--radius-sm); font-size: var(--fs-body); white-space:pre-wrap; line-height:1.5; }
   .dw-chat-msg.user { background: var(--color-brand); border:1px solid var(--color-brand); color: #fff; }
   .dw-chat-msg.bot { background: var(--color-panel-raised); border:1px solid var(--color-border); }
-  .dw-chat-row { display:flex; gap:8px; align-items:center; }
-  .dw-chat-row input[type="text"] { flex:1; font:inherit; color: var(--color-fg); background: var(--color-bg); border:1px solid var(--color-border); border-radius: var(--radius-sm); padding:9px 12px; }
-  .dw-chat-row input[type="text"]:focus { outline:none; border-color: var(--color-brand); }
-  .dw-chat-row button { font:inherit; font-weight:700; border:1px solid var(--color-brand); background: var(--color-brand); color: #fff; border-radius: var(--radius-sm); padding:9px 18px; cursor:pointer; transition: background-color 150ms var(--ease-out); }
-  .dw-chat-row button:hover { background: var(--color-brand-hover); border-color: var(--color-brand-hover); }
+  .dw-chat-row { display:flex; gap:6px; align-items:center; background: var(--color-panel-raised); border:1px solid var(--color-border); border-radius:999px; padding:5px 5px 5px 16px; transition: border-color 150ms var(--ease-out); }
+  .dw-chat-row:focus-within { border-color: var(--color-brand); }
+  .dw-chat-row input[type="text"] { flex:1; font:inherit; color: var(--color-fg); background: transparent; border:none; padding:9px 0; min-width:0; }
+  .dw-chat-row input[type="text"]:focus { outline:none; }
+  .dw-chat-row button { flex:none; width:38px; height:38px; display:flex; align-items:center; justify-content:center; font:inherit; border:none; background: var(--color-brand); color: #fff; border-radius:50%; cursor:pointer; padding:0; transition: background-color 150ms var(--ease-out); }
+  .dw-chat-row button svg { width:16px; height:16px; }
+  .dw-chat-row button:hover { background: var(--color-brand-hover); }
   .dw-chat-suggestions { display:flex; flex-wrap:wrap; gap:6px; margin: 0 0 var(--gap-md); }
   .dw-chat-chip { font-size: var(--fs-caption); border:1px solid var(--color-border); border-radius:999px; padding:5px 12px; cursor:pointer; background: transparent; color: var(--color-fg-muted); transition: border-color 150ms var(--ease-out), color 150ms var(--ease-out); }
   .dw-chat-chip:hover { border-color: var(--color-brand); color: var(--color-brand); }
+
+  .dw-module-tabs { display:flex; flex-wrap:wrap; gap:8px; margin: 0 0 var(--gap-lg); }
+  .dw-module-btn { font:inherit; font-size:13px; font-weight:600; color: var(--color-fg-muted); background: var(--color-panel); border:1px solid var(--color-border); border-radius:999px; padding:8px 16px; cursor:pointer; transition: color 150ms var(--ease-out), background-color 150ms var(--ease-out), border-color 150ms var(--ease-out); }
+  .dw-module-btn:hover { color: var(--color-fg); border-color: var(--color-brand); }
+  .dw-module-btn.is-active { color: #fff; background: var(--color-brand); border-color: var(--color-brand); }
+  .dw-module-panel[hidden] { display:none; }
+
+  .dw-run-btn { font:inherit; font-weight:700; font-size: var(--fs-caption); border:none; background: var(--color-brand); color:#fff; border-radius: var(--radius-sm); padding:9px 18px; cursor:pointer; white-space:nowrap; transition: background-color 150ms var(--ease-out); }
+  .dw-run-btn:hover { background: var(--color-brand-hover); }
+
+  .dw-signal-list { margin: var(--gap-sm) 0 0; padding:0; list-style:none; display:flex; flex-direction:column; gap:7px; }
+  .dw-signal-list li { font-size: var(--fs-body); padding:9px 13px; border-radius: var(--radius-sm); background: var(--color-panel-raised); border:1px solid var(--color-border); border-left:3px solid var(--color-fg-muted); }
+  .dw-signal-list li.bullish { border-left-color: var(--color-signal); }
+  .dw-signal-list li.bearish { border-left-color: var(--color-noise); }
+
+  .dw-chart-legend { font-size: var(--fs-caption); color: var(--color-fg-muted); margin: var(--gap-sm) 0 0; display:flex; gap:16px; }
+  .dw-chart-legend span { display:inline-flex; align-items:center; gap:6px; }
+  .dw-chart-legend i { width:10px; height:3px; border-radius:2px; display:inline-block; }
+
+  .dw-journal-row { display:flex; gap:12px; padding:10px 0; border-bottom:1px solid var(--color-border); font-size: var(--fs-caption); flex-wrap:wrap; }
+  .dw-journal-row:last-child { border-bottom:none; }
+  .dw-journal-time { color: var(--color-fg-muted); min-width:110px; flex:none; }
+  .dw-journal-module { font-weight:700; min-width:140px; flex:none; color: var(--color-brand); }
+  .dw-journal-text { color: var(--color-fg); flex:1; min-width:200px; }
 </style>
 </head>
 <body>
@@ -177,26 +202,11 @@
   </header>
 
   <nav class="dw-tabs" role="tablist" aria-label="Dashboard sections">
-    <button type="button" class="dw-tab-btn is-active" data-tab="overview" role="tab" aria-selected="true">
-      <svg class="dw-tab-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="4" cy="4" r="1.4" fill="currentColor"/><circle cx="12" cy="4" r="1.4" fill="currentColor"/><circle cx="4" cy="12" r="1.4" fill="currentColor"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/><path d="M4 4L12 4M4 4L4 12M4 4L12 12M12 4L4 12M12 4L12 12M4 12L12 12" stroke="currentColor" stroke-width="0.9" opacity="0.8"/></svg>
-      <span>overview</span>
-    </button>
-    <button type="button" class="dw-tab-btn" data-tab="leaderboard" role="tab" aria-selected="false">
-      <svg class="dw-tab-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="2" y="9" width="3" height="5" rx="0.5" fill="currentColor"/><rect x="6.5" y="6" width="3" height="8" rx="0.5" fill="currentColor"/><rect x="11" y="2" width="3" height="12" rx="0.5" fill="currentColor"/></svg>
-      <span>leaderboard</span>
-    </button>
-    <button type="button" class="dw-tab-btn" data-tab="explore" role="tab" aria-selected="false">
-      <svg class="dw-tab-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="4" cy="8" r="1.6" fill="currentColor"/><circle cx="12" cy="8" r="1.6" fill="currentColor"/><path d="M4 8H12" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
-      <span>explore</span>
-    </button>
-    <button type="button" class="dw-tab-btn" data-tab="profile" role="tab" aria-selected="false">
-      <svg class="dw-tab-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="2" fill="currentColor"/><circle cx="8" cy="8" r="5.3" stroke="currentColor" stroke-width="1.1" opacity="0.55"/></svg>
-      <span>profile</span>
-    </button>
-    <button type="button" class="dw-tab-btn" data-tab="assistant" role="tab" aria-selected="false">
-      <svg class="dw-tab-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 3L3 12M8 3L13 12M3 12H13" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/><circle cx="8" cy="3" r="1.6" fill="currentColor"/><circle cx="3" cy="12" r="1.6" fill="currentColor"/><circle cx="13" cy="12" r="1.6" fill="currentColor"/></svg>
-      <span>assistant</span>
-    </button>
+    <button type="button" class="dw-tab-btn is-active" data-tab="overview" role="tab" aria-selected="true">Overview</button>
+    <button type="button" class="dw-tab-btn" data-tab="leaderboard" role="tab" aria-selected="false">Leaderboard</button>
+    <button type="button" class="dw-tab-btn" data-tab="explore" role="tab" aria-selected="false">Explore</button>
+    <button type="button" class="dw-tab-btn" data-tab="profile" role="tab" aria-selected="false">Profile</button>
+    <button type="button" class="dw-tab-btn" data-tab="assistant" role="tab" aria-selected="false">Assistant</button>
   </nav>
 
   <div class="dw-tabpanel" data-tabpanel="overview">
@@ -299,24 +309,100 @@
     <div class="dw-assistant-head">
       <span class="dw-assistant-logo" aria-hidden="true"><img src="https://coinmarketcap.com/apple-touch-icon.png" alt=""></span>
       <div>
-        <h2 class="dw-assistant-title">Crypto assistant</h2>
+        <h2 class="dw-assistant-title">AI analysis suite</h2>
         <p class="dw-assistant-status"><span class="dw-live-dot"></span>Live on CoinMarketCap data</p>
       </div>
     </div>
-    <p class="dw-note">Ask a question in English or French about these 10 cryptos — correlation, volatility, performance, comparison, diversified basket — or ask for a live price/volume. The assistant detects the language of your question and replies in the same language. Factual answers only, never buy/sell advice.</p>
-    <div class="dw-chat-log" id="chat-log"></div>
-    <div class="dw-chat-suggestions" id="chat-suggestions">
-      <span class="dw-chat-chip" data-q="Which crypto is least correlated?">Least correlated</span>
-      <span class="dw-chat-chip" data-q="Which crypto gained the most?">Best performance</span>
-      <span class="dw-chat-chip" data-q="Compare BTC and ETH">Compare BTC / ETH</span>
-      <span class="dw-chat-chip" data-q="Suggest a diversified basket of 4 cryptos">Diversified basket</span>
-      <span class="dw-chat-chip" data-q="Current price of bitcoin">Live price</span>
-      <span class="dw-chat-chip" data-q="help">Help</span>
+    <p class="dw-note">Five tools built on the same 90-day CoinMarketCap dataset used across this dashboard. Every number is computed right here in your browser — nothing is simulated after the fact, and none of it is buy/sell advice.</p>
+
+    <div class="dw-module-tabs" role="tablist" aria-label="Assistant modules">
+      <button type="button" class="dw-module-btn is-active" data-module="analyst" role="tab" aria-selected="true">Market Analyst AI</button>
+      <button type="button" class="dw-module-btn" data-module="technical" role="tab" aria-selected="false">Technical Analyzer</button>
+      <button type="button" class="dw-module-btn" data-module="risk" role="tab" aria-selected="false">Risk Manager</button>
+      <button type="button" class="dw-module-btn" data-module="backtest" role="tab" aria-selected="false">Backtesting Bot</button>
+      <button type="button" class="dw-module-btn" data-module="journal" role="tab" aria-selected="false">Trading Journal</button>
     </div>
-    <form class="dw-chat-row" id="chat-form">
-      <input type="text" id="chat-input" placeholder="E.g. volatility of bitcoin" autocomplete="off" aria-label="Ask the crypto assistant a question">
-      <button type="submit">Send</button>
-    </form>
+
+    <div class="dw-module-panel" data-module-panel="analyst">
+      <p class="dw-note">Ask a question in English or French — correlation, volatility, performance, comparison, diversified basket, or a live price/volume. The assistant detects the language of your question and replies in kind.</p>
+      <div class="dw-chat-log" id="chat-log"></div>
+      <div class="dw-chat-suggestions" id="chat-suggestions">
+        <span class="dw-chat-chip" data-q="Which crypto is least correlated?">Least correlated</span>
+        <span class="dw-chat-chip" data-q="Which crypto gained the most?">Best performance</span>
+        <span class="dw-chat-chip" data-q="Compare BTC and ETH">Compare BTC / ETH</span>
+        <span class="dw-chat-chip" data-q="Suggest a diversified basket of 4 cryptos">Diversified basket</span>
+        <span class="dw-chat-chip" data-q="Current price of bitcoin">Live price</span>
+        <span class="dw-chat-chip" data-q="help">Help</span>
+      </div>
+      <form class="dw-chat-row" id="chat-form">
+        <input type="text" id="chat-input" placeholder="E.g. volatility of bitcoin" autocomplete="off" aria-label="Ask the crypto assistant a question">
+        <button type="submit" aria-label="Send"><svg viewBox="0 0 16 16" fill="none"><path d="M2 8H13M13 8L8.5 3.5M13 8L8.5 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </form>
+    </div>
+
+    <div class="dw-module-panel" data-module-panel="technical" hidden>
+      <p class="dw-note">Moving averages, trend direction, 90-day range position and momentum, computed from the daily close-price series.</p>
+      <div class="dw-field" style="max-width:220px;">
+        <label for="dw-ta-sel">Asset</label>
+        <select id="dw-ta-sel" aria-label="Asset"></select>
+      </div>
+      <div class="term-table" style="margin-top:var(--gap-md);" id="dw-ta-table">—</div>
+      <div class="dw-chart-box" id="dw-ta-chart-box" style="min-height:220px;margin-top:var(--gap-md);">—</div>
+      <p class="dw-chart-legend"><span><i style="background:var(--color-fg);"></i>Price</span><span><i style="background:var(--color-brand);"></i>SMA 7</span><span><i style="background:var(--series-muted);"></i>SMA 20</span></p>
+      <ul class="dw-signal-list" id="dw-ta-signals"></ul>
+    </div>
+
+    <div class="dw-module-panel" data-module-panel="risk" hidden>
+      <p class="dw-note">Historical drawdown, value-at-risk, and a volatility-based risk score for each asset.</p>
+      <div class="dw-field" style="max-width:220px;">
+        <label for="dw-risk-sel">Asset</label>
+        <select id="dw-risk-sel" aria-label="Asset"></select>
+      </div>
+      <div class="term-table" style="margin-top:var(--gap-md);" id="dw-risk-table">—</div>
+
+      <p class="dw-note" style="margin-top:var(--gap-lg);">Stress test — if this asset suddenly moved by a given amount, how would the others likely react, based on their historical correlation?</p>
+      <div class="dw-explore-row">
+        <div class="dw-field" style="min-width:240px;">
+          <label for="dw-risk-shock">Shock size: <span id="dw-risk-shock-label" style="font-variant-numeric:tabular-nums;">−10%</span></label>
+          <input type="range" id="dw-risk-shock" min="-30" max="30" value="-10" step="1" aria-label="Shock size">
+        </div>
+      </div>
+      <div id="dw-risk-stress" style="margin-top:var(--gap-md);">—</div>
+    </div>
+
+    <div class="dw-module-panel" data-module-panel="backtest" hidden>
+      <p class="dw-note">Simulate a simple rules-based strategy over the embedded 90-day window against buy &amp; hold. Educational backtest on a short, fixed window — not investment advice, and not a predictor of future performance.</p>
+      <div class="dw-explore-row">
+        <div class="dw-field">
+          <label for="dw-bt-sel">Asset</label>
+          <select id="dw-bt-sel" aria-label="Asset"></select>
+        </div>
+        <div class="dw-field">
+          <label for="dw-bt-strategy">Strategy</label>
+          <select id="dw-bt-strategy" aria-label="Strategy">
+            <option value="holdonly">Buy &amp; hold</option>
+            <option value="sma" selected>SMA crossover (7/20)</option>
+          </select>
+        </div>
+        <div class="dw-field"><label aria-hidden="true">&nbsp;</label><button type="button" id="dw-bt-run" class="dw-run-btn">Run backtest</button></div>
+      </div>
+      <div class="term-table" style="margin-top:var(--gap-md);" id="dw-bt-table">—</div>
+      <div class="dw-chart-box" id="dw-bt-chart-box" style="min-height:220px;margin-top:var(--gap-md);">—</div>
+      <p class="dw-chart-legend"><span><i style="background:var(--color-brand);"></i>Strategy</span><span><i style="background:var(--series-muted);"></i>Buy &amp; hold</span></p>
+    </div>
+
+    <div class="dw-module-panel" data-module-panel="journal" hidden>
+      <p class="dw-note">A running log of the analyses you run in this suite, kept locally in your browser, plus your own notes.</p>
+      <form id="dw-journal-form" class="dw-explore-row" style="align-items:flex-end;">
+        <div class="dw-field" style="flex:1;min-width:220px;">
+          <label for="dw-journal-note">Add a note</label>
+          <input type="text" id="dw-journal-note" placeholder="E.g. watching BTC for a breakout above 65k" autocomplete="off">
+        </div>
+        <div class="dw-field"><label aria-hidden="true">&nbsp;</label><button type="submit" class="dw-run-btn">Add</button></div>
+      </form>
+      <div id="dw-journal-log" style="margin-top:var(--gap-md);">—</div>
+      <button type="button" id="dw-journal-clear" class="dw-chat-chip" style="margin-top:var(--gap-md);">Clear journal</button>
+    </div>
   </section>
   </div>
 
@@ -1678,6 +1764,7 @@ var LIVE_SNAPSHOT_UPDATED = "2026-11-29T00:00:00Z";
     answer(q).then(function (text) {
       thinking.textContent = text;
       logEl.scrollTop = logEl.scrollHeight;
+      if (window.DW_JOURNAL) window.DW_JOURNAL.add('Market Analyst AI', q.length > 70 ? q.slice(0, 70) + '…' : q);
     });
   }
 
@@ -1714,6 +1801,304 @@ var LIVE_SNAPSHOT_UPDATED = "2026-11-29T00:00:00Z";
   }
   buttons.forEach(function (b) {
     b.addEventListener('click', function () { activate(b.getAttribute('data-tab')); });
+  });
+})();
+</script>
+<script>
+// AI analysis suite: Technical Analyzer, Risk Manager, Backtesting Bot and
+// Trading Journal. All computed client-side from the same embedded 90-day
+// dataset (CORR_ROWS, VOL_ROWS, DATES, PRICE_SERIES) used everywhere else on
+// this page. Nothing here is a trading recommendation.
+(function () {
+  'use strict';
+  if (typeof PRICE_SERIES === 'undefined') return;
+
+  var SYMBOLS = Object.keys(PRICE_SERIES);
+
+  function fmtUsd(n) {
+    if (n == null || !isFinite(n)) return '—';
+    if (Math.abs(n) >= 1) return '$' + n.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    return '$' + n.toPrecision(3);
+  }
+  function fmtPct(x) { return (x >= 0 ? '+' : '') + x.toFixed(1) + '%'; }
+  function sma(series, period, i) {
+    if (i + 1 < period) return null;
+    var sum = 0;
+    for (var k = i - period + 1; k <= i; k++) sum += series[k];
+    return sum / period;
+  }
+  function logReturns(series) {
+    var out = [];
+    for (var i = 1; i < series.length; i++) out.push(Math.log(series[i] / series[i - 1]));
+    return out;
+  }
+  function maxDrawdown(series) {
+    var peak = series[0], worst = 0;
+    series.forEach(function (v) { if (v > peak) peak = v; var dd = (v / peak - 1) * 100; if (dd < worst) worst = dd; });
+    return worst;
+  }
+  function historicalVar95(series) {
+    var rets = logReturns(series).slice().sort(function (a, b) { return a - b; });
+    var idx = Math.max(0, Math.floor(0.05 * rets.length));
+    return (Math.exp(rets[idx]) - 1) * 100;
+  }
+  function populateSelect(sel, selected) {
+    sel.innerHTML = SYMBOLS.map(function (s) { return '<option value="' + s + '"' + (s === selected ? ' selected' : '') + '>' + s + '</option>'; }).join('');
+  }
+  function lineChart(el, seriesList, colors, ariaLabel) {
+    var width = el.clientWidth || 600, height = 220;
+    var margin = { top: 10, right: 16, bottom: 26, left: 48 };
+    var innerW = Math.max(100, width - margin.left - margin.right);
+    var innerH = height - margin.top - margin.bottom;
+    var parseDate = d3.utcParse('%Y-%m-%d');
+    var dates = DATES.map(function (d) { return parseDate(d); });
+    var allVals = [];
+    seriesList.forEach(function (s) { s.forEach(function (v) { if (v != null) allVals.push(v); }); });
+    var xScale = d3.scaleUtc().domain(d3.extent(dates)).range([0, innerW]);
+    var yScale = d3.scaleLinear().domain(d3.extent(allVals)).nice().range([innerH, 0]);
+    el.innerHTML = '';
+    var svg = d3.select(el).append('svg').attr('viewBox', '0 0 ' + width + ' ' + height).attr('width', '100%').attr('height', height).attr('role', 'img').attr('aria-label', ariaLabel);
+    var plot = svg.append('g').attr('transform', 'translate(' + margin.left + ',' + margin.top + ')');
+    plot.append('g').attr('class', 'y-axis').call(d3.axisLeft(yScale).ticks(4));
+    plot.append('g').attr('class', 'x-axis').attr('transform', 'translate(0,' + innerH + ')').call(d3.axisBottom(xScale).ticks(4));
+    seriesList.forEach(function (s, idx) {
+      var line = d3.line().defined(function (d) { return d.v != null; }).x(function (d) { return xScale(d.date); }).y(function (d) { return yScale(d.v); });
+      var data = s.map(function (v, i) { return { date: dates[i], v: v }; });
+      plot.append('path').attr('fill', 'none').attr('stroke', colors[idx]).attr('stroke-width', idx === seriesList.length - 1 ? 2 : 1.5).attr('d', line(data));
+    });
+  }
+
+  // ---------------- Trading Journal (shared by every module) ----------------
+  var JOURNAL_KEY = 'dwTradingJournal_v1';
+  var Journal = {
+    entries: [],
+    load: function () {
+      try { this.entries = JSON.parse(localStorage.getItem(JOURNAL_KEY) || '[]'); } catch (e) { this.entries = []; }
+    },
+    save: function () {
+      try { localStorage.setItem(JOURNAL_KEY, JSON.stringify(this.entries.slice(-200))); } catch (e) { /* storage unavailable, skip */ }
+    },
+    add: function (moduleLabel, text) {
+      this.entries.push({ t: Date.now(), module: moduleLabel, text: text });
+      this.save();
+      this.render();
+    },
+    clear: function () { this.entries = []; this.save(); this.render(); },
+    render: function () {
+      var el = document.getElementById('dw-journal-log');
+      if (!el) return;
+      if (!this.entries.length) {
+        el.innerHTML = '<p class="dw-note" style="margin:0;">No entries yet — use the Market Analyst, Technical Analyzer, Risk Manager or Backtesting Bot, or add your own note above.</p>';
+        return;
+      }
+      el.innerHTML = this.entries.slice().reverse().map(function (e) {
+        var time = new Date(e.t).toLocaleString(undefined, { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+        var safeText = String(e.text).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+        return '<div class="dw-journal-row"><span class="dw-journal-time">' + time + '</span><span class="dw-journal-module">' + e.module + '</span><span class="dw-journal-text">' + safeText + '</span></div>';
+      }).join('');
+    }
+  };
+  Journal.load();
+  Journal.render();
+  window.DW_JOURNAL = Journal;
+
+  var journalForm = document.getElementById('dw-journal-form');
+  if (journalForm) {
+    journalForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var input = document.getElementById('dw-journal-note');
+      var v = input.value.trim();
+      if (!v) return;
+      Journal.add('Note', v);
+      input.value = '';
+    });
+  }
+  var journalClearBtn = document.getElementById('dw-journal-clear');
+  if (journalClearBtn) journalClearBtn.addEventListener('click', function () { Journal.clear(); });
+
+  // ---------------- Technical Analyzer ----------------
+  var taSel = document.getElementById('dw-ta-sel');
+  if (taSel) {
+    populateSelect(taSel, 'BTC');
+    function renderTechnical(sym) {
+      var series = PRICE_SERIES[sym];
+      var last = series.length - 1;
+      var sma7 = sma(series, 7, last);
+      var sma20 = sma(series, 20, last);
+      var price = series[last];
+      var hi = Math.max.apply(null, series), lo = Math.min.apply(null, series);
+      var rangePos = (price - lo) / (hi - lo) * 100;
+      var mom7 = (price / series[Math.max(0, last - 7)] - 1) * 100;
+      var mom30 = (price / series[Math.max(0, last - 30)] - 1) * 100;
+
+      var trend = 'Sideways / mixed signals';
+      if (sma7 != null && sma20 != null && price > sma7 && sma7 > sma20) trend = 'Uptrend';
+      else if (sma7 != null && sma20 != null && price < sma7 && sma7 < sma20) trend = 'Downtrend';
+
+      var table = document.getElementById('dw-ta-table');
+      table.className = 'term-table';
+      table.innerHTML =
+        '<div class="term-table-title">' + sym + ' — technical snapshot</div>' +
+        '<div class="term-row"><span class="term-key">Trend</span><span class="term-val accent">' + trend + '</span></div>' +
+        '<div class="term-row"><span class="term-key">7-day moving average</span><span class="term-val">' + fmtUsd(sma7) + '</span></div>' +
+        '<div class="term-row"><span class="term-key">20-day moving average</span><span class="term-val">' + fmtUsd(sma20) + '</span></div>' +
+        '<div class="term-row"><span class="term-key">90-day range position</span><span class="term-val">' + rangePos.toFixed(0) + '%</span><span class="term-note">0% = 90d low, 100% = 90d high</span></div>' +
+        '<div class="term-row"><span class="term-key">Momentum (7d / 30d)</span><span class="term-val" style="color:' + (mom7 >= 0 ? 'var(--color-signal)' : 'var(--color-noise)') + ';">' + fmtPct(mom7) + '</span><span class="term-note">' + fmtPct(mom30) + ' over 30d</span></div>';
+
+      var signals = [];
+      if (sma7 != null && sma20 != null) {
+        if (price > sma7 && sma7 > sma20) signals.push({ cls: 'bullish', text: 'Price sits above both the 7-day and 20-day averages — short-term momentum favors the upside.' });
+        else if (price < sma7 && sma7 < sma20) signals.push({ cls: 'bearish', text: 'Price sits below both the 7-day and 20-day averages — short-term momentum favors the downside.' });
+        else signals.push({ cls: '', text: 'Price is mixed relative to its moving averages — no clear short-term trend.' });
+      }
+      if (rangePos <= 15) signals.push({ cls: 'bearish', text: 'Trading near its 90-day low — a historical support zone, but also a sign of sustained selling.' });
+      if (rangePos >= 85) signals.push({ cls: 'bullish', text: 'Trading near its 90-day high — a historical resistance zone, but also a sign of sustained buying.' });
+      if (Math.abs(mom7) >= 10) signals.push({ cls: mom7 > 0 ? 'bullish' : 'bearish', text: 'Sharp ' + (mom7 > 0 ? 'gain' : 'drop') + ' over the last 7 days (' + fmtPct(mom7) + ') — momentum is accelerating.' });
+      document.getElementById('dw-ta-signals').innerHTML = signals.map(function (s) { return '<li class="' + s.cls + '">' + s.text + '</li>'; }).join('');
+
+      var sma7Series = series.map(function (v, i) { return sma(series, 7, i); });
+      var sma20Series = series.map(function (v, i) { return sma(series, 20, i); });
+      lineChart(document.getElementById('dw-ta-chart-box'), [sma20Series, sma7Series, series],
+        ['var(--series-muted)', 'var(--color-brand)', 'var(--color-fg)'], sym + ' price with 7 and 20 day moving averages');
+
+      if (Journal) Journal.add('Technical Analyzer', sym + ': ' + trend + ', ' + rangePos.toFixed(0) + '% of 90d range, 7d momentum ' + fmtPct(mom7) + '.');
+    }
+    renderTechnical('BTC');
+    taSel.addEventListener('change', function () { renderTechnical(taSel.value); });
+  }
+
+  // ---------------- Risk Manager ----------------
+  var riskSel = document.getElementById('dw-risk-sel');
+  if (riskSel) {
+    var VOL_LOOKUP = {};
+    VOL_ROWS.forEach(function (r) { VOL_LOOKUP[r['']] = r['annualized_volatility_pct']; });
+    var CORR_LOOKUP = {};
+    SYMBOLS.forEach(function (a, i) { CORR_LOOKUP[a] = {}; SYMBOLS.forEach(function (b) { CORR_LOOKUP[a][b] = CORR_ROWS[i][b]; }); });
+    var rankedByVol = SYMBOLS.slice().sort(function (a, b) { return VOL_LOOKUP[a] - VOL_LOOKUP[b]; });
+
+    function riskScoreFor(sym) {
+      var pct = rankedByVol.indexOf(sym) / (rankedByVol.length - 1);
+      if (pct < 0.34) return 'Low';
+      if (pct < 0.67) return 'Medium';
+      return 'High';
+    }
+
+    populateSelect(riskSel, 'BTC');
+
+    function renderStress(sym) {
+      var shock = parseInt(document.getElementById('dw-risk-shock').value, 10);
+      document.getElementById('dw-risk-shock-label').textContent = (shock >= 0 ? '+' : '−') + Math.abs(shock) + '%';
+      var rows = SYMBOLS.filter(function (s) { return s !== sym; }).map(function (s) {
+        return { sym: s, est: shock * CORR_LOOKUP[sym][s], corr: CORR_LOOKUP[sym][s] };
+      }).sort(function (a, b) { return b.est - a.est; });
+      document.getElementById('dw-risk-stress').innerHTML =
+        '<div class="term-table"><div class="term-table-title">Estimated reaction to a ' + (shock >= 0 ? '+' : '') + shock + '% move in ' + sym + '</div>' +
+        rows.map(function (r) {
+          return '<div class="term-row"><span class="term-key">' + r.sym + '</span><span class="term-val" style="color:' + (r.est >= 0 ? 'var(--color-signal)' : 'var(--color-noise)') + ';">' + (r.est >= 0 ? '+' : '') + r.est.toFixed(1) + '%</span><span class="term-note">corr. ' + r.corr.toFixed(2) + '</span></div>';
+        }).join('') + '</div>' +
+        '<p class="dw-note" style="margin-top:var(--gap-sm);">Simple linear estimate (shock × historical correlation) — real markets are not this clean; treat this as a rough, directional read, never a forecast.</p>';
+    }
+
+    function renderRisk(sym) {
+      var series = PRICE_SERIES[sym];
+      var dd = maxDrawdown(series);
+      var varPct = historicalVar95(series);
+      var score = riskScoreFor(sym);
+      var scoreColor = score === 'Low' ? 'var(--color-signal)' : score === 'Medium' ? '#f0b90b' : 'var(--color-noise)';
+
+      var table = document.getElementById('dw-risk-table');
+      table.className = 'term-table';
+      table.innerHTML =
+        '<div class="term-table-title">' + sym + ' — risk snapshot</div>' +
+        '<div class="term-row"><span class="term-key">Risk score</span><span class="term-val" style="color:' + scoreColor + ';">' + score + '</span><span class="term-note">vs. the other 9 assets, by annualized volatility</span></div>' +
+        '<div class="term-row"><span class="term-key">Annualized volatility</span><span class="term-val">' + VOL_LOOKUP[sym].toFixed(1) + '%/yr</span></div>' +
+        '<div class="term-row"><span class="term-key">Max drawdown (90d)</span><span class="term-val" style="color:var(--color-noise);">' + dd.toFixed(1) + '%</span><span class="term-note">largest peak-to-trough decline in the window</span></div>' +
+        '<div class="term-row"><span class="term-key">Daily VaR (95%)</span><span class="term-val" style="color:var(--color-noise);">' + varPct.toFixed(1) + '%</span><span class="term-note">on 95% of days, the loss stayed within this</span></div>';
+
+      renderStress(sym);
+      if (Journal) Journal.add('Risk Manager', sym + ': ' + score + ' risk, max drawdown ' + dd.toFixed(1) + '%, daily VaR(95%) ' + varPct.toFixed(1) + '%.');
+    }
+
+    renderRisk('BTC');
+    riskSel.addEventListener('change', function () { renderRisk(riskSel.value); });
+    document.getElementById('dw-risk-shock').addEventListener('input', function () { renderStress(riskSel.value); });
+  }
+
+  // ---------------- Backtesting Bot ----------------
+  var btSel = document.getElementById('dw-bt-sel');
+  if (btSel) {
+    populateSelect(btSel, 'BTC');
+
+    function simulate(sym, strategy) {
+      var series = PRICE_SERIES[sym];
+      var equity = [100], benchmark = [100];
+      var inPosition = (strategy === 'holdonly');
+      var trades = 0, wins = 0, entryEquity = 100;
+      for (var i = 1; i < series.length; i++) {
+        var ret = series[i] / series[i - 1] - 1;
+        benchmark.push(benchmark[i - 1] * (1 + ret));
+        if (strategy === 'holdonly') {
+          equity.push(equity[i - 1] * (1 + ret));
+          continue;
+        }
+        var s7prev = sma(series, 7, i - 1), s20prev = sma(series, 20, i - 1), s7 = sma(series, 7, i), s20 = sma(series, 20, i);
+        var wasIn = inPosition;
+        if (s7 != null && s20 != null && s7prev != null && s20prev != null) {
+          if (s7prev <= s20prev && s7 > s20) inPosition = true;
+          if (s7prev >= s20prev && s7 < s20) inPosition = false;
+        }
+        if (wasIn !== inPosition) {
+          trades++;
+          if (wasIn) { if (equity[i - 1] > entryEquity) wins++; }
+          else entryEquity = equity[i - 1];
+        }
+        equity.push(wasIn ? equity[i - 1] * (1 + ret) : equity[i - 1]);
+      }
+      return {
+        equity: equity, benchmark: benchmark,
+        totalReturn: equity[equity.length - 1] - 100, benchReturn: benchmark[benchmark.length - 1] - 100,
+        dd: maxDrawdown(equity), trades: trades, wins: wins
+      };
+    }
+
+    function renderBacktest() {
+      var sym = btSel.value;
+      var strategy = document.getElementById('dw-bt-strategy').value;
+      var r = simulate(sym, strategy);
+      var winRate = r.trades ? (r.wins / r.trades * 100) : null;
+      var label = strategy === 'holdonly' ? 'buy & hold' : 'SMA crossover (7/20)';
+
+      var table = document.getElementById('dw-bt-table');
+      table.className = 'term-table';
+      table.innerHTML =
+        '<div class="term-table-title">' + sym + ' — ' + label + ', 90 days</div>' +
+        '<div class="term-row"><span class="term-key">Strategy return</span><span class="term-val accent" style="color:' + (r.totalReturn >= 0 ? 'var(--color-signal)' : 'var(--color-noise)') + ';">' + fmtPct(r.totalReturn) + '</span><span class="term-note">vs. buy &amp; hold ' + fmtPct(r.benchReturn) + '</span></div>' +
+        '<div class="term-row"><span class="term-key">Max drawdown</span><span class="term-val" style="color:var(--color-noise);">' + r.dd.toFixed(1) + '%</span></div>' +
+        (strategy !== 'holdonly' ? '<div class="term-row"><span class="term-key">Trades</span><span class="term-val">' + r.trades + '</span>' + (winRate != null ? '<span class="term-note">' + winRate.toFixed(0) + '% profitable</span>' : '<span class="term-note">no completed trades in this window</span>') + '</div>' : '');
+
+      lineChart(document.getElementById('dw-bt-chart-box'), [r.benchmark, r.equity], ['var(--series-muted)', 'var(--color-brand)'], 'Strategy equity curve vs buy and hold, base 100');
+
+      if (Journal) Journal.add('Backtesting Bot', sym + ' ' + label + ': ' + fmtPct(r.totalReturn) + ' (buy & hold ' + fmtPct(r.benchReturn) + '), max drawdown ' + r.dd.toFixed(1) + '%.');
+    }
+    document.getElementById('dw-bt-run').addEventListener('click', renderBacktest);
+    btSel.addEventListener('change', renderBacktest);
+    document.getElementById('dw-bt-strategy').addEventListener('change', renderBacktest);
+    renderBacktest();
+  }
+
+  // ---------------- Module switcher ----------------
+  var moduleButtons = Array.prototype.slice.call(document.querySelectorAll('.dw-module-btn[data-module]'));
+  var modulePanels = Array.prototype.slice.call(document.querySelectorAll('.dw-module-panel[data-module-panel]'));
+  moduleButtons.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var name = b.getAttribute('data-module');
+      modulePanels.forEach(function (p) { p.hidden = p.getAttribute('data-module-panel') !== name; });
+      moduleButtons.forEach(function (btn) {
+        var active = btn === b;
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+    });
   });
 })();
 </script>
