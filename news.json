@@ -1,7 +1,109 @@
 [
   {
-    "title": "Strategy Buys $71.5M in Bitcoin as It Faces Removal From MCSI Stock Indexes",
-    "link": "https://decrypt.co/384248/strategy-buys-71-5m-in-bitcoin-as-it-faces-removal-from-mcsi-stock-indexes",
+    "title": "Bitcoin misses tech rally as Anthropic reclaims $100",
+    "link": "https://cointelegraph.com/markets/bitcoin-misses-tech-rally-anthropic-reclaims-100?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+    "source": "Cointelegraph",
+    "published": "2026-11-30T17:12:32+00:00"
+  },
+  {
+    "title": "House Democrats Plan Bill to Ban President, Lawmakers and Justices From Prediction Markets",
+    "link": "https://decrypt.co/384257/house-democrats-plan-bill-to-ban-president-lawmakers-and-justices-from-prediction-markets",
+    "source": "Decrypt",
+    "published": "2026-11-30T17:11:58+00:00"
+  },
+  {
+    "title": "Quantum-resistant signatures for bitcoin wallets proposed by Localhost",
+    "link": "https://www.coindesk.com/markets/2026/11/30/do-not-publish-quantum-resistant-signatures-for-bitcoin-wallets-proposed-by-localhost",
+    "source": "CoinDesk",
+    "published": "2026-11-30T17:02:15+00:00"
+  },
+  {
+    "title": "Trump-backed World Liberty cut $112 million in debt while other crypto lenders struggled to withdraw cash",
+    "link": "https://www.coindesk.com/markets/2026/11/30/trump-backed-world-liberty-owed-usd100-million-to-a-pool-where-it-held-54-of-deposits",
+    "source": "CoinDesk",
+    "published": "2026-11-30T16:50:00+00:00"
+  },
+  {
+    "title": "Galaxy Digital leads $103 million deal to help unfreeze Sky's stUSDS lending pool",
+    "link": "https://www.coindesk.com/business/2026/11/30/galaxy-digital-leads-usd103-million-deal-to-help-unfreeze-sky-s-stusds-lending-pool",
+    "source": "CoinDesk",
+    "published": "2026-11-30T16:47:12+00:00"
+  },
+  {
+    "title": "Anthropic’s impending cryptanalysis discovery threatens Bitcoin’s quantum-proof future – reports",
+    "link": "https://cryptoslate.com/bitcoins-quantum-proof-future-could-be-challenged-within-hours-by-a-new-anthropic-discovery/",
+    "source": "CryptoSlate",
+    "published": "2026-11-30T16:40:21+00:00"
+  },
+  {
+    "title": "Anthropic’s Rumored Crypto Breakthrough Is Real, But Bitcoin Is Safe, Cryptographer Says",
+    "link": "https://decrypt.co/384254/anthropic-crypto-breakthrough-real-bitcoin-safe-cryptography",
+    "source": "Decrypt",
+    "published": "2026-11-30T16:36:27+00:00"
+  },
+  {
+    "title": "Donald Trump-backed USD1’s recovery masks a $105 million liquidity crisis on Dolomite",
+    "link": "https://cryptoslate.com/donald-trump-backed-usd1s-recovery-masks-a-105-million-liquidity-crisis-on-dolomite/",
+    "source": "CryptoSlate",
+    "published": "2026-11-30T16:10:26+00:00"
+  },
+  {
+    "title": "'We're Entering Endgame': GTA 6 PC Ports Are Nearly Playable",
+    "link": "https://decrypt.co/384250/were-entering-endgame-gta-6-pc-ports-are-nearly-playable",
+    "source": "Decrypt",
+    "published": "2026-11-30T16:07:17+00:00"
+  },
+  {
+    "title": "DATs are attracting activist investors. Here’s what shareholders can expect",
+    "link": "https://www.coindesk.com/opinion/2026/11/30/dats-are-attracting-activist-investors-here-s-what-shareholders-can-expect",
+    "source": "CoinDesk",
+    "published": "2026-11-30T15:53:47+00:00"
+  },
+  {
+    "title": "Strategy buys over 1,000 BTC but then spends $155M more defending its stock as $1.1 billion selloff looms",
+    "link": "https://cryptoslate.com/strategy-makes-largest-bitcoin-purchase-in-months-but-spent-even-more-defending-its-stock-as-1-1-billion-selloff-looms/",
+    "source": "CryptoSlate",
+    "published": "2026-11-30T15:30:49+00:00"
+  },
+  {
+    "title": "Malaysia’s first spot bitcoin ETF gives retail investors a Shariah-compliant way to buy in",
+    "link": "https://www.coindesk.com/business/2026/11/30/malaysia-s-first-spot-bitcoin-etf-gives-retail-investors-a-shariah-compliant-way-to-buy-in",
+    "source": "CoinDesk",
+    "published": "2026-11-30T15:25:16+00:00"
+  },
+  {
+    "title": "Crypto powers daily payments across Latin America, frequently without users knowing",
+    "link": "https://www.coindesk.com/business/2026/11/30/crypto-powers-daily-payments-across-latin-america-frequently-without-users-knowing",
+    "source": "CoinDesk",
+    "published": "2026-11-30T15:08:11+00:00"
+  },
+  {
+    "title": "Bitcoin proposal editor plans to step down as two July drafts remain open",
+    "link": "https://cryptoslate.com/bitcoin-proposal-editor-plans-to-step-down-as-two-july-drafts-remain-open/",
+    "source": "CryptoSlate",
+    "published": "2026-11-30T15:00:39+00:00"
+  },
+  {
+    "title": "Spain could freeze crypto accounts for up to five business days",
+    "link": "https://cryptoslate.com/spain-could-freeze-crypto-accounts-for-up-to-five-business-days/",
+    "source": "CryptoSlate",
+    "published": "2026-11-30T14:00:53+00:00"
+  },
+  {
+    "title": "Here’s what happened in crypto today",
+    "link": "https://cointelegraph.com/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+    "source": "Cointelegraph",
+    "published": "2026-11-30T14:00:00+00:00"
+  },
+  {
+    "title": "Core Scientific secures $1.125B loan for AI data center expansion",
+    "link": "https://cointelegraph.com/news/core-scientific-secures-1125b-credit-ai-data-center?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+    "source": "Cointelegraph",
+    "published": "2026-11-30T13:56:04+00:00"
+  },
+  {
+    "title": "Strategy Buys $71.5M in Bitcoin as It Faces Removal From MSCI Stock Indexes",
+    "link": "https://decrypt.co/384248/strategy-buys-71-5m-in-bitcoin-as-it-faces-removal-from-msci-stock-indexes",
     "source": "Decrypt",
     "published": "2026-11-30T13:37:59+00:00"
   },
@@ -48,7 +150,7 @@
     "published": "2026-11-30T12:37:47+00:00"
   },
   {
-    "title": "Live updates: Bitcoin holding near $59,000, eyeing almost a 25% loss for November",
+    "title": "Live updates: Bitcoin slips to $59,000, eyeing almost a 25% loss for November",
     "link": "https://www.coindesk.com/tech/2026/11/30/live-news-tech-futures-rise-premarket-as-bitcoin-holds-near-usd59-000",
     "source": "CoinDesk",
     "published": "2026-11-30T12:10:44+00:00"
@@ -132,111 +234,9 @@
     "published": "2026-11-30T08:40:30+00:00"
   },
   {
-    "title": "A Solana update can cut off one supply feed while servers still look healthy",
-    "link": "https://cryptoslate.com/a-solana-update-can-cut-off-one-supply-feed-while-servers-still-look-healthy/",
-    "source": "CryptoSlate",
-    "published": "2026-11-30T07:20:06+00:00"
-  },
-  {
-    "title": "Binance’s emergency fund adds 500 million USDC as 7,500 BTC moves out",
-    "link": "https://cryptoslate.com/binances-emergency-fund-adds-500-million-usdc-as-7500-btc-moves-out/",
-    "source": "CryptoSlate",
-    "published": "2026-11-30T06:20:33+00:00"
-  },
-  {
-    "title": "Here’s what happened in crypto today",
-    "link": "https://cointelegraph.com/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-    "source": "Cointelegraph",
-    "published": "2026-11-30T06:00:00+00:00"
-  },
-  {
     "title": "Ripple's lending system wins enough votes to bring interest payments to XRP Ledger",
     "link": "https://www.coindesk.com/tech/2026/11/30/ripple-s-lending-system-wins-enough-votes-to-bring-interest-payments-to-xrp-ledger",
     "source": "CoinDesk",
     "published": "2026-11-30T05:13:26+00:00"
-  },
-  {
-    "title": "Buda says hacker accessed 190K customers’ data by guessing a password",
-    "link": "https://cointelegraph.com/news/buda-says-hacker-accessed-190k-customers-data-by-guessing-password?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-    "source": "Cointelegraph",
-    "published": "2026-11-30T04:44:54+00:00"
-  },
-  {
-    "title": "Bitcoin drops to $59,000 as AI rebound lifts Asian stocks",
-    "link": "https://www.coindesk.com/markets/2026/11/30/bitcoin-climbs-back-above-usd60-000-as-ai-rebound-lifts-asian-stocks",
-    "source": "CoinDesk",
-    "published": "2026-11-30T04:15:23+00:00"
-  },
-  {
-    "title": "SpaceX, Tesla merger could come as early as year-end: WSJ",
-    "link": "https://cointelegraph.com/news/spacex-tesla-merger-could-come-as-early-as-year-end-wsj?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-    "source": "Cointelegraph",
-    "published": "2026-11-30T03:00:46+00:00"
-  },
-  {
-    "title": "Brazil’s stock exchange wants a stablecoin to settle tokenized trades around the clock",
-    "link": "https://cryptoslate.com/brazils-stock-exchange-wants-a-stablecoin-to-settle-tokenized-trades-around-the-clock/",
-    "source": "CryptoSlate",
-    "published": "2026-11-30T01:10:38+00:00"
-  },
-  {
-    "title": "Tether converts pre-funded warrants into nearly 120 million Rumble shares",
-    "link": "https://cryptoslate.com/tether-converts-pre-funded-warrants-into-nearly-120-million-rumble-shares/",
-    "source": "CryptoSlate",
-    "published": "2026-11-30T00:10:54+00:00"
-  },
-  {
-    "title": "Anthropic lattice breakthrough report, K-shaped crypto recovery: Hodler’s Digest",
-    "link": "https://cointelegraph.com/magazine/anthropic-lattice-breakthrough-report-but-many-rumors-wrong-hodlers-digest?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-    "source": "Cointelegraph",
-    "published": "2026-11-29T23:10:47+00:00"
-  },
-  {
-    "title": "Zcash proposal would close an older privacy pool to deposits and keep withdrawals open",
-    "link": "https://cryptoslate.com/zcash-proposal-would-close-an-older-privacy-pool-to-deposits-and-keep-withdrawals-open/",
-    "source": "CryptoSlate",
-    "published": "2026-11-29T23:10:02+00:00"
-  },
-  {
-    "title": "Russia's crypto pivot shows sanctions work as evasion networks evolve, Latvia FIU says",
-    "link": "https://www.coindesk.com/policy/2026/11/28/russia-s-crypto-pivot-shows-sanctions-work-as-evasion-networks-evolve-latvia-fiu-says",
-    "source": "CoinDesk",
-    "published": "2026-11-29T22:37:00+00:00"
-  },
-  {
-    "title": "Prediction market court moves will take some time: State of Crypto",
-    "link": "https://www.coindesk.com/policy/2026/11/29/prediction-market-court-moves-will-take-some-time-state-of-crypto",
-    "source": "CoinDesk",
-    "published": "2026-11-29T22:22:44+00:00"
-  },
-  {
-    "title": "Top cryptographers form review group as rumors swirl over AI breakthroughs in encryption",
-    "link": "https://www.coindesk.com/tech/2026/11/29/top-cryptographers-form-review-group-as-rumors-swirl-over-ai-breakthroughs-in-encryption",
-    "source": "CoinDesk",
-    "published": "2026-11-29T18:27:05+00:00"
-  },
-  {
-    "title": "Bitcoin ETFs Shatter Monthly Outflow Record With $5.5 Billion Exit in November",
-    "link": "https://decrypt.co/384229/bitcoin-etfs-worst-month-ever-outflows-top-5-billion",
-    "source": "Decrypt",
-    "published": "2026-11-29T17:01:02+00:00"
-  },
-  {
-    "title": "What Is Qwen? A Guide to Alibaba’s AI Model Family",
-    "link": "https://decrypt.co/resources/what-is-qwen-guide-alibaba-ai-model-family",
-    "source": "Decrypt",
-    "published": "2026-11-29T16:01:02+00:00"
-  },
-  {
-    "title": "Crypto ATM kiosks face potential January deadline in Massachusetts: Report",
-    "link": "https://cointelegraph.com/news/crypto-atm-kiosks-face-potential-january-deadline-in-massachusetts?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-    "source": "Cointelegraph",
-    "published": "2026-11-29T13:18:00+00:00"
-  },
-  {
-    "title": "Binance founder CZ blasts ‘outrageously false’ Netflix FTX show ‘The Altruists’",
-    "link": "https://www.coindesk.com/business/2026/11/29/former-binance-boss-cz-blasts-outrageously-false-netflix-ftx-show-the-altruists",
-    "source": "CoinDesk",
-    "published": "2026-11-29T12:43:57+00:00"
   }
 ]
