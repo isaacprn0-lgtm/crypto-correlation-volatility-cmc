@@ -1,10 +1,10 @@
 {
   "BTC": {
-    "price": 60485.57545349868,
-    "percent_change_24h": 2.623146217292,
-    "percent_change_7d": 0.222691000723,
-    "market_cap": 1216954233331.502,
-    "volume_24h": 33777589900.807644,
+    "price": 60676.56465972762,
+    "percent_change_24h": 2.995538504155,
+    "percent_change_7d": 2.188764803622,
+    "market_cap": 1220800527670.4817,
+    "volume_24h": 34017451775.167755,
     "cmc_rank": 1,
     "logo": "https://s2.coinmarketcap.com/static/img/coins/64x64/1.png",
     "tags": [
@@ -16,11 +16,11 @@
     "website": "https://bitcoin.org/"
   },
   "ETH": {
-    "price": 1696.0120216341181,
-    "percent_change_24h": 3.741877239148,
-    "percent_change_7d": -0.105077832071,
-    "market_cap": 207368865944.10306,
-    "volume_24h": 12476398616.039948,
+    "price": 1685.7427085394686,
+    "percent_change_24h": 3.005064971587,
+    "percent_change_7d": 1.048157144193,
+    "market_cap": 206113252314.42456,
+    "volume_24h": 12605292711.015285,
     "cmc_rank": 2,
     "logo": "https://s2.coinmarketcap.com/static/img/coins/64x64/1027.png",
     "tags": [
@@ -32,11 +32,11 @@
     "website": "https://www.ethereum.org/"
   },
   "XRP": {
-    "price": 0.9491265932308225,
-    "percent_change_24h": 2.097974263113,
-    "percent_change_7d": 2.635684120643,
-    "market_cap": 60285300770.882065,
-    "volume_24h": 1440452494.2456942,
+    "price": 0.9515742341639274,
+    "percent_change_24h": 2.520217883872,
+    "percent_change_7d": 4.472512993604,
+    "market_cap": 60440766617.992165,
+    "volume_24h": 1477236911.59483,
     "cmc_rank": 6,
     "logo": "https://s2.coinmarketcap.com/static/img/coins/64x64/52.png",
     "tags": [
@@ -48,11 +48,11 @@
     "website": "https://xrpl.org/"
   },
   "BNB": {
-    "price": 560.4612220057619,
-    "percent_change_24h": 1.784356073711,
-    "percent_change_7d": 1.648643418346,
-    "market_cap": 73706028324.78745,
-    "volume_24h": 1031059035.3982236,
+    "price": 561.4293824630132,
+    "percent_change_24h": 1.820911225687,
+    "percent_change_7d": 3.13714216616,
+    "market_cap": 73833344521.85918,
+    "volume_24h": 1021897002.4209074,
     "cmc_rank": 4,
     "logo": "https://s2.coinmarketcap.com/static/img/coins/64x64/1839.png",
     "tags": [
@@ -64,11 +64,11 @@
     "website": "https://bnbchain.org/en"
   },
   "SOL": {
-    "price": 73.04191189277597,
-    "percent_change_24h": 3.390601318265,
-    "percent_change_7d": 4.207509568543,
-    "market_cap": 43284302804.68378,
-    "volume_24h": 2314230756.1602945,
+    "price": 73.20662830446658,
+    "percent_change_24h": 3.327361237712,
+    "percent_change_7d": 6.059926080822,
+    "market_cap": 43381909211.92016,
+    "volume_24h": 2255545229.909502,
     "cmc_rank": 7,
     "logo": "https://s2.coinmarketcap.com/static/img/coins/64x64/5426.png",
     "tags": [
@@ -80,11 +80,11 @@
     "website": "https://solana.com"
   },
   "DOGE": {
-    "price": 0.058847052198652806,
-    "percent_change_24h": 1.664006790886,
-    "percent_change_7d": 6.341801703931,
-    "market_cap": 9237691551.349747,
-    "volume_24h": 526719224.06731886,
+    "price": 0.05904050980636575,
+    "percent_change_24h": 1.840700988569,
+    "percent_change_7d": 7.964502596092,
+    "market_cap": 9268144564.306297,
+    "volume_24h": 517534346.299758,
     "cmc_rank": 11,
     "logo": "https://s2.coinmarketcap.com/static/img/coins/64x64/74.png",
     "tags": [
@@ -96,11 +96,11 @@
     "website": "http://dogecoin.com/"
   },
   "ADA": {
-    "price": 0.14991614826828525,
-    "percent_change_24h": 5.087851692907,
-    "percent_change_7d": 3.451618089088,
-    "market_cap": 5522140961.829794,
-    "volume_24h": 228419354.09513262,
+    "price": 0.14974259073852253,
+    "percent_change_24h": 4.188730310194,
+    "percent_change_7d": 4.462823237329,
+    "market_cap": 5515747993.791277,
+    "volume_24h": 230882013.5290453,
     "cmc_rank": 15,
     "logo": "https://s2.coinmarketcap.com/static/img/coins/64x64/2010.png",
     "tags": [
@@ -112,11 +112,11 @@
     "website": "https://www.cardano.org"
   },
   "TRX": {
-    "price": 0.2898451848319573,
-    "percent_change_24h": -2.143475742461,
-    "percent_change_7d": -5.7505544621,
-    "market_cap": 27554859386.160233,
-    "volume_24h": 446235610.0657671,
+    "price": 0.28922327136457815,
+    "percent_change_24h": -2.167299082949,
+    "percent_change_7d": -5.897763691395,
+    "market_cap": 27495707099.31611,
+    "volume_24h": 446703288.9590956,
     "cmc_rank": 8,
     "logo": "https://s2.coinmarketcap.com/static/img/coins/64x64/1958.png",
     "tags": [
@@ -128,11 +128,11 @@
     "website": "https://trondao.org/"
   },
   "LINK": {
-    "price": 9.152874649099884,
-    "percent_change_24h": 1.5030181058,
-    "percent_change_7d": 2.818638350486,
-    "market_cap": 7018881653.964916,
-    "volume_24h": 297952404.603773,
+    "price": 9.135821947994737,
+    "percent_change_24h": 0.715912982841,
+    "percent_change_7d": 3.960783151313,
+    "market_cap": 7005804790.62677,
+    "volume_24h": 302389704.7166323,
     "cmc_rank": 14,
     "logo": "https://s2.coinmarketcap.com/static/img/coins/64x64/1975.png",
     "tags": [
@@ -144,11 +144,11 @@
     "website": "https://chain.link/"
   },
   "AVAX": {
-    "price": 6.567645455181413,
-    "percent_change_24h": 3.667966612202,
-    "percent_change_7d": -0.483805700146,
-    "market_cap": 2934412732.681204,
-    "volume_24h": 293910050.5068356,
+    "price": 6.59548810903898,
+    "percent_change_24h": 3.242025190041,
+    "percent_change_7d": 1.51446616799,
+    "market_cap": 2946882835.4903617,
+    "volume_24h": 293954103.3565349,
     "cmc_rank": 24,
     "logo": "https://s2.coinmarketcap.com/static/img/coins/64x64/5805.png",
     "tags": [
@@ -159,5 +159,5 @@
     ],
     "website": "https://avax.network/"
   },
-  "_updated": "2026-12-01T14:27:12Z"
+  "_updated": "2026-12-01T17:06:33Z"
 }
