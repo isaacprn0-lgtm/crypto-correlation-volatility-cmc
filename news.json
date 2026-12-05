@@ -1,5 +1,17 @@
 [
   {
+    "title": "Eclair’s Lightning security patch requires Bitcoin Core 32.x",
+    "link": "https://cryptoslate.com/eclairs-lightning-security-patch-requires-bitcoin-core-32-x/",
+    "source": "CryptoSlate",
+    "published": "2026-12-05T18:20:37+00:00"
+  },
+  {
+    "title": "Bitcoin rebounds to $44,600 as OpenAI, Anthropic downplay encryption threat",
+    "link": "https://www.coindesk.com/markets/2026/12/05/bitcoin-rebounds-to-usd44-600-as-openai-anthropic-downplay-encryption-threat",
+    "source": "CoinDesk",
+    "published": "2026-12-05T17:56:00+00:00"
+  },
+  {
     "title": "Ripple CEO Says 2028 'No Longer Soon Enough' for Quantum-Safe XRP",
     "link": "https://decrypt.co/384641/ripple-ceo-2028-no-longer-soon-enough-quantum-safe-xrp",
     "source": "Decrypt",
@@ -120,12 +132,6 @@
     "published": "2026-12-05T04:50:14+00:00"
   },
   {
-    "title": "Bitcoin developers identify three changes needed to enable quantum-resistant transactions",
-    "link": "https://cryptoslate.com/bitcoin-developers-identify-three-changes-needed-to-enable-quantum-resistant-transactions/",
-    "source": "CryptoSlate",
-    "published": "2026-12-05T03:30:42+00:00"
-  },
-  {
     "title": "Bitcoin falls below $42,000, leaving leveraged traders and bitcoin-backed borrowers exposed",
     "link": "https://www.coindesk.com/business/2026/12/04/bitcoin-falls-below-usd42-000-leaving-leveraged-traders-and-bitcoin-backed-borrowers-exposed",
     "source": "CoinDesk",
@@ -232,11 +238,5 @@
     "link": "https://cointelegraph.com/news/cftc-public-interest-test-prediction-markets-rules?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
     "source": "Cointelegraph",
     "published": "2026-12-04T17:48:49+00:00"
-  },
-  {
-    "title": "Mark Cuban Turns Bearish on Bitcoin, But Holds Millions 'Just in Case'",
-    "link": "https://decrypt.co/384571/mark-cuban-bearish-bitcoin-holds-millions-just-in-case",
-    "source": "Decrypt",
-    "published": "2026-12-04T17:36:03+00:00"
   }
 ]
