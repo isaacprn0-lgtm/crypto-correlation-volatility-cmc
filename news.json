@@ -1,5 +1,35 @@
 [
   {
+    "title": "AI agents reached a payment request in 21 of 190 simulated romance-scam runs",
+    "link": "https://cryptoslate.com/ai-agents-reached-a-payment-request-in-21-of-190-simulated-romance-scam-runs/",
+    "source": "CryptoSlate",
+    "published": "2026-12-06T13:10:52+00:00"
+  },
+  {
+    "title": "Bitcoin’s drop below $50,000 tests Nakamoto’s new hedge on its Kraken loan",
+    "link": "https://cryptoslate.com/bitcoins-drop-below-50000-tests-nakamotos-new-hedge-on-its-kraken-loan/",
+    "source": "CryptoSlate",
+    "published": "2026-12-06T12:05:47+00:00"
+  },
+  {
+    "title": "AI-Found Cryptography Weaknesses Not an 'Immediate Threat,' Say Anthropic and OpenAI",
+    "link": "https://decrypt.co/384652/ai-found-cryptography-weaknesses-not-an-immediate-threat-say-anthropic-and-openai",
+    "source": "Decrypt",
+    "published": "2026-12-06T11:37:58+00:00"
+  },
+  {
+    "title": "Meta has cut 1.5M teen accounts following Australia social media ban: Reuters",
+    "link": "https://cointelegraph.com/news/meta-has-cut-15m-teen-accounts-following-australia-social-media-ban-reuters?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+    "source": "Cointelegraph",
+    "published": "2026-12-06T10:40:00+00:00"
+  },
+  {
+    "title": "OpenAI and Anthropic report cryptographic weaknesses. Did the NSA know first?",
+    "link": "https://cryptoslate.com/openai-and-anthropic-report-cryptographic-weaknesses-did-the-nsa-know-first/",
+    "source": "CryptoSlate",
+    "published": "2026-12-06T09:40:43+00:00"
+  },
+  {
     "title": "BlackRock’s Bitcoin ETF shrank 16.5 times faster than its gold fund during November’s selloff",
     "link": "https://cryptoslate.com/blackrocks-bitcoin-etf-lost-129m-shares-in-a-month-as-gold-held-on/",
     "source": "CryptoSlate",
@@ -48,12 +78,6 @@
     "published": "2026-12-05T22:50:49+00:00"
   },
   {
-    "title": "Eclair’s Lightning security patch requires Bitcoin Core 32.x",
-    "link": "https://cryptoslate.com/eclairs-lightning-security-patch-requires-bitcoin-core-32-x/",
-    "source": "CryptoSlate",
-    "published": "2026-12-05T18:20:37+00:00"
-  },
-  {
     "title": "Bitcoin rebounds to $44,600 as OpenAI, Anthropic downplay encryption threat",
     "link": "https://www.coindesk.com/markets/2026/12/05/bitcoin-rebounds-to-usd44-600-as-openai-anthropic-downplay-encryption-threat",
     "source": "CoinDesk",
@@ -72,22 +96,10 @@
     "published": "2026-12-05T16:10:48+00:00"
   },
   {
-    "title": "AI data centers are reserving electricity years in advance, and households could end up paying for forecasting mistakes",
-    "link": "https://cryptoslate.com/ohio-data-center-power-costs/",
-    "source": "CryptoSlate",
-    "published": "2026-12-05T16:10:13+00:00"
-  },
-  {
     "title": "If an AI Helps Hack Your Company, Who Pays? Big Companies Don’t Really Know",
     "link": "https://decrypt.co/384639/if-ai-helps-hack-your-company-who-pays-big-companies",
     "source": "Decrypt",
     "published": "2026-12-05T16:01:02+00:00"
-  },
-  {
-    "title": "Bitcoin heads into Fed week with a quarter-point hike nearly priced in",
-    "link": "https://cryptoslate.com/bitcoin-heads-into-fed-week-with-a-quarter-point-hike-nearly-priced-in/",
-    "source": "CryptoSlate",
-    "published": "2026-12-05T15:00:00+00:00"
   },
   {
     "title": "Here’s what happened in crypto today",
@@ -226,17 +238,5 @@
     "link": "https://cointelegraph.com/news/token-terminal-acquire-artemis-crypto-data-business?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
     "source": "Cointelegraph",
     "published": "2026-12-04T19:52:10+00:00"
-  },
-  {
-    "title": "Bitcoin Crashes Below $50K as Crypto Fear Hits Record Low: What's Next?",
-    "link": "https://decrypt.co/384578/bitcoin-price-crashes-below-50k-crypto-fear-hits-record-low",
-    "source": "Decrypt",
-    "published": "2026-12-04T18:44:59+00:00"
-  },
-  {
-    "title": "Elon Musk Says Bitcoin Faces 'No Immediate Risk' From AI as Crypto Security Fears Mount",
-    "link": "https://decrypt.co/384573/elon-muskbitcoin-faces-no-immediate-risk-ai-crypto-security-fears",
-    "source": "Decrypt",
-    "published": "2026-12-04T18:15:47+00:00"
   }
 ]
