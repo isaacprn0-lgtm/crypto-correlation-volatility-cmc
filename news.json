@@ -1,12 +1,48 @@
 [
   {
+    "title": "Base’s quantum-security plan puts wallet signatures and Ethereum withdrawals on separate timelines",
+    "link": "https://cryptoslate.com/bases-quantum-security-plan-puts-wallet-signatures-and-ethereum-withdrawals-on-separate-timelines/",
+    "source": "CryptoSlate",
+    "published": "2026-12-06T21:10:09+00:00"
+  },
+  {
+    "title": "Bitcoin miners confirmed a quantum-resistant test payment without a network upgrade",
+    "link": "https://cryptoslate.com/bitcoin-miners-confirmed-a-quantum-resistant-test-payment-without-a-network-upgrade/",
+    "source": "CryptoSlate",
+    "published": "2026-12-06T20:40:07+00:00"
+  },
+  {
+    "title": "BitGo CEO says he found no evidence of a US government cryptography briefing",
+    "link": "https://cryptoslate.com/bitgo-ceo-says-he-found-no-evidence-of-a-us-government-cryptography-briefing/",
+    "source": "CryptoSlate",
+    "published": "2026-12-06T20:10:56+00:00"
+  },
+  {
+    "title": "Unpacking the way AI threats to cryptography were disclosed: State of Crypto",
+    "link": "https://www.coindesk.com/policy/2026/12/06/unpacking-the-way-ai-threats-to-cryptography-were-disclosed-state-of-crypto",
+    "source": "CoinDesk",
+    "published": "2026-12-06T19:30:00+00:00"
+  },
+  {
+    "title": "Rocket Pool’s staked Ether hit a 7% discount as Aave liquidators ran short of exits",
+    "link": "https://cryptoslate.com/rocket-pools-staked-ether-hit-a-7-discount-as-aave-liquidators-ran-short-of-exits/",
+    "source": "CryptoSlate",
+    "published": "2026-12-06T19:10:17+00:00"
+  },
+  {
+    "title": "Bitcoin’s $8.6 billion Christmas options expiry carries a downside premium",
+    "link": "https://cryptoslate.com/bitcoins-8-6-billion-christmas-options-expiry-carries-a-downside-premium/",
+    "source": "CryptoSlate",
+    "published": "2026-12-06T18:10:07+00:00"
+  },
+  {
     "title": "Long-term Bitcoin holders accounted for nearly a third of Saturday’s on-chain losses",
     "link": "https://cryptoslate.com/long-term-bitcoin-holders-accounted-for-nearly-a-third-of-saturdays-on-chain-losses/",
     "source": "CryptoSlate",
     "published": "2026-12-06T17:10:14+00:00"
   },
   {
-    "title": "Peak fear: Bitcoin VIX surged way past its peak during the FTX collapse this week",
+    "title": "Peak fear: Bitcoin VIX surged way past its peak during the FTX collapse",
     "link": "https://www.coindesk.com/markets/2026/12/06/peak-fear-bitcoin-vix-surged-way-past-its-peak-during-the-ftx-collapse-this-week",
     "source": "CoinDesk",
     "published": "2026-12-06T16:31:23+00:00"
@@ -72,12 +108,6 @@
     "published": "2026-12-06T13:10:52+00:00"
   },
   {
-    "title": "Bitcoin’s drop below $50,000 tests Nakamoto’s new hedge on its Kraken loan",
-    "link": "https://cryptoslate.com/bitcoins-drop-below-50000-tests-nakamotos-new-hedge-on-its-kraken-loan/",
-    "source": "CryptoSlate",
-    "published": "2026-12-06T12:05:47+00:00"
-  },
-  {
     "title": "AI-Found Cryptography Weaknesses Not an 'Immediate Threat,' Say Anthropic and OpenAI",
     "link": "https://decrypt.co/384652/ai-found-cryptography-weaknesses-not-an-immediate-threat-say-anthropic-and-openai",
     "source": "Decrypt",
@@ -90,34 +120,10 @@
     "published": "2026-12-06T10:40:00+00:00"
   },
   {
-    "title": "OpenAI and Anthropic report cryptographic weaknesses. Did the NSA know first?",
-    "link": "https://cryptoslate.com/openai-and-anthropic-report-cryptographic-weaknesses-did-the-nsa-know-first/",
-    "source": "CryptoSlate",
-    "published": "2026-12-06T09:40:43+00:00"
-  },
-  {
-    "title": "BlackRock’s Bitcoin ETF shrank 16.5 times faster than its gold fund during November’s selloff",
-    "link": "https://cryptoslate.com/blackrocks-bitcoin-etf-lost-129m-shares-in-a-month-as-gold-held-on/",
-    "source": "CryptoSlate",
-    "published": "2026-12-06T08:40:52+00:00"
-  },
-  {
     "title": "OpenAI, Anthropic say cryptography has weaknesses but faces no immediate threat",
     "link": "https://cointelegraph.com/news/openai-anthropic-say-cryptography-has-weaknesses-but-faces-no-immediate-threat?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
     "source": "Cointelegraph",
     "published": "2026-12-06T07:40:00+00:00"
-  },
-  {
-    "title": "Trump Media sent $25 million to cover a margin call on its Bitcoin-backed loan, Reuters reports",
-    "link": "https://cryptoslate.com/trump-media-sent-25-million-to-cover-a-margin-call-on-its-bitcoin-backed-loan-reuters-reports/",
-    "source": "CryptoSlate",
-    "published": "2026-12-06T07:30:39+00:00"
-  },
-  {
-    "title": "Why the CFTC treats NFL touchdowns and stadium attendance differently",
-    "link": "https://cryptoslate.com/why-the-cftc-treats-nfl-touchdowns-and-stadium-attendance-differently/",
-    "source": "CryptoSlate",
-    "published": "2026-12-06T06:30:18+00:00"
   },
   {
     "title": "Bitcoin rebounds as OpenAI, Anthropic downplay encryption threat",
@@ -232,11 +238,5 @@
     "link": "https://cointelegraph.com/news/fincen-delays-mexc-transfer-ban-30-days-exchange-seeks-resolution?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
     "source": "Cointelegraph",
     "published": "2026-12-04T21:48:33+00:00"
-  },
-  {
-    "title": "Binance warns Chrome flaw could expose Android users’ saved passwords",
-    "link": "https://cointelegraph.com/news/binance-warns-chrome-flaw-could-expose-android-users-saved-passwords?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-    "source": "Cointelegraph",
-    "published": "2026-12-04T21:18:52+00:00"
   }
 ]
