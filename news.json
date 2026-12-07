@@ -1,5 +1,29 @@
 [
   {
+    "title": "NSA mulls restrictions on AI-powered cryptography research: Reuters",
+    "link": "https://cointelegraph.com/news/nsa-mulls-restrictions-on-ai-powered-cryptography-research-reuters?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+    "source": "Cointelegraph",
+    "published": "2026-12-07T00:57:00+00:00"
+  },
+  {
+    "title": "Cryptography behind Tornado Cash can ‘no longer be trusted,’ EF says",
+    "link": "https://cointelegraph.com/news/cryptography-behind-tornado-cash-can-no-longer-be-trusted-ef-says?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+    "source": "Cointelegraph",
+    "published": "2026-12-06T23:49:31+00:00"
+  },
+  {
+    "title": "Crypto fights back! Did AI find a secret NSA backdoor? Hodler’s Digest",
+    "link": "https://cointelegraph.com/magazine/crypto-fights-back-did-ai-find-a-secret-nsa-backdoor-hodlers-digest?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+    "source": "Cointelegraph",
+    "published": "2026-12-06T23:18:18+00:00"
+  },
+  {
+    "title": "Kraken clears a federal hurdle to offer fund managers a second US custody option",
+    "link": "https://cryptoslate.com/kraken-clears-a-federal-hurdle-to-offer-fund-managers-a-second-us-custody-option/",
+    "source": "CryptoSlate",
+    "published": "2026-12-06T22:10:21+00:00"
+  },
+  {
     "title": "Base’s quantum-security plan puts wallet signatures and Ethereum withdrawals on separate timelines",
     "link": "https://cryptoslate.com/bases-quantum-security-plan-puts-wallet-signatures-and-ethereum-withdrawals-on-separate-timelines/",
     "source": "CryptoSlate",
@@ -100,12 +124,6 @@
     "link": "https://cointelegraph.com/opinion/frances-defi-liability-proposal-could-leave-platforms-paying?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
     "source": "Cointelegraph",
     "published": "2026-12-06T14:00:00+00:00"
-  },
-  {
-    "title": "AI agents reached a payment request in 21 of 190 simulated romance-scam runs",
-    "link": "https://cryptoslate.com/ai-agents-reached-a-payment-request-in-21-of-190-simulated-romance-scam-runs/",
-    "source": "CryptoSlate",
-    "published": "2026-12-06T13:10:52+00:00"
   },
   {
     "title": "AI-Found Cryptography Weaknesses Not an 'Immediate Threat,' Say Anthropic and OpenAI",
@@ -220,23 +238,5 @@
     "link": "https://www.coindesk.com/policy/2026/12/04/kraken-parent-payward-clears-key-hurdle-to-become-u-s-crypto-trust-bank",
     "source": "CoinDesk",
     "published": "2026-12-04T23:08:22+00:00"
-  },
-  {
-    "title": "Why Metaplanet might sell Bitcoin to buy back its stock",
-    "link": "https://cointelegraph.com/news/why-metaplanet-might-sell-bitcoin-to-buy-back-its-stock?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-    "source": "Cointelegraph",
-    "published": "2026-12-04T22:46:06+00:00"
-  },
-  {
-    "title": "Trump Media Could Get Rekt as Bitcoin Breaches Estimated Loan Liquidation Levels",
-    "link": "https://decrypt.co/384617/trump-media-could-get-rekt-bitcoin-breaches-estimated-loan-liquidation",
-    "source": "Decrypt",
-    "published": "2026-12-04T22:06:02+00:00"
-  },
-  {
-    "title": "FinCEN delays MEXC transfer ban by 30 days as exchange seeks resolution",
-    "link": "https://cointelegraph.com/news/fincen-delays-mexc-transfer-ban-30-days-exchange-seeks-resolution?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-    "source": "Cointelegraph",
-    "published": "2026-12-04T21:48:33+00:00"
   }
 ]
