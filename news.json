@@ -1,5 +1,95 @@
 [
   {
+    "title": "Here’s what happened in crypto today",
+    "link": "https://cointelegraph.com/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+    "source": "Cointelegraph",
+    "published": "2026-12-08T13:30:22+00:00"
+  },
+  {
+    "title": "An electricity token logged $2.3 billion across 91 transfers. Where did XRP come in?",
+    "link": "https://cryptoslate.com/an-electricity-token-logged-2-3-billion-across-91-transfers-where-did-xrp-come-in/",
+    "source": "CryptoSlate",
+    "published": "2026-12-08T13:30:07+00:00"
+  },
+  {
+    "title": "Higher interest rates will hurt AI, gold and Bitcoin: Alice Liu",
+    "link": "https://cointelegraph.com/magazine/higher-interest-rates-will-hurt-ai-gold-and-bitcoin-alice-liu?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+    "source": "Cointelegraph",
+    "published": "2026-12-08T13:30:00+00:00"
+  },
+  {
+    "title": "Morning Minute: The Institutions Back Bitcoin’s Quantum Defense Plan",
+    "link": "https://decrypt.co/384812/morning-minute-the-institutions-back-bitcoins-quantum-defense-plan",
+    "source": "Decrypt",
+    "published": "2026-12-08T13:18:00+00:00"
+  },
+  {
+    "title": "Qivalis begins euro stablecoin rollout on Ethereum with select partners",
+    "link": "https://cointelegraph.com/news/qivalis-euro-stablecoin-rollout-ethereum-partners?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+    "source": "Cointelegraph",
+    "published": "2026-12-08T12:33:11+00:00"
+  },
+  {
+    "title": "AI shopping bots are using ordinary checkouts, forcing stores to decide which orders to trust",
+    "link": "https://cryptoslate.com/ai-shopping-bots-are-using-ordinary-checkouts-forcing-stores-to-decide-which-orders-to-trust/",
+    "source": "CryptoSlate",
+    "published": "2026-12-08T12:30:49+00:00"
+  },
+  {
+    "title": "EU weighs KuCoin transaction ban in new Russia sanctions package",
+    "link": "https://cointelegraph.com/news/eu-proposes-kucoin-transaction-ban-russia-sanctions-package?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+    "source": "Cointelegraph",
+    "published": "2026-12-08T12:11:06+00:00"
+  },
+  {
+    "title": "EU Proposes Ban on KuCoin in New Russia Sanctions Package: Report",
+    "link": "https://decrypt.co/384809/eu-proposes-ban-on-kucoin-in-new-russia-sanctions-package-report",
+    "source": "Decrypt",
+    "published": "2026-12-08T11:59:29+00:00"
+  },
+  {
+    "title": "Can crypto win over a Democratic Congress in 2027? Stand With Crypto’s Mason Lynaugh sees an opening for CLARITY",
+    "link": "https://cryptoslate.com/can-crypto-win-over-a-democratic-congress-in-2027-stand-with-cryptos-mason-lynaugh-sees-an-opening-for-clarity/",
+    "source": "CryptoSlate",
+    "published": "2026-12-08T11:30:54+00:00"
+  },
+  {
+    "title": "ApeChain plans restart after $9.9M exploit and OpenAI security checks",
+    "link": "https://cointelegraph.com/news/apechain-restart-following-ai-cybersecurity-checks?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+    "source": "Cointelegraph",
+    "published": "2026-12-08T11:00:47+00:00"
+  },
+  {
+    "title": "Jack Dorsey-Backed Bitcoin Wallet Bitkey Hit by Shipping Partner Data Breach",
+    "link": "https://decrypt.co/384801/jack-dorsey-backed-bitcoin-wallet-bitkey-hit-by-shipping-partner-data-breach",
+    "source": "Decrypt",
+    "published": "2026-12-08T10:52:16+00:00"
+  },
+  {
+    "title": "Singapore’s largest bank opens its gold vault to retail with 1-gram tokens",
+    "link": "https://cointelegraph.com/news/dbs-launches-tokenized-physical-gold-singaporean-retail-investors?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+    "source": "Cointelegraph",
+    "published": "2026-12-08T10:31:57+00:00"
+  },
+  {
+    "title": "BitMine raised $280 million to expand its Ethereum empire and could spend $385 million unwinding the deal",
+    "link": "https://cryptoslate.com/bitmine-raised-280-million-to-expand-its-ethereum-empire-and-could-spend-385-million-unwinding-the-deal/",
+    "source": "CryptoSlate",
+    "published": "2026-12-08T10:30:46+00:00"
+  },
+  {
+    "title": "Anthropic, OpenAI Found Flaw in Weaker Version of Elliptic Curve Cryptography: Report",
+    "link": "https://decrypt.co/384794/anthropic-openai-found-flaw-in-weaker-version-of-elliptic-curve-cryptography-report",
+    "source": "Decrypt",
+    "published": "2026-12-08T10:12:57+00:00"
+  },
+  {
+    "title": "BitTorrent creator proposes 41% smaller post-quantum Bitcoin signatures",
+    "link": "https://cointelegraph.com/news/bittorrent-creator-proposes-smaller-quantum-resistant-signatures-bitcoin?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+    "source": "Cointelegraph",
+    "published": "2026-12-08T10:03:06+00:00"
+  },
+  {
     "title": "Solana’s lending markets relied heavily on three addresses during a $20.4 million liquidation wave",
     "link": "https://cryptoslate.com/solanas-lending-markets-relied-heavily-on-three-addresses-during-a-20-4-million-liquidation-wave/",
     "source": "CryptoSlate",
@@ -28,12 +118,6 @@
     "link": "https://cryptoslate.com/bitcoins-quantum-security-push-moves-from-developer-proposals-to-wall-streets-infrastructure/",
     "source": "CryptoSlate",
     "published": "2026-12-08T06:30:54+00:00"
-  },
-  {
-    "title": "Here’s what happened in crypto today",
-    "link": "https://cointelegraph.com/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-    "source": "Cointelegraph",
-    "published": "2026-12-08T06:00:00+00:00"
   },
   {
     "title": "Can Bitcoin ETFs meet redemptions during a quantum upgrade?",
@@ -72,28 +156,10 @@
     "published": "2026-12-08T02:40:38+00:00"
   },
   {
-    "title": "OpenAI’s proof against a major four-dimensional math conjecture passes independent verification",
-    "link": "https://cryptoslate.com/openais-proof-against-a-major-four-dimensional-math-conjecture-passes-independent-verification/",
-    "source": "CryptoSlate",
-    "published": "2026-12-08T01:30:23+00:00"
-  },
-  {
     "title": "Tornado Cash bleeds $44M after Ethereum’s cryptography warning",
     "link": "https://cointelegraph.com/news/tornado-cash-bleeds-44m-after-ethereums-cryptography-warning?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
     "source": "Cointelegraph",
     "published": "2026-12-08T00:57:41+00:00"
-  },
-  {
-    "title": "XRP’s rebound toward $0.80 masks a weakness in spot market demand",
-    "link": "https://cryptoslate.com/xrps-rebound-toward-0-80-masks-a-weakness-in-spot-market-demand/",
-    "source": "CryptoSlate",
-    "published": "2026-12-08T00:10:27+00:00"
-  },
-  {
-    "title": "Nearly $1 trillion invested in Bitcoin is now underwater after quantum fears sparked a historic crash",
-    "link": "https://cryptoslate.com/nearly-1-trillion-invested-in-bitcoin-is-now-underwater-after-quantum-fears-sparked-a-historic-crash/",
-    "source": "CryptoSlate",
-    "published": "2026-12-07T23:00:27+00:00"
   },
   {
     "title": "Bitcoin OG Who Called Craig Wright a Fraud Moves $714 Million as Dormant BTC Awakens",
@@ -112,12 +178,6 @@
     "link": "https://cointelegraph.com/news/bank-backs-maxine-waters-house-committee-chair?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
     "source": "Cointelegraph",
     "published": "2026-12-07T22:05:31+00:00"
-  },
-  {
-    "title": "Strategy’s Bitcoin losses briefly exceeded its entire market value but Saylor keeps buying",
-    "link": "https://cryptoslate.com/strategys-bitcoin-losses-briefly-exceeded-its-entire-market-value-but-saylor-keeps-buying/",
-    "source": "CryptoSlate",
-    "published": "2026-12-07T21:40:18+00:00"
   },
   {
     "title": "Your Hisense TV Is Spying on What You Watch—And the Privacy Setting Is a Decoy",
@@ -178,65 +238,5 @@
     "link": "https://decrypt.co/384739/blackrock-coinbase-galaxy-bitcoin-quantum-defense-plan",
     "source": "Decrypt",
     "published": "2026-12-07T17:46:04+00:00"
-  },
-  {
-    "title": "Bitcoin hovers below $50K as Tesla stock slides after SpaceX merger talks collapse",
-    "link": "https://cointelegraph.com/markets/bitcoin-hovers-below-50k-tesla-stock-drops-spacex-merger-breakdown?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-    "source": "Cointelegraph",
-    "published": "2026-12-07T17:17:35+00:00"
-  },
-  {
-    "title": "NYSE parent ICE to allow USDC as collateral for crypto futures",
-    "link": "https://cointelegraph.com/news/nyse-parent-ice-usdc-as-collateral-crypto-futures?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-    "source": "Cointelegraph",
-    "published": "2026-12-07T16:52:29+00:00"
-  },
-  {
-    "title": "Bitcoin Bounces as Crypto Market Fear Hits All-Time High: Is the Worst Over?",
-    "link": "https://decrypt.co/384686/bitcoin-price-bounces-crypto-market-fear-all-time-high",
-    "source": "Decrypt",
-    "published": "2026-12-07T16:46:02+00:00"
-  },
-  {
-    "title": "'Fire, Ready, Aim': Tom Lee Buys the Ethereum Dip Through the Quantum Crash",
-    "link": "https://decrypt.co/384712/fire-ready-aim-tom-lee-buys-ethereum-dip-quantum-crash",
-    "source": "Decrypt",
-    "published": "2026-12-07T16:25:06+00:00"
-  },
-  {
-    "title": "Morning Minute: The NSA Wants Clearances for AI Cryptography Research",
-    "link": "https://decrypt.co/384674/morning-minute-the-nsa-wants-clearances-for-ai-cryptography-research",
-    "source": "Decrypt",
-    "published": "2026-12-07T14:37:02+00:00"
-  },
-  {
-    "title": "Strategy Buys $24M in Bitcoin, Says the 'Fear Is Louder Than the Threat'",
-    "link": "https://decrypt.co/384675/strategy-buys-24m-in-bitcoin-says-the-fear-is-louder-than-the-threat",
-    "source": "Decrypt",
-    "published": "2026-12-07T13:51:41+00:00"
-  },
-  {
-    "title": "UK to extend digital securities sandbox to 2032 under Project Athena",
-    "link": "https://cointelegraph.com/news/uk-project-athena-accelerate-financial-markets-tokenization?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-    "source": "Cointelegraph",
-    "published": "2026-12-07T13:51:07+00:00"
-  },
-  {
-    "title": "Strategy buys 500 Bitcoin despite $24B in unrealized losses",
-    "link": "https://cointelegraph.com/news/strategy-buy-500-bitcoin-unrealized-losses?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-    "source": "Cointelegraph",
-    "published": "2026-12-07T13:29:45+00:00"
-  },
-  {
-    "title": "Bitcoin’s AI security risks are harder to predict than quantum threats",
-    "link": "https://cointelegraph.com/news/bitcoins-ai-security-risk-vs-quantum-threat?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-    "source": "Cointelegraph",
-    "published": "2026-12-07T13:08:46+00:00"
-  },
-  {
-    "title": "UK Regulators Target 2028 for Permanent Tokenized Securities Regime",
-    "link": "https://decrypt.co/384672/uk-regulators-target-2028-for-permanent-tokenized-securities-regime",
-    "source": "Decrypt",
-    "published": "2026-12-07T11:40:49+00:00"
   }
 ]
