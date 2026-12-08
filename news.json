@@ -1,5 +1,47 @@
 [
   {
+    "title": "Solana’s lending markets relied heavily on three addresses during a $20.4 million liquidation wave",
+    "link": "https://cryptoslate.com/solanas-lending-markets-relied-heavily-on-three-addresses-during-a-20-4-million-liquidation-wave/",
+    "source": "CryptoSlate",
+    "published": "2026-12-08T09:10:01+00:00"
+  },
+  {
+    "title": "Fidelity’s $340M haul drags Bitcoin ETFs out of slump",
+    "link": "https://cointelegraph.com/markets/fidelitys-340m-haul-bitcoin-etfs-out-slump?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+    "source": "Cointelegraph",
+    "published": "2026-12-08T08:31:57+00:00"
+  },
+  {
+    "title": "Aave reopens Ethereum borrowing with just 38,400 WETH standing between borrowers and sharply higher rates",
+    "link": "https://cryptoslate.com/aave-reopens-ethereum-borrowing-with-just-38400-weth-standing-between-borrowers-and-sharply-higher-rates/",
+    "source": "CryptoSlate",
+    "published": "2026-12-08T07:50:39+00:00"
+  },
+  {
+    "title": "Ionic Digital sells remaining Bitcoin for $175M to fund data center push",
+    "link": "https://cointelegraph.com/news/ionic-digital-sells-bitcoin-data-center-push?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+    "source": "Cointelegraph",
+    "published": "2026-12-08T07:43:49+00:00"
+  },
+  {
+    "title": "Bitcoin’s quantum security push moves from developer proposals to Wall Street’s infrastructure",
+    "link": "https://cryptoslate.com/bitcoins-quantum-security-push-moves-from-developer-proposals-to-wall-streets-infrastructure/",
+    "source": "CryptoSlate",
+    "published": "2026-12-08T06:30:54+00:00"
+  },
+  {
+    "title": "Here’s what happened in crypto today",
+    "link": "https://cointelegraph.com/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+    "source": "Cointelegraph",
+    "published": "2026-12-08T06:00:00+00:00"
+  },
+  {
+    "title": "Can Bitcoin ETFs meet redemptions during a quantum upgrade?",
+    "link": "https://cointelegraph.com/news/can-bitcoin-etfs-meet-redemptions-during-a-quantum-upgrade?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+    "source": "Cointelegraph",
+    "published": "2026-12-08T05:57:10+00:00"
+  },
+  {
     "title": "ECB wants Europeans to spend digital euros without draining their bank deposits",
     "link": "https://cryptoslate.com/ecb-wants-europeans-to-spend-digital-euros-without-draining-their-bank-deposits/",
     "source": "CryptoSlate",
@@ -96,12 +138,6 @@
     "published": "2026-12-07T20:33:41+00:00"
   },
   {
-    "title": "US congressman alleges government backdoors to encrypted web traffic as AI labs pause encryption research",
-    "link": "https://cryptoslate.com/us-congressman-alleges-government-backdoors-to-encrypted-web-traffic-as-ai-labs-pause-encryption-research/",
-    "source": "CryptoSlate",
-    "published": "2026-12-07T20:30:21+00:00"
-  },
-  {
     "title": "Kalshi asks Supreme Court to hold off on sports betting case",
     "link": "https://cointelegraph.com/news/kalshi-supreme-court-new-jersey-sports-betting-case?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
     "source": "Cointelegraph",
@@ -120,22 +156,10 @@
     "published": "2026-12-07T19:33:43+00:00"
   },
   {
-    "title": "A 50 Bitcoin transfer has put Polymarket’s $20 million Satoshi bet in limbo",
-    "link": "https://cryptoslate.com/a-50-bitcoin-transfer-has-put-polymarkets-20-million-satoshi-bet-in-limbo/",
-    "source": "CryptoSlate",
-    "published": "2026-12-07T19:30:16+00:00"
-  },
-  {
     "title": "Nvidia Shares Plunge as Secret China Deal Surfaces, Board Sued Over Jensen Huang’s Return",
     "link": "https://decrypt.co/384753/nvidia-shares-plunge-secret-china-deal-board-sued-jensen-huang",
     "source": "Decrypt",
     "published": "2026-12-07T19:02:09+00:00"
-  },
-  {
-    "title": "Bitcoin’s biggest problem after the quantum crash may no longer be the sellers",
-    "link": "https://cryptoslate.com/bitcoins-biggest-problem-after-the-quantum-crash-may-no-longer-be-the-sellers/",
-    "source": "CryptoSlate",
-    "published": "2026-12-07T18:55:03+00:00"
   },
   {
     "title": "CZ urges clear quantum security deadlines, warns of short-term disruption",
@@ -186,12 +210,6 @@
     "published": "2026-12-07T14:37:02+00:00"
   },
   {
-    "title": "Here’s what happened in crypto today",
-    "link": "https://cointelegraph.com/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-    "source": "Cointelegraph",
-    "published": "2026-12-07T14:10:09+00:00"
-  },
-  {
     "title": "Strategy Buys $24M in Bitcoin, Says the 'Fear Is Louder Than the Threat'",
     "link": "https://decrypt.co/384675/strategy-buys-24m-in-bitcoin-says-the-fear-is-louder-than-the-threat",
     "source": "Decrypt",
@@ -220,23 +238,5 @@
     "link": "https://decrypt.co/384672/uk-regulators-target-2028-for-permanent-tokenized-securities-regime",
     "source": "Decrypt",
     "published": "2026-12-07T11:40:49+00:00"
-  },
-  {
-    "title": "Quantum-exposed Bitcoin supply falls 3.7% as early miner moves $714M",
-    "link": "https://cointelegraph.com/news/quantum-exposed-bitcoin-falls-miner-moves-galaxy?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-    "source": "Cointelegraph",
-    "published": "2026-12-07T11:38:28+00:00"
-  },
-  {
-    "title": "UK's Smarter Web Company Sells Over a Quarter of Its Bitcoin to Repay Coinbase Loan",
-    "link": "https://decrypt.co/384669/uks-smarter-web-company-sells-over-a-quarter-of-its-bitcoin-to-repay-coinbase-loan",
-    "source": "Decrypt",
-    "published": "2026-12-07T11:28:35+00:00"
-  },
-  {
-    "title": "NSA Weighs Security Clearances for AI Cryptography Research: Report",
-    "link": "https://decrypt.co/384661/nsa-weighs-security-clearances-for-ai-cryptography-research-report",
-    "source": "Decrypt",
-    "published": "2026-12-07T10:40:03+00:00"
   }
 ]
