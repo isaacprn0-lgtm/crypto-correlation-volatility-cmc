@@ -1,5 +1,35 @@
 [
   {
+    "title": "Ethereum’s post-quantum testnet hums along for 18 hours and counting",
+    "link": "https://cointelegraph.com/news/ethereums-post-quantum-testnet-hums-along-for-18-hours-and-counting?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+    "source": "Cointelegraph",
+    "published": "2026-12-09T05:44:07+00:00"
+  },
+  {
+    "title": "Tokenized bonds could trade around the clock in Britain while their payments still have to wait",
+    "link": "https://cryptoslate.com/tokenized-bonds-could-trade-around-the-clock-in-britain-while-their-payments-still-have-to-wait/",
+    "source": "CryptoSlate",
+    "published": "2026-12-09T05:10:16+00:00"
+  },
+  {
+    "title": "Bitcoin’s cryptography gets a new stress test without a quantum computer",
+    "link": "https://cryptoslate.com/bitcoins-cryptography-gets-a-new-stress-test-without-a-quantum-computer/",
+    "source": "CryptoSlate",
+    "published": "2026-12-09T03:40:24+00:00"
+  },
+  {
+    "title": "Megaport confirms 5 Latitude.sh servers breached amid crypto theft claims",
+    "link": "https://cointelegraph.com/news/megaport-confirms-5-latitudesh-servers-compromised-amid-crypto-theft-reports?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+    "source": "Cointelegraph",
+    "published": "2026-12-09T03:20:41+00:00"
+  },
+  {
+    "title": "UK opens the door to stablecoins in tokenized bond markets as banks secure an early advantage",
+    "link": "https://cryptoslate.com/uk-opens-the-door-to-stablecoins-in-tokenized-bond-markets-as-banks-secure-an-early-advantage/",
+    "source": "CryptoSlate",
+    "published": "2026-12-09T02:10:04+00:00"
+  },
+  {
     "title": "Anthropic restricts frontier AI models from code-breaking research",
     "link": "https://cointelegraph.com/news/claudes-frontier-ai-models-now-restricted-from-code-breaking-research?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
     "source": "Cointelegraph",
@@ -24,12 +54,6 @@
     "published": "2026-12-08T23:20:41+00:00"
   },
   {
-    "title": "Here’s what happened in crypto today",
-    "link": "https://cointelegraph.com/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-    "source": "Cointelegraph",
-    "published": "2026-12-08T22:34:51+00:00"
-  },
-  {
     "title": "XRP’s quantum defense could hinge on a wallet feature that already exists",
     "link": "https://cryptoslate.com/xrps-quantum-defense-could-hinge-on-a-wallet-feature-that-already-exists/",
     "source": "CryptoSlate",
@@ -42,7 +66,7 @@
     "published": "2026-12-08T21:46:03+00:00"
   },
   {
-    "title": "Nexo eyes two crypto exchange deals before year-end as funding tightens",
+    "title": "Nexo eyes 2 crypto exchange deals before year-end as funding tightens",
     "link": "https://cointelegraph.com/news/nexo-two-crypto-exchange-deals-year-end-2026-funding-tightens?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
     "source": "Cointelegraph",
     "published": "2026-12-08T21:19:13+00:00"
@@ -120,12 +144,6 @@
     "published": "2026-12-08T17:01:59+00:00"
   },
   {
-    "title": "Bitcoin developers propose a backup spending route for the post-quantum era",
-    "link": "https://cryptoslate.com/bitcoin-developers-propose-a-backup-spending-route-for-the-post-quantum-era/",
-    "source": "CryptoSlate",
-    "published": "2026-12-08T17:00:14+00:00"
-  },
-  {
     "title": "SEC proposes broker-dealer overhaul to bring crypto, securities under one roof",
     "link": "https://cointelegraph.com/news/sec-proposes-new-rules-broker-dealers-crypto-tokenized-securities?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
     "source": "Cointelegraph",
@@ -138,12 +156,6 @@
     "published": "2026-12-08T16:17:19+00:00"
   },
   {
-    "title": "Bitcoin ETF investors are sitting on $30 billion in losses but Fidelity just drew a wave of fresh money",
-    "link": "https://cryptoslate.com/bitcoin-etf-investors-are-sitting-on-30-billion-in-losses-but-fidelity-just-drew-a-wave-of-fresh-money/",
-    "source": "CryptoSlate",
-    "published": "2026-12-08T16:00:06+00:00"
-  },
-  {
     "title": "Should Bitcoin honor old keys if quantum computers can forge signatures?",
     "link": "https://cointelegraph.com/news/should-bitcoin-honor-old-keys-if-quantum-computers-can-forge-signatures?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
     "source": "Cointelegraph",
@@ -154,12 +166,6 @@
     "link": "https://cointelegraph.com/news/crypto-hacks-nearly-triple-ai-hunt-security-flaws-immunefi?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
     "source": "Cointelegraph",
     "published": "2026-12-08T15:29:27+00:00"
-  },
-  {
-    "title": "Coinbase is changing how Wall Street’s Bitcoin is stored as quantum fears accelerate",
-    "link": "https://cryptoslate.com/coinbase-is-changing-how-wall-streets-bitcoin-is-stored-as-quantum-fears-accelerate/",
-    "source": "CryptoSlate",
-    "published": "2026-12-08T15:20:45+00:00"
   },
   {
     "title": "ECB sets May 2027 test for Pontes DLT platform as adoption reaches 34 firms",
@@ -232,11 +238,5 @@
     "link": "https://decrypt.co/384794/anthropic-openai-found-flaw-in-weaker-version-of-elliptic-curve-cryptography-report",
     "source": "Decrypt",
     "published": "2026-12-08T10:12:57+00:00"
-  },
-  {
-    "title": "BitTorrent creator proposes 41% smaller post-quantum Bitcoin signatures",
-    "link": "https://cointelegraph.com/news/bittorrent-creator-proposes-smaller-quantum-resistant-signatures-bitcoin?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-    "source": "Cointelegraph",
-    "published": "2026-12-08T10:03:06+00:00"
   }
 ]
