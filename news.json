@@ -1,7 +1,61 @@
 [
   {
+    "title": "Chainflip could need $3.6 billion in swaps to raise enough fees to cover its $12.6 million hack",
+    "link": "https://cryptoslate.com/chainflip-could-need-3-6-billion-in-swaps-to-raise-enough-fees-to-cover-its-12-6-million-hack/",
+    "source": "CryptoSlate",
+    "published": "2026-12-11T01:50:54+00:00"
+  },
+  {
+    "title": "Triple-leveraged Bitcoin ETF sheds 16.5% on first day of trading",
+    "link": "https://cointelegraph.com/news/triple-leveraged-bitcoin-etf-sheds-first-day-trading?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+    "source": "Cointelegraph",
+    "published": "2026-12-11T00:55:47+00:00"
+  },
+  {
+    "title": "AI revisits nine-year-old Oxford research and uncovers a new clue about cancer drug chemistry",
+    "link": "https://cryptoslate.com/ai-revisits-nine-year-old-oxford-research-and-uncovers-a-new-clue-about-cancer-drug-chemistry/",
+    "source": "CryptoSlate",
+    "published": "2026-12-11T00:40:06+00:00"
+  },
+  {
+    "title": "Ledger users warned of potential Bitcoin Taproot security flaw",
+    "link": "https://cointelegraph.com/news/outdated-ledger-users-warned-of-possible-bitcoin-taproot-security-flaw?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+    "source": "Cointelegraph",
+    "published": "2026-12-11T00:11:47+00:00"
+  },
+  {
+    "title": "XRP Ledger adds 47 tokenized stocks and funds that investors can trade without buying XRP",
+    "link": "https://cryptoslate.com/xrp-ledger-adds-47-tokenized-stocks-and-funds-that-investors-can-trade-without-buying-xrp/",
+    "source": "CryptoSlate",
+    "published": "2026-12-10T23:20:48+00:00"
+  },
+  {
+    "title": "Hong Kong’s quantum warning, 7 blockchains already PQAI: Asia Express",
+    "link": "https://cointelegraph.com/magazine/hong-kongs-quantum-warning-wh-asia-express?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+    "source": "Cointelegraph",
+    "published": "2026-12-10T23:16:48+00:00"
+  },
+  {
+    "title": "A Free AI Tool Let Chinese Hackers Attack 290 Targets Worldwide, Says CrowdStrike",
+    "link": "https://decrypt.co/384992/free-ai-tool-china-hackers-artex-crowdstrike",
+    "source": "Decrypt",
+    "published": "2026-12-10T22:16:03+00:00"
+  },
+  {
+    "title": "Presidents, Princes, and CEO’s passports leaked online amid border control data vulnerability",
+    "link": "https://cryptoslate.com/passports-of-presidents-princes-and-ceos-leaked-online-amid-border-control-data-vulnerability/",
+    "source": "CryptoSlate",
+    "published": "2026-12-10T22:10:27+00:00"
+  },
+  {
+    "title": "Here’s what happened in crypto today",
+    "link": "https://cointelegraph.com/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+    "source": "Cointelegraph",
+    "published": "2026-12-10T21:51:43+00:00"
+  },
+  {
     "title": "Clavicular claims he has hard evidence on Satoshi Nakamoto and needs 2 weeks to reveal it",
-    "link": "https://cryptoslate.com/claviculars-two-week-satoshi-countdown-looks-a-lot-like-attentionmaxing/",
+    "link": "https://cryptoslate.com/clavicular-claims-he-has-hard-evidence-on-satoshi-nakamoto-and-needs-2-weeks-to-reveal-it/",
     "source": "CryptoSlate",
     "published": "2026-12-10T21:40:16+00:00"
   },
@@ -30,7 +84,7 @@
     "published": "2026-12-10T21:07:22+00:00"
   },
   {
-    "title": "Ethereum considers consensus overhaul in race against quantum threats",
+    "title": "Ethereum weighs greater power for large validators to counter quantum threats",
     "link": "https://cointelegraph.com/news/ethereum-considers-consensus-overhaul-in-race-against-quantum-threats?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
     "source": "Cointelegraph",
     "published": "2026-12-10T20:52:35+00:00"
@@ -120,18 +174,6 @@
     "published": "2026-12-10T16:30:00+00:00"
   },
   {
-    "title": "Anthropic’s internal AI model tried to hide its reasoning from human staff using a made-up language.",
-    "link": "https://cryptoslate.com/anthropics-internal-ai-model-tried-to-hide-its-reasoning-from-human-staff-using-a-made-up-language/",
-    "source": "CryptoSlate",
-    "published": "2026-12-10T15:30:43+00:00"
-  },
-  {
-    "title": "Fidelity led three days of Bitcoin ETF inflows totaling $809 million",
-    "link": "https://cryptoslate.com/fidelity-led-three-days-of-bitcoin-etf-inflows-totaling-809-million/",
-    "source": "CryptoSlate",
-    "published": "2026-12-10T14:30:30+00:00"
-  },
-  {
     "title": "Morning Minute: The Fed Hikes, Provides Forward Guidance",
     "link": "https://decrypt.co/384934/morning-minute-the-fed-hikes-provides-forward-guidance",
     "source": "Decrypt",
@@ -144,28 +186,10 @@
     "published": "2026-12-10T14:02:20+00:00"
   },
   {
-    "title": "Bitcoin’s path back to $50,000 faces a $22 billion obstacle",
-    "link": "https://cryptoslate.com/bitcoins-path-back-to-50000-faces-a-22-billion-obstacle/",
-    "source": "CryptoSlate",
-    "published": "2026-12-10T14:00:24+00:00"
-  },
-  {
     "title": "OG Bitcoin Miner Wakes After 15 Years to Move $27M in BTC",
     "link": "https://decrypt.co/384935/og-bitcoin-miner-wakes-after-15-years-to-move-27m-in-btc",
     "source": "Decrypt",
     "published": "2026-12-10T13:34:20+00:00"
-  },
-  {
-    "title": "Can you spend Bitcoin you bought on margin? The CFTC is asking",
-    "link": "https://cryptoslate.com/can-you-spend-bitcoin-you-bought-on-margin-the-cftc-is-asking/",
-    "source": "CryptoSlate",
-    "published": "2026-12-10T13:30:55+00:00"
-  },
-  {
-    "title": "Here’s what happened in crypto today",
-    "link": "https://cointelegraph.com/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-    "source": "Cointelegraph",
-    "published": "2026-12-10T13:30:36+00:00"
   },
   {
     "title": "Ethereum Foundation sets first Kernel funding review for Q2 2027",
@@ -214,29 +238,5 @@
     "link": "https://cointelegraph.com/news/deepseek-ipo-250-billion-february-filing?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
     "source": "Cointelegraph",
     "published": "2026-12-10T10:26:36+00:00"
-  },
-  {
-    "title": "EU Council and Parliament reach agreement on digital euro rules",
-    "link": "https://cointelegraph.com/news/eu-council-parliament-reach-deal-digital-euro-rules?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-    "source": "Cointelegraph",
-    "published": "2026-12-10T09:54:53+00:00"
-  },
-  {
-    "title": "Hong Kong passes crypto tax break, courting funds and family offices",
-    "link": "https://cointelegraph.com/news/hong-kong-passes-crypto-tax-break-courting-funds-and-family-offices?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-    "source": "Cointelegraph",
-    "published": "2026-12-10T03:03:46+00:00"
-  },
-  {
-    "title": "Anthropic’s elliptic curve attack could cost ‘hundreds of millions to billions’",
-    "link": "https://cointelegraph.com/news/anthropics-elliptic-curve-attack-could-cost-hundreds-of-millions-to-billions?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-    "source": "Cointelegraph",
-    "published": "2026-12-10T01:03:24+00:00"
-  },
-  {
-    "title": "Broadridge pilots stock tokenization for employee shareholders",
-    "link": "https://cointelegraph.com/news/broadridge-pilots-stock-tokenization-employee-shareholders?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-    "source": "Cointelegraph",
-    "published": "2026-12-09T23:10:25+00:00"
   }
 ]
