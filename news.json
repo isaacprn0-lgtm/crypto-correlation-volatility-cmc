@@ -1,5 +1,17 @@
 [
   {
+    "title": "Here’s what happened in crypto today",
+    "link": "https://cointelegraph.com/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+    "source": "Cointelegraph",
+    "published": "2026-12-14T05:54:37+00:00"
+  },
+  {
+    "title": "Bitcoin holders moved $30B out of quantum-vulnerable addresses in a week",
+    "link": "https://cointelegraph.com/news/bitcoin-holders-moved-30b-out-of-quantum-vulnerable-addresses-in-a-week?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+    "source": "Cointelegraph",
+    "published": "2026-12-14T02:25:13+00:00"
+  },
+  {
     "title": "Bitcoin snaps 9-week losing streak with nearly 3% gain",
     "link": "https://cointelegraph.com/markets/bitcoin-snaps-9-week-losing-streak-with-nearly-3-gain?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
     "source": "Cointelegraph",
@@ -40,12 +52,6 @@
     "link": "https://decrypt.co/resources/what-are-hash-based-signatures-cryptos-back-to-basics-quantum-fix",
     "source": "Decrypt",
     "published": "2026-12-13T15:01:03+00:00"
-  },
-  {
-    "title": "Here’s what happened in crypto today",
-    "link": "https://cointelegraph.com/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-    "source": "Cointelegraph",
-    "published": "2026-12-13T14:25:00+00:00"
   },
   {
     "title": "A Stanford robot learned to pour wine in 22 minutes and passed all 16 pouring tests",
@@ -232,11 +238,5 @@
     "link": "https://cointelegraph.com/markets/bitcoin-losses-ai-financing-fears-asian-stocks?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
     "source": "Cointelegraph",
     "published": "2026-12-11T07:58:36+00:00"
-  },
-  {
-    "title": "Anthropic warns it may be unable to stop AI from deploying itself",
-    "link": "https://cointelegraph.com/news/anthropic-warns-it-may-be-unable-to-stop-ai-from-deploying-itself?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-    "source": "Cointelegraph",
-    "published": "2026-12-11T03:51:23+00:00"
   }
 ]
