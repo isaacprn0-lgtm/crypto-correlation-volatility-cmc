@@ -1,5 +1,47 @@
 [
   {
+    "title": "Google Cloud shuts down blockchain node services amid institutional push",
+    "link": "https://cointelegraph.com/news/google-cloud-shuts-down-blockchain-node-services-institutional-push?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+    "source": "Cointelegraph",
+    "published": "2026-12-15T17:38:26+00:00"
+  },
+  {
+    "title": "ANT, NVDA, BTC, ETH, NEAR: Most Traded Perps on Decrypt",
+    "link": "https://decrypt.co/385175/ant-nvda-btc-eth-near-most-traded-perps-on-decrypt",
+    "source": "Decrypt",
+    "published": "2026-12-15T17:29:27+00:00"
+  },
+  {
+    "title": "Bitcoin Is Now Down 64% From Its Peak: What Happens Next?",
+    "link": "https://decrypt.co/385159/bitcoin-price-down-64-percent-from-peak-what-happens-next",
+    "source": "Decrypt",
+    "published": "2026-12-15T17:15:36+00:00"
+  },
+  {
+    "title": "US banks are pushing for stricter crypto leverage limits and even 4x may be too high",
+    "link": "https://cryptoslate.com/us-banks-are-pushing-for-stricter-crypto-leverage-limits-and-even-4x-may-be-too-high/",
+    "source": "CryptoSlate",
+    "published": "2026-12-15T17:00:59+00:00"
+  },
+  {
+    "title": "Gemini often left Polymarket odds out of its explanations after changing election forecasts",
+    "link": "https://cryptoslate.com/geminis-election-forecasts-moved-toward-polymarket-odds-and-rarely-said-so/",
+    "source": "CryptoSlate",
+    "published": "2026-12-15T16:00:22+00:00"
+  },
+  {
+    "title": "Ledger Traces Bitcoin Taproot Key Flaw to Randomness Bug, Affecting Eight Apps",
+    "link": "https://decrypt.co/385155/ledger-traces-bitcoin-taproot-key-flaw-to-randomness-bug-affecting-eight-apps",
+    "source": "Decrypt",
+    "published": "2026-12-15T15:54:09+00:00"
+  },
+  {
+    "title": "Bitcoin fell below $44,000 while Nasdaq’s options on BlackRock’s Bitcoin ETF were closed",
+    "link": "https://cryptoslate.com/bitcoin-fell-below-44000-while-nasdaqs-ibit-options-were-closed/",
+    "source": "CryptoSlate",
+    "published": "2026-12-15T15:00:10+00:00"
+  },
+  {
     "title": "Crypto Hack Losses Hit Record $9.6B in 2026 as Binance Heist Dominates: CertiK",
     "link": "https://decrypt.co/385134/crypto-hack-losses-hit-record-9-6b-in-2026-as-binance-heist-dominates-certik",
     "source": "Decrypt",
@@ -132,28 +174,10 @@
     "published": "2026-12-15T05:20:27+00:00"
   },
   {
-    "title": "Bitcoin home miners could bypass mining pools with a new proposal",
-    "link": "https://cryptoslate.com/bitcoin-home-miners-could-bypass-mining-pools-with-a-new-proposal/",
-    "source": "CryptoSlate",
-    "published": "2026-12-15T03:10:25+00:00"
-  },
-  {
-    "title": "Businesses using multiple AI models may be diversifying less than they think",
-    "link": "https://cryptoslate.com/businesses-using-multiple-ai-models-may-be-diversifying-less-than-they-think/",
-    "source": "CryptoSlate",
-    "published": "2026-12-15T01:50:57+00:00"
-  },
-  {
     "title": "US states sue to block CFTC’s new prediction market rule",
     "link": "https://cointelegraph.com/news/coalition-of-24-us-states-sue-to-block-cftcs-new-prediction-market-rule?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
     "source": "Cointelegraph",
     "published": "2026-12-15T01:43:07+00:00"
-  },
-  {
-    "title": "Etherscan confirms server exploitation as Ethereum users await answers on data exposure",
-    "link": "https://cryptoslate.com/etherscan-confirms-server-exploitation-as-ethereum-users-await-answers-on-data-exposure/",
-    "source": "CryptoSlate",
-    "published": "2026-12-15T00:40:37+00:00"
   },
   {
     "title": "Trezor says more data leaked from Skladon, affecting 114K customers",
@@ -214,29 +238,5 @@
     "link": "https://decrypt.co/385085/dario-amodei-consults-horse-big-decisions-internet-having-field-day",
     "source": "Decrypt",
     "published": "2026-12-14T19:09:41+00:00"
-  },
-  {
-    "title": "Drift’s $150M recovery plan falls apart as successor exchange shuts down",
-    "link": "https://cointelegraph.com/news/drifts-recovery-plan-falls-apart-successor-exchange-velocity-shuts-down?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-    "source": "Cointelegraph",
-    "published": "2026-12-14T18:18:19+00:00"
-  },
-  {
-    "title": "Bitcoin Wallet Maker Trezor Says More Customer Data Has Been Exposed",
-    "link": "https://decrypt.co/385076/bitcoin-wallet-trezor-more-customer-data-exposed-breach",
-    "source": "Decrypt",
-    "published": "2026-12-14T17:46:03+00:00"
-  },
-  {
-    "title": "Bitcoin slips below $47K as US stocks rise ahead of Trump-Xi talks",
-    "link": "https://cointelegraph.com/markets/bitcoin-hovers-47k-crypto-markets-fall-despite-wall-street-gains?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-    "source": "Cointelegraph",
-    "published": "2026-12-14T17:27:42+00:00"
-  },
-  {
-    "title": "Joe Lubin Says You'll Soon Be 'Talking to Your MetaMask' as AI Becomes Crypto's UI",
-    "link": "https://decrypt.co/385064/joe-lubin-says-youll-soon-be-talking-to-your-metamask-as-ai-becomes-cryptos-ui",
-    "source": "Decrypt",
-    "published": "2026-12-14T17:21:18+00:00"
   }
 ]
