@@ -1,5 +1,53 @@
 [
   {
+    "title": "Ethereum staking holds up despite 1.5M ETH exit queue: Figment",
+    "link": "https://cointelegraph.com/news/ethereum-staking-holds-up-exit-queue-figment?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+    "source": "Cointelegraph",
+    "published": "2026-12-16T13:15:00+00:00"
+  },
+  {
+    "title": "AI paper claims cryptographic advance, poses no immediate Bitcoin threat",
+    "link": "https://cointelegraph.com/news/ai-paper-cryptographic-advance-no-bitcoin-threat?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+    "source": "Cointelegraph",
+    "published": "2026-12-16T13:05:34+00:00"
+  },
+  {
+    "title": "From Apple Shares to Treasuries: Coinbase Adds BlackRock ETFs to Its Base Lineup",
+    "link": "https://decrypt.co/385223/coinbase-blackrock-etfs-base-lineup",
+    "source": "Decrypt",
+    "published": "2026-12-16T13:01:02+00:00"
+  },
+  {
+    "title": "Ethereum’s quantum upgrade could undermine one of the biggest conveniences of crypto payments",
+    "link": "https://cryptoslate.com/ethereums-quantum-upgrade-could-undermine-one-of-the-biggest-conveniences-of-crypto-payments/",
+    "source": "CryptoSlate",
+    "published": "2026-12-16T12:30:13+00:00"
+  },
+  {
+    "title": "Core Lightning urges Bitcoin operators to upgrade but its newest release comes with a catch",
+    "link": "https://cryptoslate.com/core-lightning-urges-bitcoin-operators-to-upgrade-but-its-newest-release-comes-with-a-catch/",
+    "source": "CryptoSlate",
+    "published": "2026-12-16T11:10:20+00:00"
+  },
+  {
+    "title": "ZKsync votes to end mandatory tokenholder approval for protocol upgrades",
+    "link": "https://cointelegraph.com/news/zksync-protocol-upgrades-pass-without-tokenholder-approval?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+    "source": "Cointelegraph",
+    "published": "2026-12-16T10:26:07+00:00"
+  },
+  {
+    "title": "Strategy admits STRC overissuance, eyes cash for Bitcoin downturns",
+    "link": "https://cointelegraph.com/news/strategy-strc-overissued-cash-bitcoin-downturns?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+    "source": "Cointelegraph",
+    "published": "2026-12-16T10:05:34+00:00"
+  },
+  {
+    "title": "Bitcoin got lower inflation and falling Treasury yields but buyers are still missing",
+    "link": "https://cryptoslate.com/bitcoin-got-lower-inflation-and-falling-treasury-yields-but-buyers-are-still-missing/",
+    "source": "CryptoSlate",
+    "published": "2026-12-16T10:00:09+00:00"
+  },
+  {
     "title": "StarkWare CEO reveals how he would build a blockchain to survive 100 years of AI breakthroughs",
     "link": "https://cryptoslate.com/starkware-ceo-reveals-how-he-would-build-a-blockchain-to-survive-100-years-of-ai-breakthroughs/",
     "source": "CryptoSlate",
@@ -120,12 +168,6 @@
     "published": "2026-12-15T20:26:28+00:00"
   },
   {
-    "title": "Ethereum faces a potential $2 billion supply overhang as staking withdrawals surge nearly 40-fold",
-    "link": "https://cryptoslate.com/ethereum-faces-a-potential-2-billion-supply-overhang-as-staking-withdrawals-surge-nearly-40-fold/",
-    "source": "CryptoSlate",
-    "published": "2026-12-15T19:40:16+00:00"
-  },
-  {
     "title": "Anthropic Stock Jumps as Claude Maker Secures $1.9 Billion Australian Data Center Deal",
     "link": "https://decrypt.co/385193/anthropic-stock-jumps-claude-maker-australian-data-center-deal",
     "source": "Decrypt",
@@ -138,22 +180,10 @@
     "published": "2026-12-15T19:10:43+00:00"
   },
   {
-    "title": "GPT 6.3 Astra just proved to me that humans are still relevant",
-    "link": "https://cryptoslate.com/gpt-6-3-astra-just-proved-to-me-that-humans-are-still-relevant/",
-    "source": "CryptoSlate",
-    "published": "2026-12-15T19:05:47+00:00"
-  },
-  {
     "title": "The SEC Just Cleared the Way for WisdomTree to Put ETF Shares Directly Onchain",
     "link": "https://decrypt.co/385204/sec-clears-wisdomtree-etf-shares-onchain",
     "source": "Decrypt",
     "published": "2026-12-15T18:46:03+00:00"
-  },
-  {
-    "title": "A $38,000 Bitcoin price could leave Strive’s common shareholders without residual asset backing",
-    "link": "https://cryptoslate.com/a-38000-bitcoin-price-could-leave-strives-common-shareholders-without-residual-asset-backing/",
-    "source": "CryptoSlate",
-    "published": "2026-12-15T18:20:54+00:00"
   },
   {
     "title": "US stablecoin rules could push Circle and SoFi toward Treasurys",
@@ -208,35 +238,5 @@
     "link": "https://decrypt.co/385147/morning-minute-will-clavicular-save-bitcoin",
     "source": "Decrypt",
     "published": "2026-12-15T13:38:39+00:00"
-  },
-  {
-    "title": "AI listings could suck oxygen from crypto for 6 months: Bybit CEO",
-    "link": "https://cointelegraph.com/magazine/ai-listings-could-suck-oxygen-from-crypto-for-6-months-bybit-ceo?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-    "source": "Cointelegraph",
-    "published": "2026-12-15T13:30:00+00:00"
-  },
-  {
-    "title": "Hong Kong taps wholesale CBDC for after-hours derivatives trading",
-    "link": "https://cointelegraph.com/news/hong-kong-wholesale-cbdc-derivatives-trading?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-    "source": "Cointelegraph",
-    "published": "2026-12-15T13:17:47+00:00"
-  },
-  {
-    "title": "Ledger traces private key vulnerability to operating system bug",
-    "link": "https://cointelegraph.com/news/ledger-traces-private-key-vulnerability-operating-system-bug?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-    "source": "Cointelegraph",
-    "published": "2026-12-15T12:49:58+00:00"
-  },
-  {
-    "title": "Vitalik Buterin Says Ethereum Should Move to 160-Bit Security as AI Threat Looms",
-    "link": "https://decrypt.co/385131/vitalik-buterin-says-ethereum-should-move-to-160-bit-security-as-ai-threat-looms",
-    "source": "Decrypt",
-    "published": "2026-12-15T11:50:46+00:00"
-  },
-  {
-    "title": "Euroclear, French central bank launch tokenized debt in $322B market",
-    "link": "https://cointelegraph.com/news/euroclear-french-central-bank-tokenized-debt?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-    "source": "Cointelegraph",
-    "published": "2026-12-15T11:39:06+00:00"
   }
 ]
