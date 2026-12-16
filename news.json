@@ -1,5 +1,71 @@
 [
   {
+    "title": "Chinese Researcher Uses OpenAI to Attack Bitcoin's Cryptography—Should Holders Be Worried?",
+    "link": "https://decrypt.co/385258/chinese-researcher-uses-openai-attack-bitcoin-cryptography",
+    "source": "Decrypt",
+    "published": "2026-12-16T20:36:03+00:00"
+  },
+  {
+    "title": "Drift Foundation says recovery efforts will continue despite Velocity closure",
+    "link": "https://cointelegraph.com/news/drift-frozen-crypto-assets-recovery-efforts-velocity?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+    "source": "Cointelegraph",
+    "published": "2026-12-16T20:20:56+00:00"
+  },
+  {
+    "title": "Anthropic Refuses to Share Full AI Safety Report With UK Lawmakers, Even in Confidence",
+    "link": "https://decrypt.co/385254/anthropic-refuses-share-full-ai-safety-report-uk-lawmakers",
+    "source": "Decrypt",
+    "published": "2026-12-16T19:46:03+00:00"
+  },
+  {
+    "title": "Nearly $6.5 million in Bitcoin exposed by signing errors the network could not detect",
+    "link": "https://cryptoslate.com/nearly-6-5-million-in-bitcoin-exposed-by-signing-errors-the-network-could-not-detect/",
+    "source": "CryptoSlate",
+    "published": "2026-12-16T19:40:22+00:00"
+  },
+  {
+    "title": "Cathie Wood Buys the Dip Again: ARK Adds $16M of Coinbase and Circle at One-Year Lows",
+    "link": "https://decrypt.co/385253/cathie-wood-buys-dip-again-ark-16m-coinbase-circle",
+    "source": "Decrypt",
+    "published": "2026-12-16T19:17:12+00:00"
+  },
+  {
+    "title": "Gemini seeks $50M debt raise, flags potential Bitcoin sales",
+    "link": "https://cointelegraph.com/news/gemini-50m-debt-raise-flags-potential-bitcoin-sales?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+    "source": "Cointelegraph",
+    "published": "2026-12-16T18:54:11+00:00"
+  },
+  {
+    "title": "Anthropic’s AI agents could match March’s work volume in 3.8 hours by October",
+    "link": "https://cryptoslate.com/anthropic-estimates-a-195-fold-jump-in-ai-agent-output-what-did-it-count/",
+    "source": "CryptoSlate",
+    "published": "2026-12-16T18:30:10+00:00"
+  },
+  {
+    "title": "US Justice Department Hit by AI-Powered Hackers Exploiting Microsoft Flaw",
+    "link": "https://decrypt.co/385250/justice-department-ai-powered-hack-microsoft-flaw",
+    "source": "Decrypt",
+    "published": "2026-12-16T18:19:29+00:00"
+  },
+  {
+    "title": "Dutch Senate passes tax reform, keeps crypto subject to unrealized gains tax",
+    "link": "https://cointelegraph.com/news/dutch-senate-passes-tax-reform-keeps-crypto-subject-unrealized-gains-tax?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+    "source": "Cointelegraph",
+    "published": "2026-12-16T18:17:25+00:00"
+  },
+  {
+    "title": "Why a new shortcut still leaves Bitcoin private keys out of reach",
+    "link": "https://cryptoslate.com/why-a-faster-theoretical-attack-on-bitcoin-keys-still-falls-short/",
+    "source": "CryptoSlate",
+    "published": "2026-12-16T17:30:00+00:00"
+  },
+  {
+    "title": "Nvidia’s Jensen Huang Admits to More Affairs as Legal Troubles Mount",
+    "link": "https://decrypt.co/385247/nvidias-jensen-huang-admits-more-affairs-legal-troubles-mount",
+    "source": "Decrypt",
+    "published": "2026-12-16T17:15:02+00:00"
+  },
+  {
     "title": "Tether overtakes Ethereum even as USDT shrinks",
     "link": "https://cryptoslate.com/tether-overtakes-ethereum-as-bloomberg-strategist-warns-bitcoin-could-be-next/",
     "source": "CryptoSlate",
@@ -90,12 +156,6 @@
     "published": "2026-12-16T10:00:09+00:00"
   },
   {
-    "title": "StarkWare CEO reveals how he would build a blockchain to survive 100 years of AI breakthroughs",
-    "link": "https://cryptoslate.com/starkware-ceo-reveals-how-he-would-build-a-blockchain-to-survive-100-years-of-ai-breakthroughs/",
-    "source": "CryptoSlate",
-    "published": "2026-12-16T08:50:16+00:00"
-  },
-  {
     "title": "Bitcoin could bottom at $40K or sink to $30K, CryptoQuant CEO says",
     "link": "https://cointelegraph.com/markets/bitcoin-could-bottom-40k-sink-30k-cryptoquant-ceo?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
     "source": "Cointelegraph",
@@ -114,12 +174,6 @@
     "published": "2026-12-16T04:32:00+00:00"
   },
   {
-    "title": "Tether has frozen $7.2 billion in USDT but how much has reached victims?",
-    "link": "https://cryptoslate.com/tether-has-frozen-7-2-billion-in-usdt-but-how-much-has-reached-victims/",
-    "source": "CryptoSlate",
-    "published": "2026-12-16T03:30:51+00:00"
-  },
-  {
     "title": "Ava Labs CEO denies promoting prediction markets amid Turkey probe",
     "link": "https://cointelegraph.com/news/ava-labs-ceo-denies-promoting-prediction-markets-amid-turkey-probe?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
     "source": "Cointelegraph",
@@ -130,12 +184,6 @@
     "link": "https://cointelegraph.com/news/rushing-to-quantum-safe-wallets-isnt-worth-the-risk-ethereum-dev-says?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
     "source": "Cointelegraph",
     "published": "2026-12-16T01:55:33+00:00"
-  },
-  {
-    "title": "Kraken warns liquidation alerts for its new Bitcoin loans may come too late",
-    "link": "https://cryptoslate.com/kraken-warns-liquidation-alerts-for-its-new-bitcoin-loans-may-come-too-late/",
-    "source": "CryptoSlate",
-    "published": "2026-12-16T01:50:10+00:00"
   },
   {
     "title": "xQc’s Rage Coding Session Shows Why AI Prompt Engineering Is Officially Dead",
@@ -190,53 +238,5 @@
     "link": "https://cointelegraph.com/news/ethereum-tests-faster-staking-exits-2b-eth-awaits-withdrawal?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
     "source": "Cointelegraph",
     "published": "2026-12-15T19:10:43+00:00"
-  },
-  {
-    "title": "The SEC Just Cleared the Way for WisdomTree to Put ETF Shares Directly Onchain",
-    "link": "https://decrypt.co/385204/sec-clears-wisdomtree-etf-shares-onchain",
-    "source": "Decrypt",
-    "published": "2026-12-15T18:46:03+00:00"
-  },
-  {
-    "title": "US stablecoin rules could push Circle and SoFi toward Treasurys",
-    "link": "https://cointelegraph.com/news/us-stablecoin-rules-could-push-circle-and-sofi-toward-treasurys?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-    "source": "Cointelegraph",
-    "published": "2026-12-15T18:19:39+00:00"
-  },
-  {
-    "title": "Saylor's Strategy Admits It Overissued STRC to Fuel Its Bitcoin Buying",
-    "link": "https://decrypt.co/385190/saylos-strategy-admits-overissued-strc-fuel-bitcoin-buying",
-    "source": "Decrypt",
-    "published": "2026-12-15T18:16:03+00:00"
-  },
-  {
-    "title": "US producer prices fall less than expected as Bitcoin slides to $44K",
-    "link": "https://cointelegraph.com/markets/us-producer-prices-fall-inflation-pressures-persist-bitcoin?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-    "source": "Cointelegraph",
-    "published": "2026-12-15T18:03:32+00:00"
-  },
-  {
-    "title": "Google Cloud shuts down blockchain node services amid institutional push",
-    "link": "https://cointelegraph.com/news/google-cloud-shuts-down-blockchain-node-services-institutional-push?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-    "source": "Cointelegraph",
-    "published": "2026-12-15T17:38:26+00:00"
-  },
-  {
-    "title": "ANT, NVDA, BTC, ETH, NEAR: Most Traded Perps on Decrypt",
-    "link": "https://decrypt.co/385175/ant-nvda-btc-eth-near-most-traded-perps-on-decrypt",
-    "source": "Decrypt",
-    "published": "2026-12-15T17:29:27+00:00"
-  },
-  {
-    "title": "Bitcoin Is Now Down 64% From Its Peak: What Happens Next?",
-    "link": "https://decrypt.co/385159/bitcoin-price-down-64-percent-from-peak-what-happens-next",
-    "source": "Decrypt",
-    "published": "2026-12-15T17:15:36+00:00"
-  },
-  {
-    "title": "Ledger Traces Bitcoin Taproot Key Flaw to Randomness Bug, Affecting Eight Apps",
-    "link": "https://decrypt.co/385155/ledger-traces-bitcoin-taproot-key-flaw-to-randomness-bug-affecting-eight-apps",
-    "source": "Decrypt",
-    "published": "2026-12-15T15:54:09+00:00"
   }
 ]
