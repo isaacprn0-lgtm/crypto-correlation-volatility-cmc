@@ -1,5 +1,29 @@
 [
   {
+    "title": "StarkWare CEO reveals how he would build a blockchain to survive 100 years of AI breakthroughs",
+    "link": "https://cryptoslate.com/starkware-ceo-reveals-how-he-would-build-a-blockchain-to-survive-100-years-of-ai-breakthroughs/",
+    "source": "CryptoSlate",
+    "published": "2026-12-16T08:50:16+00:00"
+  },
+  {
+    "title": "Bitcoin could bottom at $40K or sink to $30K, CryptoQuant CEO says",
+    "link": "https://cointelegraph.com/markets/bitcoin-could-bottom-40k-sink-30k-cryptoquant-ceo?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+    "source": "Cointelegraph",
+    "published": "2026-12-16T08:43:09+00:00"
+  },
+  {
+    "title": "Zcash updates Zebra, clears key hurdle for quantum-resistant payments",
+    "link": "https://cointelegraph.com/news/zcash-zebra-hurdle-quantum-resistant-upgrade?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+    "source": "Cointelegraph",
+    "published": "2026-12-16T08:07:29+00:00"
+  },
+  {
+    "title": "Here’s what happened in crypto today",
+    "link": "https://cointelegraph.com/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+    "source": "Cointelegraph",
+    "published": "2026-12-16T05:54:59+00:00"
+  },
+  {
     "title": "Crypto insurers could scrutinize post-quantum plans at next renewals",
     "link": "https://cointelegraph.com/news/crypto-insurers-could-scrutinize-post-quantum-plans-at-next-renewals?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
     "source": "Cointelegraph",
@@ -46,12 +70,6 @@
     "link": "https://decrypt.co/385215/xqc-rage-coding-ai-prompt-engineering-officially-dead",
     "source": "Decrypt",
     "published": "2026-12-15T22:32:00+00:00"
-  },
-  {
-    "title": "Here’s what happened in crypto today",
-    "link": "https://cointelegraph.com/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-    "source": "Cointelegraph",
-    "published": "2026-12-15T22:31:49+00:00"
   },
   {
     "title": "Zcash schedules opt-in quantum-resistant payments for its next upgrade",
@@ -174,12 +192,6 @@
     "published": "2026-12-15T17:15:36+00:00"
   },
   {
-    "title": "US banks are pushing for stricter crypto leverage limits and even 4x may be too high",
-    "link": "https://cryptoslate.com/us-banks-are-pushing-for-stricter-crypto-leverage-limits-and-even-4x-may-be-too-high/",
-    "source": "CryptoSlate",
-    "published": "2026-12-15T17:00:59+00:00"
-  },
-  {
     "title": "Ledger Traces Bitcoin Taproot Key Flaw to Randomness Bug, Affecting Eight Apps",
     "link": "https://decrypt.co/385155/ledger-traces-bitcoin-taproot-key-flaw-to-randomness-bug-affecting-eight-apps",
     "source": "Decrypt",
@@ -226,17 +238,5 @@
     "link": "https://cointelegraph.com/news/euroclear-french-central-bank-tokenized-debt?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
     "source": "Cointelegraph",
     "published": "2026-12-15T11:39:06+00:00"
-  },
-  {
-    "title": "Perpetuals targets perps trading losses with mandatory stop-loss contracts",
-    "link": "https://cointelegraph.com/news/perpetuals-crypto-trading-losses-with-mandatory-stop-loss-contracts?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-    "source": "Cointelegraph",
-    "published": "2026-12-15T11:30:00+00:00"
-  },
-  {
-    "title": "Cyprus Operation Breaks Up $52M Crypto Investment Scam With 2,600 Victims",
-    "link": "https://decrypt.co/385129/cyprus-operation-breaks-up-52m-crypto-investment-scam-with-2600-victims",
-    "source": "Decrypt",
-    "published": "2026-12-15T11:11:07+00:00"
   }
 ]
