@@ -1,5 +1,47 @@
 [
   {
+    "title": "Drift’s comeback fails as victims of its $285 million hack face one cent on the dollar",
+    "link": "https://cryptoslate.com/drifts-comeback-fails-as-victims-of-its-285-million-hack-face-one-cent-on-the-dollar/",
+    "source": "CryptoSlate",
+    "published": "2026-12-17T16:30:02+00:00"
+  },
+  {
+    "title": "Ethereum Foundation Found a 'Much More Devastating Attack' on Bitcoin's Cryptography",
+    "link": "https://decrypt.co/385298/ethereum-foundation-much-more-devastating-attack-cryptography-bitcoin",
+    "source": "Decrypt",
+    "published": "2026-12-17T16:26:58+00:00"
+  },
+  {
+    "title": "Morning Minute: AI Takes Aim at Bitcoin’s Cryptography",
+    "link": "https://decrypt.co/385273/morning-minute-ai-bitcoin-cryptography",
+    "source": "Decrypt",
+    "published": "2026-12-17T15:27:34+00:00"
+  },
+  {
+    "title": "Amazon says Claude needed at most three days per build to verify post-quantum code",
+    "link": "https://cryptoslate.com/amazon-says-claude-needed-at-most-three-days-per-build-to-verify-post-quantum-code/",
+    "source": "CryptoSlate",
+    "published": "2026-12-17T15:25:04+00:00"
+  },
+  {
+    "title": "Bitcoin deposits at a loss rose on Binance as 29,077 BTC left exchanges on net",
+    "link": "https://cryptoslate.com/bitcoin-deposits-at-a-loss-rose-on-binance-as-29077-btc-left-exchanges-on-net/",
+    "source": "CryptoSlate",
+    "published": "2026-12-17T14:25:47+00:00"
+  },
+  {
+    "title": "Crypto theft hits record $10B in 2026 as AI reshapes security threats: Chainalysis",
+    "link": "https://cointelegraph.com/news/crypto-theft-hits-record-10b-2026-ai-security-threats-chainalysis?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+    "source": "Cointelegraph",
+    "published": "2026-12-17T14:00:00+00:00"
+  },
+  {
+    "title": "Ledger CTO backs open Bitcoin research after author reports AI account ban",
+    "link": "https://cryptoslate.com/ledger-cto-backs-open-bitcoin-research-after-author-reports-ai-account-ban/",
+    "source": "CryptoSlate",
+    "published": "2026-12-17T13:25:21+00:00"
+  },
+  {
     "title": "Here’s what happened in crypto today",
     "link": "https://cointelegraph.com/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
     "source": "Cointelegraph",
@@ -120,12 +162,6 @@
     "published": "2026-12-16T21:19:53+00:00"
   },
   {
-    "title": "An AI robot controller went from 97% success to 18% when researchers put obstacles in its way",
-    "link": "https://cryptoslate.com/an-ai-robot-controller-went-from-97-success-to-18-when-researchers-put-obstacles-in-its-way/",
-    "source": "CryptoSlate",
-    "published": "2026-12-16T21:10:25+00:00"
-  },
-  {
     "title": "Chinese Researcher Uses OpenAI to Attack Bitcoin's Cryptography—Should Holders Be Worried?",
     "link": "https://decrypt.co/385258/chinese-researcher-uses-openai-attack-bitcoin-cryptography",
     "source": "Decrypt",
@@ -144,12 +180,6 @@
     "published": "2026-12-16T19:46:03+00:00"
   },
   {
-    "title": "Nearly $6.5 million in Bitcoin exposed by signing errors the network could not detect",
-    "link": "https://cryptoslate.com/nearly-6-5-million-in-bitcoin-exposed-by-signing-errors-the-network-could-not-detect/",
-    "source": "CryptoSlate",
-    "published": "2026-12-16T19:40:22+00:00"
-  },
-  {
     "title": "Cathie Wood Buys the Dip Again: ARK Adds $16M of Coinbase and Circle at One-Year Lows",
     "link": "https://decrypt.co/385253/cathie-wood-buys-dip-again-ark-16m-coinbase-circle",
     "source": "Decrypt",
@@ -162,12 +192,6 @@
     "published": "2026-12-16T18:54:11+00:00"
   },
   {
-    "title": "Anthropic’s AI agents could match March’s work volume in 3.8 hours by October",
-    "link": "https://cryptoslate.com/anthropic-estimates-a-195-fold-jump-in-ai-agent-output-what-did-it-count/",
-    "source": "CryptoSlate",
-    "published": "2026-12-16T18:30:10+00:00"
-  },
-  {
     "title": "US Justice Department Hit by AI-Powered Hackers Exploiting Microsoft Flaw",
     "link": "https://decrypt.co/385250/justice-department-ai-powered-hack-microsoft-flaw",
     "source": "Decrypt",
@@ -178,12 +202,6 @@
     "link": "https://cointelegraph.com/news/dutch-senate-passes-tax-reform-keeps-crypto-subject-unrealized-gains-tax?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
     "source": "Cointelegraph",
     "published": "2026-12-16T18:17:25+00:00"
-  },
-  {
-    "title": "Why a new shortcut still leaves Bitcoin private keys out of reach",
-    "link": "https://cryptoslate.com/why-a-faster-theoretical-attack-on-bitcoin-keys-still-falls-short/",
-    "source": "CryptoSlate",
-    "published": "2026-12-16T17:30:00+00:00"
   },
   {
     "title": "Nvidia’s Jensen Huang Admits to More Affairs as Legal Troubles Mount",
@@ -220,23 +238,5 @@
     "link": "https://decrypt.co/385223/coinbase-blackrock-etfs-base-lineup",
     "source": "Decrypt",
     "published": "2026-12-16T13:01:02+00:00"
-  },
-  {
-    "title": "ZKsync votes to end mandatory tokenholder approval for protocol upgrades",
-    "link": "https://cointelegraph.com/news/zksync-protocol-upgrades-pass-without-tokenholder-approval?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-    "source": "Cointelegraph",
-    "published": "2026-12-16T10:26:07+00:00"
-  },
-  {
-    "title": "Strategy admits STRC overissuance, eyes cash for Bitcoin downturns",
-    "link": "https://cointelegraph.com/news/strategy-strc-overissued-cash-bitcoin-downturns?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-    "source": "Cointelegraph",
-    "published": "2026-12-16T10:05:34+00:00"
-  },
-  {
-    "title": "Bitcoin could bottom at $40K or sink to $30K, CryptoQuant CEO says",
-    "link": "https://cointelegraph.com/markets/bitcoin-could-bottom-40k-sink-30k-cryptoquant-ceo?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-    "source": "Cointelegraph",
-    "published": "2026-12-16T08:43:09+00:00"
   }
 ]
